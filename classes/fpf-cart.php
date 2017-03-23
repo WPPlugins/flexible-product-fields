@@ -14,7 +14,9 @@ class FPF_Cart {
         $this->_product_fields = $product_fields;
         $this->_product = $product;
         $this->_fields_types_by_type = $product_fields->get_field_types_by_type();
-        $this->hooks();
+
+        add_action( 'plugins_loaded', array( $this, 'hooks' ) );
+        //$this->hooks();
     }
 
     public function hooks() {
@@ -23,7 +25,12 @@ class FPF_Cart {
         add_filter( 'woocommerce_add_cart_item_data', array( $this, 'woocommerce_add_cart_item_data' ), 11, 3 );
         add_filter( 'woocommerce_get_item_data', array( $this, 'woocommerce_get_item_data' ), 10, 2 );
 
-        add_action( 'woocommerce_add_order_item_meta', array( $this, 'woocommerce_add_order_item_meta' ), 10, 2 );
+	    if ( version_compare( WC_VERSION, '2.7', '<' ) ) {
+		    add_action( 'woocommerce_add_order_item_meta', array( $this, 'woocommerce_add_order_item_meta' ), 10, 2 );
+	    }
+	    else {
+		    add_action( 'woocommerce_new_order_item', array( $this, 'woocommerce_new_order_item' ), 10, 3 );
+	    }
 
     }
 
@@ -34,6 +41,17 @@ class FPF_Cart {
                 wc_add_order_item_meta( $item_id, $name, $field['value'] );
             }
         }
+    }
+
+    public function woocommerce_new_order_item( $item_id, $item, $order_id ) {
+    	if ( $item instanceof WC_Order_Item_Product ) {
+		    if ( !empty( $item->legacy_values) && !empty( $item->legacy_values['flexible_product_fields'] ) ) {
+			    foreach ( $item->legacy_values['flexible_product_fields'] as $field ) {
+				    $name = $field['name'];
+				    wc_add_order_item_meta( $item_id, $name, $field['value'] );
+			    }
+		    }
+	    }
     }
 
     public function woocommerce_get_cart_item_from_session( $cart_item, $values ) {
@@ -54,7 +72,8 @@ class FPF_Cart {
                     $extra_cost += $price;
                 }
             }
-            $cart_item['data']->adjust_price( $extra_cost );
+            //$cart_item['data']->adjust_price( $extra_cost );
+	        $cart_item['data']->set_price( $cart_item['data']->get_price() + $extra_cost );
         }
         return $cart_item;
     }
@@ -70,13 +89,21 @@ class FPF_Cart {
         }
         if ( $value != null ) {
             $ret = array(
-                'name' => wpdesk__( $field['title'], 'flexible-product-field' ),
+                'name' => wpdesk__( $field['title'], 'flexible-product-fields' ),
                 'value' => wp_kses_post($value),
             );
             if ( $field['type'] == 'checkbox' ) {
-                $ret['value'] = $field['value'];
+            	if ( !isset( $field['value'] ) ) {
+            	    $ret['value'] = __( 'yes', 'flexible-product-fields' );
+	            }
+	            else {
+		            $ret['value'] = $field['value'];
+	            }
             }
             if ( $this->_fields_types_by_type[$field['type']]['has_price'] ) {
+            	if ( !isset( $field['price_type'] ) ) {
+		            $field['price_type'] = 'fixed';
+	            }
                 if ( isset($field['price_type']) && $field['price_type'] != '' && isset($field['price']) && $field['price'] != '' ) {
                     $ret['price_type'] = $field['price_type'];
                     $ret['price'] = $field['price'];
@@ -98,8 +125,16 @@ class FPF_Cart {
                     $product_id = $variation_id;
                 }
                 $product = wc_get_product( $product_id );
+                $price = $this->_product_fields->calculate_price( floatval( $ret['price'] ), $ret['price_type'], $product, false );
 
-                $price = $this->_product_fields->calculate_price( floatval( $ret['price'] ), $ret['price_type'], $product );
+	            $tax_display_mode = get_option( 'woocommerce_tax_display_cart' );
+	            if ( $tax_display_mode == 'excl' ) {
+		            $price = wpdesk_get_price_excluding_tax( $product, 1, $price );
+	            } else {
+		            $price = wpdesk_get_price_including_tax( $product, 1, $price );
+	            }
+
+	            $ret['price'] = $price;
 
                 $price = $this->_product->wc_price( $price );
 
@@ -117,9 +152,9 @@ class FPF_Cart {
                 $other_data[] = array(
                     'name'    => $name,
                     'value'   => $field['value'],
-                    'display' => isset( $field['display'] ) ? $field['display'] : ''
+                    'display' => (isset( $field['display'] ) ? $field['display'] : '')
                 );
-            }
+			}
         }
         return $other_data;
     }

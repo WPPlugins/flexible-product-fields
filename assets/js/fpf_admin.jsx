@@ -654,6 +654,7 @@ class FPF_Button_Add extends React.Component {
             placeholder: '',
             css_class: '',
             price: '',
+            price_type: fpf_price_type_options[0].value,
             display: true,
         };
         this.props.addField(data);
@@ -971,6 +972,14 @@ class FPF_Actions extends React.Component {
 
 jQuery(document).ready(function () {
     if ( typeof fpf_settings != 'undefined' ) {
+        jQuery('form').keydown(function(e) {
+            if(e.which == 13) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }
+        });
+
         ReactDOM.render(
             < FPF_Settings_Container />,
             document.getElementById('fpf_settings_container')

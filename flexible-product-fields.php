@@ -2,13 +2,13 @@
 /*
 	Plugin Name: Flexible Product Fields
 	Plugin URI: https://wordpress.org/plugins/flexible-product-fields/
-	Description: Allow customers to customize WooCommerce products before adding them to cart. Add fields and assign fixed or percentage prices.
-	Version: 1.0
+	Description: Allow customers to customize WooCommerce products before adding them to cart. Add fields text or textarea.
+	Version: 1.0.1
 	Author: WP Desk
 	Author URI: https://www.wpdesk.net/
 	Text Domain: flexible-product-fields
 	Domain Path: /lang/
-	Tested up to: 4.7.2
+	Tested up to: 4.7.3
 
 	Copyright 2017 WP Desk Ltd.
 
@@ -32,6 +32,7 @@
 if ( !defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 require_once( plugin_basename( 'classes/wpdesk/class-plugin.php' ) );
+require_once( 'inc/wpdesk-woo27-functions.php' );
 
 $plugin_data = array();
 
@@ -39,7 +40,7 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
 
     static 		$_instance = null;
     private     $fpf_post_type = null;
-    private     $scripts_version = '1.0.28';
+    private     $scripts_version = '1.0.1';
 
     public function __construct( $plugin_data ) {
 
@@ -242,6 +243,14 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
 
 }
 
+$flexible_product_fields_plugin_data = $plugin_data;
+
+function flexible_product_fields_init() {
+	global $flexible_product_fields_plugin_data;
+	$GLOBALS['plugin_template'] = new Flexible_Product_Fields( $flexible_product_fields_plugin_data );
+}
+flexible_product_fields_init();
+//add_action( 'init', 'flexible_product_fields_init' );
 
 if ( !function_exists( 'wpdesk__' ) ) {
     function wpdesk__( $text, $domain ) {
@@ -262,7 +271,6 @@ if ( !function_exists( 'wpdesk__e' ) ) {
 }
 
 
-$GLOBALS['plugin_template'] = new Flexible_Product_Fields( $plugin_data );
 
 
 

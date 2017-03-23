@@ -71,9 +71,9 @@ class FPF_Product {
 
     public function add_to_cart_url( $url ) {
         global $product;
-        if ( ! is_single( $product->id ) ) {
+        if ( $product instanceof WC_Product && !is_single() ) {
             if ( $this->product_has_required_field( $product ) ) {
-                $url = get_permalink( $product->id );
+                $url = get_permalink( wpdesk_get_product_id( $product ) );
             }
         }
 
@@ -82,7 +82,7 @@ class FPF_Product {
 
     public function add_to_cart_text( $text ) {
         global $product;
-        if ( ! is_single( $product->id ) ) {
+        if ( $product instanceof WC_Product &&  !is_single() ) {
             if ( $this->product_has_required_field( $product ) ) {
                 $text = __( 'Select options', 'flexible-product-fields' );
             }
@@ -107,7 +107,7 @@ class FPF_Product {
     }
 
     public function get_fields_for_product( $product, $hook = false ) {
-        $cache_key = 'product_' . $product->id;
+        $cache_key = 'product_' . wpdesk_get_product_id( $product );
         if ( $hook ) {
             $cache_key .= '_h_' . $hook;
         }
@@ -131,7 +131,7 @@ class FPF_Product {
                     ),
                     array(
                         'key' => '_product_id',
-                        'value' => $product->id,
+                        'value' => wpdesk_get_product_id( $product ),
                         'compare' => '='
                     ),
                 ),
@@ -148,7 +148,7 @@ class FPF_Product {
                 $ret['posts'][] = $post;
             }
 
-            $categories = wp_get_post_terms( $product->id, 'product_cat', array( 'fields' => 'ids' ) );
+            $categories = wp_get_post_terms( wpdesk_get_product_id( $product ), 'product_cat', array( 'fields' => 'ids' ) );
             foreach ( $categories as $category ) {
                 $cat_cache_key = 'category_' . $category;
                 if ( $hook ) {
@@ -331,6 +331,9 @@ class FPF_Product {
             $value = $_POST[$field['id']];
         }
         if ( $field_type['has_price'] ) {
+            if ( !isset( $field['price_type'] ) ) {
+	            $field['price_type'] = 'fixed';
+            }
             if ( isset( $field['price_type'] ) && $field['price_type'] != '' && isset( $field['price'] ) && $field['price'] != '' ) {
                 $price = $this->_product_fields->calculate_price( floatval( $field['price'] ), $field['price_type'], $product );
                 $price = $this->wc_price( $price );
@@ -352,7 +355,7 @@ class FPF_Product {
             $args['options'] = $options;
         }
         if ( $field_type['has_required'] && isset( $field['required'] ) && $field['required'] == '1' ) {
-            $args['label'] .= ' <abbr class="required" title="' . __( 'Required field', 'flexible-product-field' ) . '">*</abbr>';
+            $args['label'] .= ' <abbr class="required" title="' . __( 'Required field', 'flexible-product-fields' ) . '">*</abbr>';
             $args['class'][] = 'fpf-required';
         }
         $args['input_class'] = array( 'fpf-input-field' );
@@ -385,6 +388,10 @@ class FPF_Product {
         $fields = $this->get_fields_for_product( $product );
         foreach ( $fields['fields'] as $key => $field ) {
             $fields['fields'][$key]['price_value'] = 0;
+            if ( !isset( $field['price_type'] ) ) {
+	            $field['price_type'] = 'fixed';
+	            $fields['fields'][$key]['price_type'] = 'fixed';
+            }
             if ( $field['has_price'] && isset($field['price_type']) && $field['price_type'] != '' && isset($field['price']) && $field['price'] != '' ) {
                 $fields['fields'][$key]['price_value'] = $this->_product_fields->calculate_price( floatval($field['price']), $field['price_type'], $product );
                 $fields['fields'][$key]['price_display'] = $this->wc_price( $fields['fields'][$key]['price_value'] );
@@ -401,10 +408,12 @@ class FPF_Product {
         }
         $tax_display_mode = get_option( 'woocommerce_tax_display_shop' );
         if ( $tax_display_mode == 'excl' ) {
-            $product_price = $product->get_price_excluding_tax();
+            //$product_price = $product->get_price_excluding_tax();
+	        $product_price = wpdesk_get_price_excluding_tax( $product );
         }
         else {
-            $product_price = $product->get_price_including_tax();
+            //$product_price = $product->get_price_including_tax();
+	        $product_price = wpdesk_get_price_including_tax( $product );
         }
         ?>
         <script type="text/javascript">

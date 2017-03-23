@@ -1,6 +1,5 @@
 jQuery(document).ready(function() {
     function fpf_price_options( field ) {
-        //console.log(fpf_fields);
         var qty = jQuery('input.qty').val(),
             wrap = jQuery('#fpf_totals');
         wrap.empty();
@@ -71,5 +70,8 @@ jQuery(document).ready(function() {
     fpf_price_options();
     jQuery(document).on("change",".fpf-input-field,input.qty",function() {
        fpf_price_options(this);
+    });
+    jQuery(document).on("keyup",".fpf-input-field,input.qty,.variations select",function() {
+        fpf_price_options(this);
     });
 })

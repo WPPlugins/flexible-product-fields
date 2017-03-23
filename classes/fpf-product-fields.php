@@ -45,18 +45,21 @@ class FPF_Product_Fields {
         return $ret;
     }
 
-    public function calculate_price( $price, $price_type, WC_Product $product ) {
+    public function calculate_price( $price, $price_type, WC_Product $product, $with_tax = true ) {
         if ( $price_type == 'percent' ) {
-            $regular_price = $product->regular_price;
+            $regular_price = $product->get_regular_price();
             $price = $regular_price * $price / 100;
         }
-        $tax_display_mode = get_option( 'woocommerce_tax_display_shop' );
-        if ( $tax_display_mode == 'excl' ) {
-		    $price = $product->get_price_excluding_tax( 1, $price );
-	    }
-	    else {
-		    $price = $product->get_price_including_tax(  1, $price );
-	    }
+        if ( $with_tax ) {
+	        $tax_display_mode = get_option( 'woocommerce_tax_display_shop' );
+	        if ( $tax_display_mode == 'excl' ) {
+		        //$price = $product->get_price_excluding_tax( 1, $price );
+		        $price = wpdesk_get_price_excluding_tax( $product, 1, $price );
+	        } else {
+		        //$price = $product->get_price_including_tax( 1, $price );
+		        $price = wpdesk_get_price_including_tax( $product, 1, $price );
+	        }
+        }
         $price = round( $price, wc_get_price_decimals() );
         return $price;
     }

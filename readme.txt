@@ -3,8 +3,8 @@ Contributors: wpdesk, swoboda, jablonowski, byisk
 Donate link: https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/
 Tags: product fields woocommerce, product addons woocommerce, woocommerce product add-ons, woocommerce extra product options, woocommerce product customizer, woocommerce product fields manager, woocommerce product fields editor, woocommerce product engraving, woocommerce product insurance, woocommerce product add to cart, woocommerce product options, woocommerce product checkboxes
 Requires at least: 4.5
-Tested up to: 4.7.2
-Stable tag: 1.0
+Tested up to: 4.7.3
+Stable tag: 1.0.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,7 +19,7 @@ Customize and personalize your products with the power of WooCommerce product fi
 Customers will be able to add engravings, messages, insurance, gift packaging. Right on the product screen, directly above or below the add to cart button.
 
 > **Upgrade to Flexible Product Fields PRO**<br />
-> Please not that some fatures mentioned below are only available in the PRO version. They are labeled "PRO" in All Features section.<br />
+> Please note that some fatures mentioned below are only available in the PRO version. They are labeled "PRO" in All Features section.<br />
 > Get priority e-mail support and access all PRO features, upgrade to [Flexible Product Fields PRO now &rarr;](https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/)
 
 = Powerful, yet Simple Fields Editor =
@@ -74,7 +74,7 @@ Flexible Product Fields is compatible with WPML and Polylang and lets you transl
 
 = WooCommerce Compatibility =
 
-**WooCommerce 2.7 ready!** Flexible Product Fields plugin is compatible with WooCommerce 2.5.x - 2.7.x.
+**WooCommerce 3.0 ready!** Flexible Product Fields plugin is compatible with WooCommerce 2.5.x - 3.0.x.
 
 = Docs =
 
@@ -114,6 +114,11 @@ We provide a limited support for the free version in the [plugin Support Forum](
 3. Product fields frontend display.
 
 == Changelog ==
+
+= 1.0.1 - 2017-03-23 =
+* Minor fixes related to WooCommerce 3.0
+* Fixed prices display with exluding taxes
+* Fixed saving product groups with enter key
 
 = 1.0 - 2017-02-28 =
 * First release!
