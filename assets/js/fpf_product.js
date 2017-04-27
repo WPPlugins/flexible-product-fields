@@ -52,6 +52,7 @@ jQuery(document).ready(function() {
                 wrap.append('<dt>' + val.title + ':</dt>');
                 wrap.append('<dd>' + price_display + '</dd>');
                 adjust_price += price_value;
+
             }
         });
         if ( adjust_price != 0 ) {
@@ -74,4 +75,10 @@ jQuery(document).ready(function() {
     jQuery(document).on("keyup",".fpf-input-field,input.qty,.variations select",function() {
         fpf_price_options(this);
     });
+
+    jQuery(document).on( 'found_variation', 'form.cart', function( event, variation ) {
+        console.log(variation);
+        fpf_product_price = variation.display_price;
+        fpf_price_options();
+    })
 })
