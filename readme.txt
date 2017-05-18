@@ -3,8 +3,8 @@ Contributors: wpdesk, swoboda, jablonowski, byisk
 Donate link: https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/
 Tags: product fields woocommerce, product addons woocommerce, woocommerce product add-ons, woocommerce extra product options, woocommerce product customizer, woocommerce product fields manager, woocommerce product fields editor, woocommerce product engraving, woocommerce product insurance, woocommerce product add to cart, woocommerce product options, woocommerce product checkboxes
 Requires at least: 4.5
-Tested up to: 4.7.4
-Stable tag: 1.0.2
+Tested up to: 4.7.5
+Stable tag: 1.0.3
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -24,15 +24,15 @@ Customers will be able to add engravings, messages, insurance, gift packaging. R
 
 = Powerful, yet Simple Fields Editor =
 
-Simplicity is key. There are many bloated fields plugins. We decided to use a simple design as much as possible to create a really flexible fields editor.[/fancy_caption]
+Simplicity is key. There are many bloated fields plugins. We decided to use a simple design as much as possible to create a really flexible fields editor.
 
 = Flexible Placement Options =
 
-Show field groups above or under the add to cart button. Assign to all products, selected products or selected categories. It's your choice.[/fancy_caption]
+Show field groups above or under the add to cart button. Assign to all products, selected products or selected categories. It's your choice.
 
 = Frontend Display =
 
-The fields will seamlessly integrate with your theme with minimum CSS added by the plugin. Apart from just selecting options the plugin will also display a clear options prices (if added) and totals.[/fancy_caption]
+The fields will seamlessly integrate with your theme with minimum CSS added by the plugin. Apart from just selecting options the plugin will also display a clear options prices (if added) and totals.
 
 = All Features =
 
@@ -87,6 +87,15 @@ We provide a limited support for the free version in the [plugin Support Forum](
 > **Get more WooCommerce plugins from WP Desk**<br />
 > We provide premium plugins for customizing checkout, shipping, invoicing and more. Check out our [premium WooCommerce plugins here →](https://www.wpdesk.net/products/)
 
+= Flexible Product Fields in a nutshell =
+
+Do you need to add some WooCommerce product fields for calculating additional cost in WooCommerce products? This plugin lets you add:
+
+* WooCommerce gift packaging additional cost
+* WooCommerce engravings additional cost
+* WooCommerce customer message additional cost
+* WooCommerce insurance additional cost
+
 == Installation	 ==
 
 You can install this plugin like any other WordPress plugin.
@@ -114,6 +123,10 @@ We provide a limited support for the free version in the [plugin Support Forum](
 3. Product fields frontend display.
 
 == Changelog ==
+
+= 1.0.3 - 2017-05-18 =
+* Load assets locally to prevent random changes in CDNs
+* Fixed error: Cannot find module "create-react-class"
 
 = 1.0.2 - 2017-04-27 =
 * Fixed variations pricing

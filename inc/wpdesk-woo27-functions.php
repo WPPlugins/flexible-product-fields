@@ -77,10 +77,10 @@ if ( !function_exists( 'wpdesk_get_order_meta' ) ) {
 					return $order->get_prices_include_tax();
 					break;
 				case '_date_created':
-					return $order->get_date_created();
+					return date( "Y-m-d H:i:s", get_date_created()->getTimestamp() );
 					break;
 				case '_date_modified':
-					return $order->get_date_modified();
+					return date( "Y-m-d H:i:s", $order->get_date_modified()->getTimestamp() );
 					break;
 				case '_discount_total':
 					return $order->get_discount_total();
@@ -194,7 +194,11 @@ if ( !function_exists( 'wpdesk_get_order_meta' ) ) {
 					break;
 				case '_completed_date':
 				case '_date_completed':
-					return $order->get_date_completed();
+					$date_completed = $order->get_date_completed();
+					if ( isset( $date_completed ) ) {
+						return date( "Y-m-d H:i:s", $date_completed->getTimestamp() );
+					}
+					return null;
 					break;
 				case '_date_paid':
 					return $order->get_date_paid();
@@ -204,7 +208,7 @@ if ( !function_exists( 'wpdesk_get_order_meta' ) ) {
 					break;
 
 				case 'order_date':
-					return date( "Y-m-d H:i:s", $order->get_date_created() );
+					return date( "Y-m-d H:i:s", $order->get_date_created()->getTimestamp() );
 					break;
 
 				default:
@@ -359,6 +363,30 @@ if ( !function_exists( 'wpdesk_update_product_meta' ) ) {
 		}
 	}
 }
+
+if ( !function_exists( 'wpdesk_get_variation_meta' ) ) {
+    function wpdesk_get_variation_meta( $variation, $meta_key, $single = false ) {
+        if ( version_compare( WC_VERSION, '2.7', '<' ) ) {
+            if ( is_numeric( $variation ) ) {
+                return get_post_meta( $variation, $meta_key, $single );
+            } else {
+                return get_post_meta( $variation->variation_id, $meta_key, $single );
+            }
+        } else {
+            if ( is_numeric( $variation ) ) {
+                $variation = wc_get_product( $variation );
+            }
+            switch ( $meta_key ) {
+                case '_stock_status' :
+                    return $variation->get_stock_status();
+                default:
+                    break;
+            }
+            return $variation->get_meta( $meta_key, $single );
+        }
+    }
+}
+
 
 if ( !function_exists( 'wpdesk_get_product_post' ) ) {
 	function wpdesk_get_product_post( WC_Product $product ) {

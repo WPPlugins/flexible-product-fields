@@ -3,7 +3,7 @@
 	Plugin Name: Flexible Product Fields
 	Plugin URI: https://wordpress.org/plugins/flexible-product-fields/
 	Description: Allow customers to customize WooCommerce products before adding them to cart. Add fields text or textarea.
-	Version: 1.0.2
+	Version: 1.0.3
 	Author: WP Desk
 	Author URI: https://www.wpdesk.net/
 	Text Domain: flexible-product-fields
@@ -110,22 +110,33 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
 	    $screen = get_current_screen();
         $suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 		if ( isset( $screen ) && ( $screen->id == 'edit-fpf_fields' || $screen->id == 'fpf_fields' ) ) {
+
 			wp_register_script( 'fpf_react', 'https://cdnjs.cloudflare.com/ajax/libs/react/15.4.2/react-with-addons' . $suffix . '.js', array(), null, false );
 			wp_enqueue_script( 'fpf_react' );
+
+
 			wp_register_script( 'fpf_react_dom', 'https://cdnjs.cloudflare.com/ajax/libs/react/15.4.2/react-dom' . $suffix . '.js', array(), null, false );
 			wp_enqueue_script( 'fpf_react_dom' );
-			wp_register_script( 'fpf_react_babel', 'https://unpkg.com/babel-standalone@6/babel' . $suffix . '.js', array(), null, false );
+
+			//wp_register_script( 'fpf_react_babel', 'https://unpkg.com/babel-standalone@6/babel' . $suffix . '.js', array(), null, false );
+			wp_register_script( 'fpf_react_babel', trailingslashit( $this->get_plugin_assets_url() ) . 'js/babel' . $suffix . '.js', array(), $this->scripts_version, false );
 			wp_enqueue_script( 'fpf_react_babel' );
-			wp_register_script( 'fpf_react_index', 'https://unpkg.com/classnames/index.js', array(), null, false );
+			//wp_register_script( 'fpf_react_index', 'https://unpkg.com/classnames/index.js', array(), null, false );
+			wp_register_script( 'fpf_react_index', trailingslashit( $this->get_plugin_assets_url() ) . 'js/classnames' . $suffix . '.js', array(), $this->scripts_version, false );
 			wp_enqueue_script( 'fpf_react_index' );
-			wp_register_script( 'fpf_react_autosize', 'https://unpkg.com/react-input-autosize/dist/react-input-autosize' . $suffix . '.js', array(), null, false );
+			//wp_register_script( 'fpf_react_autosize', 'https://unpkg.com/react-input-autosize/dist/react-input-autosize' . $suffix . '.js', array(), null, false );
+			//wp_register_script( 'fpf_react_autosize', 'https://unpkg.com/react-input-autosize@1.1.0/dist/react-input-autosize' . $suffix . '.js', array(), null, false );
+			wp_register_script( 'fpf_react_autosize', trailingslashit( $this->get_plugin_assets_url() ) . 'js/react-input-autosize' . $suffix . '.js', array(), $this->scripts_version, false );
 			wp_enqueue_script( 'fpf_react_autosize' );
-			wp_register_script( 'fpf_react_select', 'https://unpkg.com/react-select/dist/react-select' . $suffix . '.js', array(), null, false );
+			//wp_register_script( 'fpf_react_select', 'https://unpkg.com/react-select/dist/react-select' . $suffix . '.js', array(), null, false );
+			//wp_register_script( 'fpf_react_select', 'https://unpkg.com/react-select@1.0.0-rc.3/dist/react-select' . $suffix . '.js', array(), null, false );
+			wp_register_script( 'fpf_react_select', trailingslashit( $this->get_plugin_assets_url() ) . 'js/react-select' . $suffix . '.js', array(), $this->scripts_version, false );
 			wp_enqueue_script( 'fpf_react_select' );
-			wp_register_script( 'fpf_react_sortable', 'https://npmcdn.com/react-sortable-hoc/dist/umd/react-sortable-hoc' . $suffix . '.js', array(), null, false );
+			//wp_register_script( 'fpf_react_sortable', 'https://npmcdn.com/react-sortable-hoc/dist/umd/react-sortable-hoc' . $suffix . '.js', array(), null, false );
+			wp_register_script( 'fpf_react_sortable', trailingslashit( $this->get_plugin_assets_url() ) . 'js/react-sortable-hoc' . $suffix . '.js', array(), $this->scripts_version, false );
 			wp_enqueue_script( 'fpf_react_sortable' );
 
-			wp_enqueue_script( 'fpf_admin', trailingslashit( $this->get_plugin_assets_url() ) . 'js/fpf_admin.jsx', array(), $this->scripts_version );
+			wp_enqueue_script( 'fpf_admin', trailingslashit( $this->get_plugin_assets_url() ) . 'js/fpf_admin.jsx', array(), $this->scripts_version, false );
 
 			wp_localize_script( 'fpf_admin', 'fpf_admin',
 				array(
@@ -188,6 +199,7 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
         $this->cart = new FPF_Cart( $this, $this->product_fields, $this->product );
         require_once ( 'classes/fpf-post-type.php' );
 	    $this->fpf_post_type = new FPF_Post_Type( $this, $this->product_fields );
+	    require_once('classes/tracker.php');
     }
 
     public function hooks() {
@@ -251,6 +263,21 @@ function flexible_product_fields_init() {
 }
 flexible_product_fields_init();
 //add_action( 'init', 'flexible_product_fields_init' );
+
+add_action( 'plugins_loaded', 'flexible_product_fields_plugins_loaded', 10 );
+function flexible_product_fields_plugins_loaded() {
+	include( 'inc/class-wpdesk-tracker.php' );
+}
+
+
+/**
+ * Checks if Flexible Checkout Fields PRO is active
+ *
+ */
+function is_flexible_products_fields_pro_active() {
+	return wpdesk_is_plugin_active( 'flexible-product-fields-pro/flexible-product-fields-pro.php' );
+}
+
 
 if ( !function_exists( 'wpdesk__' ) ) {
     function wpdesk__( $text, $domain ) {
