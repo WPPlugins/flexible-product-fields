@@ -1,10 +1,10 @@
 === Flexible Product Fields WooCommerce ===
-Contributors: wpdesk, swoboda, jablonowski, byisk
+Contributors: wpdesk, swoboda, jablonowski, barczakszymon, ospiotr
 Donate link: https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/
 Tags: product fields woocommerce, product addons woocommerce, woocommerce product add-ons, woocommerce extra product options, woocommerce product customizer, woocommerce product fields manager, woocommerce product fields editor, woocommerce product engraving, woocommerce product insurance, woocommerce product add to cart, woocommerce product options, woocommerce product checkboxes
 Requires at least: 4.5
-Tested up to: 4.7.5
-Stable tag: 1.0.3
+Tested up to: 4.8
+Stable tag: 1.0.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -89,12 +89,17 @@ We provide a limited support for the free version in the [plugin Support Forum](
 
 = Flexible Product Fields in a nutshell =
 
-Do you need to add some WooCommerce product fields for calculating additional cost in WooCommerce products? This plugin lets you add:
+Do you need to add some WooCommerce product fields for calculating additional cost in WooCommerce products?
 
-* WooCommerce gift packaging additional cost
-* WooCommerce engravings additional cost
-* WooCommerce customer message additional cost
-* WooCommerce insurance additional cost
+Key features:
+
+* Make the purchasing experience as flowless as possible.
+* Give your users unique personalization fields.
+* Insert additional cost in WooCommerce Products.
+* WooCommerce gift packaging additional cost product fields.
+* WooCommerce engravings additional cost product fields.
+* Woocommerce customer message additional cost product fields.
+* Woocommerce insurance additional cost product fields.
 
 == Installation	 ==
 
@@ -123,6 +128,10 @@ We provide a limited support for the free version in the [plugin Support Forum](
 3. Product fields frontend display.
 
 == Changelog ==
+
+= 1.0.4 - 2017-05-30 =
+* Integrated WP Desk Tracker class to help us understand how you use the plugin (you need to opt in to enable it)
+* Added upgrade link to quick links
 
 = 1.0.3 - 2017-05-18 =
 * Load assets locally to prevent random changes in CDNs

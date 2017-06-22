@@ -3,12 +3,12 @@
 	Plugin Name: Flexible Product Fields
 	Plugin URI: https://wordpress.org/plugins/flexible-product-fields/
 	Description: Allow customers to customize WooCommerce products before adding them to cart. Add fields text or textarea.
-	Version: 1.0.3
+	Version: 1.0.4
 	Author: WP Desk
 	Author URI: https://www.wpdesk.net/
 	Text Domain: flexible-product-fields
 	Domain Path: /lang/
-	Tested up to: 4.7.4
+	Tested up to: 4.7.5
 
 	Copyright 2017 WP Desk Ltd.
 
@@ -250,6 +250,13 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
 			'<a href="https://www.wpdesk.' . $domain . '/docs/flexible-product-fields-woocommerce/">' . __( 'Documentation', 'flexible-product-fields' ) . '</a>',
 			'<a href="https://' . $domain_wp . 'wordpress.org/support/plugin/flexible-product-fields">' . __( 'Support', 'flexible-product-fields' ) . '</a>',
 		);
+
+        $pro_link = get_locale() === 'pl_PL' ? 'https://www.wpdesk.pl/sklep/flexible-product-fields-pro-woocommerce/' : 'https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/';
+        $utm = '?utm_source=wp-admin-plugins&utm_medium=link&utm_campaign=flexible-product-fields-plugins-upgrade-link';
+
+        if ( ! wpdesk_is_plugin_active( 'flexible-product-fields-pro/flexible-product-fields-pro.php' ) )
+            $plugin_links[] = '<a href="' . $pro_link . $utm . '" target="_blank" style="color:#d64e07;font-weight:bold;">' . __( 'Upgrade', 'flexible-shipping' ) . '</a>';
+
 		return array_merge( $plugin_links, $links );
 	}
 
@@ -262,16 +269,29 @@ function flexible_product_fields_init() {
 	$GLOBALS['plugin_template'] = new Flexible_Product_Fields( $flexible_product_fields_plugin_data );
 }
 flexible_product_fields_init();
-//add_action( 'init', 'flexible_product_fields_init' );
 
-add_action( 'plugins_loaded', 'flexible_product_fields_plugins_loaded', 10 );
+if ( !function_exists( 'wpdesk_tracker_enabled' ) ) {
+	function wpdesk_tracker_enabled() {
+		$tracker_enabled = true;
+		if ( !empty( $_SERVER['SERVER_ADDR'] ) && $_SERVER['SERVER_ADDR'] == '127.0.0.1' ) {
+			$tracker_enabled = false;
+		}
+		return apply_filters( 'wpdesk_tracker_enabled', $tracker_enabled );
+		// add_filter( 'wpdesk_tracker_enabled', '__return_true' );
+	}
+}
+
+add_action( 'plugins_loaded', 'flexible_product_fields_plugins_loaded', 9 );
 function flexible_product_fields_plugins_loaded() {
-	include( 'inc/class-wpdesk-tracker.php' );
+	if ( !class_exists( 'WPDesk_Tracker' ) ) {
+		include( 'inc/wpdesk-tracker/class-wpdesk-tracker.php' );
+		WPDesk_Tracker::init( basename( dirname( __FILE__ ) ) );
+	}
 }
 
 
 /**
- * Checks if Flexible Checkout Fields PRO is active
+ * Checks if Flexible Product Fields PRO is active
  *
  */
 function is_flexible_products_fields_pro_active() {
@@ -296,8 +316,3 @@ if ( !function_exists( 'wpdesk__e' ) ) {
         echo wpdesk__( $text, $domain );
     }
 }
-
-
-
-
-

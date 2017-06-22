@@ -14,14 +14,23 @@ if ( ! class_exists( 'WPDesk_Flexible_Product_Fields_Tracker' ) ) {
 		public function hooks() {
 			add_filter( 'wpdesk_tracker_data', array( $this, 'wpdesk_tracker_data' ), 11 );
 			add_filter( 'wpdesk_tracker_notice_screens', array( $this, 'wpdesk_tracker_notice_screens' ) );
+			add_filter( 'wpdesk_track_plugin_deactivation', array( $this, 'wpdesk_track_plugin_deactivation' ) );
 
-			add_filter( 'plugin_action_links_flexible-product-fields/flexible-product-fields.php', array( $this, 'plugin_action_links' ) );
-			add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ), 75 );
+			add_filter( 'plugin_action_links_flexible-product-fields/flexible-product-fields.php', array( $this, 'plugin_action_links' ), 1 );
 			add_action( 'activated_plugin', array( $this, 'activated_plugin' ), 10, 2 );
+		}
+
+		public function wpdesk_track_plugin_deactivation( $plugins ) {
+			$plugins['flexible-product-fields/flexible-product-fields.php'] = 'flexible-product-fields/flexible-product-fields.php';
+			return $plugins;
 		}
 
 		public function wpdesk_tracker_data( $data ) {
 			$plugin_data = array(
+				'field_types'       => array(),
+				'assign_to'         => array(),
+				'sections'          => array(),
+				'price_count'       => 0,
 			);
 			
 			if ( is_flexible_products_fields_pro_active() ) {
@@ -53,7 +62,30 @@ if ( ! class_exists( 'WPDesk_Flexible_Product_Fields_Tracker' ) ) {
 				'posts_per_page'    => -1,
 			));
 			foreach ( $posts as $post ) {
+				$assign_to = get_post_meta( $post->ID, '_assign_to', true );
+				if ( !isset( $plugin_data['assign_to'][$assign_to] ) ) {
+					$plugin_data['assign_to'][$assign_to] = 0;
+				}
+				$plugin_data['assign_to'][$assign_to]++;
 
+				$section = get_post_meta( $post->ID, '_section', true );
+				if ( !isset( $plugin_data['sections'][$section] ) ) {
+					$plugin_data['sections'][$section] = 0;
+				}
+				$plugin_data['sections'][$section]++;
+
+				$fields = get_post_meta( $post->ID, '_fields', true );
+				if ( is_array( $fields ) ) {
+					foreach ( $fields as $field ) {
+						if ( !isset( $plugin_data['field_types'][$field['type']] ) ) {
+							$plugin_data['field_types'][$field['type']] = 0;
+						}
+						$plugin_data['field_types'][$field['type']]++;
+						if ( !empty($field['price']) ) {
+							$plugin_data['price_count']++;
+						}
+					}
+				}
 			}
 
 			$data['flexible_product_fields'] = $plugin_data;
@@ -70,6 +102,9 @@ if ( ! class_exists( 'WPDesk_Flexible_Product_Fields_Tracker' ) ) {
 		}
 
 		public function plugin_action_links( $links ) {
+			if ( !wpdesk_tracker_enabled() ) {
+				return $links;
+			}
 			$options = get_option('wpdesk_helper_options', array() );
 			if ( empty( $options['wpdesk_tracker_agree'] ) ) {
 				$options['wpdesk_tracker_agree'] = '0';
@@ -86,15 +121,11 @@ if ( ! class_exists( 'WPDesk_Flexible_Product_Fields_Tracker' ) ) {
 			return array_merge( $plugin_links, $links );
 		}
 
-		public function admin_enqueue_scripts() {
-			$screen = get_current_screen();
-			if ( $screen->id == 'admin_page_wpdesk_tracker' ) {
-				wp_register_style( 'wpdesk-helper-tracker', plugin_dir_url( __FILE__ ) . '../assets/css/tracker.css', array(), self::$script_version, 'all' );
-				wp_enqueue_style( 'wpdesk-helper-tracker' );
-			}
-		}
 
 		public function activated_plugin( $plugin, $network_wide ) {
+			if ( !wpdesk_tracker_enabled() ) {
+				return;
+			}
 			if ( $plugin == 'flexible-product-fields/flexible-product-fields.php' ) {
 				$options = get_option('wpdesk_helper_options', array() );
 
@@ -118,4 +149,16 @@ if ( ! class_exists( 'WPDesk_Flexible_Product_Fields_Tracker' ) ) {
 
 	new WPDesk_Flexible_Product_Fields_Tracker();
 
+}
+
+if ( !function_exists( 'wpdesk_activated_plugin_activation_date' ) ) {
+	function wpdesk_activated_plugin_activation_date( $plugin, $network_wide ) {
+		$option_name = 'plugin_activation_' . $plugin;
+		$activation_date = get_option( $option_name, '' );
+		if ( $activation_date == '' ) {
+			$activation_date = current_time( 'mysql' );
+			update_option( $option_name, $activation_date );
+		}
+	}
+	add_action( 'activated_plugin', 'wpdesk_activated_plugin_activation_date', 10, 2 );
 }
