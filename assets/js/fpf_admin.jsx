@@ -198,7 +198,7 @@ class FPF_Option extends React.Component {
                     </select>
                 </td>
                 <td>
-                    <input type="number" className="fpf-field-price" name="field_price" value={this.state.data.price} onChange={this.onChangePrice}/>
+                    <input type="number" className="fpf-field-price" name="field_price" value={this.state.data.price} onChange={this.onChangePrice} step="0.01" />
                 </td>
                 <td className="fpf-row-handle">
                     <a className="fpf-option-delete dashicons dashicons-trash" onClick={() => this.props.onRemove(this.state.data.id)}> </a>
@@ -543,7 +543,9 @@ class FPF_Field extends React.Component {
                                     <td className="fpf-input">
                                         <input type="number" className="fpf-field-price"
                                                id={"field_price_" + this.state.id} name="field_price"
-                                               value={this.state.data.price} onChange={this.onChangePrice}/>
+                                               value={this.state.data.price} onChange={this.onChangePrice}
+                                               step="0.01"
+                                        />
                                     </td>
                                 </tr>
 

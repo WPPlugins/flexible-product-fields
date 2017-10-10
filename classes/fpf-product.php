@@ -32,7 +32,7 @@ class FPF_Product {
 
     private function validate_field( $field, $value ) {
         if ( isset( $field['required'] ) && $field['required'] == '1' && ( empty( $value ) || $value == '' ) ) {
-            throw new Exception( sprintf( __( '<strong>%s</strong>  is required field.' ), wpdesk__( $field['title'], 'flexible-product-fields' ) ) );
+            throw new Exception( sprintf( __( '<strong>%s</strong>  is required field.', 'flexible-product-fields' ), wpdesk__( $field['title'], 'flexible-product-fields' ) ) );
         }
     }
 

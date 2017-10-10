@@ -3,12 +3,15 @@
 	Plugin Name: Flexible Product Fields
 	Plugin URI: https://wordpress.org/plugins/flexible-product-fields/
 	Description: Allow customers to customize WooCommerce products before adding them to cart. Add fields text or textarea.
-	Version: 1.0.4
+	Version: 1.0.5
 	Author: WP Desk
 	Author URI: https://www.wpdesk.net/
 	Text Domain: flexible-product-fields
 	Domain Path: /lang/
-	Tested up to: 4.7.5
+	Requires at least: 4.5
+	Tested up to: 4.9
+	WC requires at least: 2.6.14
+    WC tested up to: 3.2.0
 
 	Copyright 2017 WP Desk Ltd.
 
@@ -40,7 +43,7 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
 
     static 		$_instance = null;
     private     $fpf_post_type = null;
-    private     $scripts_version = '3';
+    private     $scripts_version = '4';
 
     public function __construct( $plugin_data ) {
 
@@ -138,6 +141,20 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
 
 			wp_enqueue_script( 'fpf_admin', trailingslashit( $this->get_plugin_assets_url() ) . 'js/fpf_admin.jsx', array(), $this->scripts_version, false );
 
+			$number_step = '1';
+
+			$price_decimals = wc_get_price_decimals();
+			if ( $price_decimals == 1 ) {
+				$number_step = '0.1';
+			}
+			else {
+				$number = '0.';
+				for ( $i = 1; $i < $price_decimals; $i++ ) {
+					$number_step .= '0';
+				}
+				$number_step .= '1';
+			}
+
 			wp_localize_script( 'fpf_admin', 'fpf_admin',
 				array(
 					'rest_url'                  => esc_url_raw( rest_url() ),
@@ -179,6 +196,7 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
 					'price_adv'                 => __( 'Price fields are available in PRO version.' ),
 					'price_adv_link'            => $pro_link,
 					'price_adv_link_text'       => __( 'Upgrade to PRO →' ),
+					'number_step'               => $number_step
 				)
 			);
 
@@ -247,7 +265,7 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
 		}
 		$plugin_links = array(
 			'<a href="' . admin_url( 'edit.php?post_type=fpf_fields') . '">' . __( 'Settings', 'flexible-product-fields' ) . '</a>',
-			'<a href="https://www.wpdesk.' . $domain . '/docs/flexible-product-fields-woocommerce/">' . __( 'Documentation', 'flexible-product-fields' ) . '</a>',
+			'<a href="https://www.wpdesk.' . $domain . '/docs/flexible-product-fields-woocommerce/?utm_source=wp-admin-plugins&utm_medium=quick-link&utm_campaign=flexible-product-fields-docs-link">' . __( 'Documentation', 'flexible-product-fields' ) . '</a>',
 			'<a href="https://' . $domain_wp . 'wordpress.org/support/plugin/flexible-product-fields">' . __( 'Support', 'flexible-product-fields' ) . '</a>',
 		);
 
@@ -270,16 +288,6 @@ function flexible_product_fields_init() {
 }
 flexible_product_fields_init();
 
-if ( !function_exists( 'wpdesk_tracker_enabled' ) ) {
-	function wpdesk_tracker_enabled() {
-		$tracker_enabled = true;
-		if ( !empty( $_SERVER['SERVER_ADDR'] ) && $_SERVER['SERVER_ADDR'] == '127.0.0.1' ) {
-			$tracker_enabled = false;
-		}
-		return apply_filters( 'wpdesk_tracker_enabled', $tracker_enabled );
-		// add_filter( 'wpdesk_tracker_enabled', '__return_true' );
-	}
-}
 
 add_action( 'plugins_loaded', 'flexible_product_fields_plugins_loaded', 9 );
 function flexible_product_fields_plugins_loaded() {

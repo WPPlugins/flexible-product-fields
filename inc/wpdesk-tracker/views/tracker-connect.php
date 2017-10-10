@@ -66,19 +66,4 @@
             jQuery(this).parent().addClass('open');
         }
 	});
-    jQuery(document).on('click', '#wpdesk_tracker_allow_button',function(e){
-        e.preventDefault();
-        var href = jQuery(this).attr('href');
-        jQuery.ajax( '<?php echo admin_url('admin-ajax.php'); ?>',
-            {
-                type: 'POST',
-                data: {
-                    action: 'wpdesk_tracker_notice_handler',
-                    type: 'allow',
-                }
-            }
-        ).always(function() {
-            window.location.href = href;
-        });
-    });
 </script>

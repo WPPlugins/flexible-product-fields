@@ -3,7 +3,7 @@
  * WP Desk Tracker
  *
  * @class 		WPDESK_Tracker
- * @version		2.3.0
+ * @version		1.3.1
  * @package		WPDESK/Helper
  * @category	Class
  * @author 		WP Desk
@@ -23,6 +23,10 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 
 		public static $plugin_basename = '';
 
+		public static $dismiss_coupon = false;
+
+		public static $message_version = '3';
+
 		/**
 		 * URL to the WP Desk Tracker API endpoint.
 		 * @var string
@@ -36,6 +40,7 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 		public static function init( $plugin_basename ) {
 			self::$plugin_basename = $plugin_basename;
 			add_action( 'plugins_loaded', array( __CLASS__, 'load_plugin_text_domain') );
+			add_action( 'admin_init', array( __CLASS__, 'init_schedule') );
 			add_action( 'admin_enqueue_scripts', array( __CLASS__, 'admin_enqueue_scripts' ), 100 );
 			add_action( 'wpdesk_tracker_send_event', array( __CLASS__, 'send_tracking_data' ) );
 			add_action( 'admin_menu', array( __CLASS__, 'admin_menu' )  );
@@ -43,20 +48,29 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 			add_action( 'admin_notices', array( __CLASS__, 'admin_notices' )  );
 			add_action( 'wp_ajax_wpdesk_tracker_notice_handler', array( __CLASS__, 'wp_ajax_wpdesk_tracker_notice_handler' ) );
 			add_action( 'wp_ajax_wpdesk_tracker_deactivation_handler', array( __CLASS__, 'wp_ajax_wpdesk_tracker_deactivation_handler' ) );
+
 			add_action( 'update_option_wpdesk_helper_options', array( __CLASS__, 'update_option_wpdesk_helper_options' ), 10, 3 );
+			add_filter( 'option_wpdesk_helper_options', array( __CLASS__, 'option_wpdesk_helper_options' ), 10, 2 );
+			add_filter( 'default_option_wpdesk_helper_options', array( __CLASS__, 'default_option_wpdesk_helper_options' ), 10, 3 );
 
 			add_filter( 'wpdesk_tracker_data', array( __CLASS__, 'wpdesk_tracker_data_license_emails' ) );
 			add_filter( 'wpdesk_tracker_data', array( __CLASS__, 'wpdesk_tracker_data_shipping_country_per_order' ) );
 			add_filter( 'wpdesk_tracker_data', array( __CLASS__, 'wpdesk_tracker_data_shipping_classes' ) );
 			add_filter( 'wpdesk_tracker_data', array( __CLASS__, 'wpdesk_tracker_data_product_variations' ) );
 			add_filter( 'wpdesk_tracker_data', array( __CLASS__, 'wpdesk_tracker_data_orders_per_month' ) );
+			add_filter( 'wpdesk_tracker_data', array( __CLASS__, 'wpdesk_tracker_data_shipping_methods_in_zones' ) );
+
+			add_filter( 'wpdesk_tracker_data', array( __CLASS__, 'wpdesk_tracker_message_version' ) );
 
 			global $pagenow;
 			if ( 'plugins.php' === $pagenow ) {
 				add_action( 'admin_footer', array( __CLASS__, 'admin_footer' ) );
 			}
 
-			$options = get_option('wpdesk_helper_options', array() );
+		}
+
+		public static function init_schedule() {
+			$options = get_option( 'wpdesk_helper_options' );
 			if ( !is_array( $options ) ) {
 				$options = array();
 			}
@@ -78,7 +92,7 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 		}
 
 		public static function admin_footer() {
-			if ( wpdesk_tracker_enabled() ) {
+			if ( wpdesk_tracker_enabled() && !apply_filters( 'wpdesk_tracker_do_not_ask', false ) ) {
 				$plugins = array(
 					'wpdesk-helper/wpdesk-helper.php' => 'wpdesk-helper/wpdesk-helper.php'
 				);
@@ -120,6 +134,10 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 
 
 		public static function wp_ajax_wpdesk_tracker_notice_handler() {
+			$option = get_option( 'wpdesk_helper_options' );
+			if ( !$option ) {
+				add_option( 'wpdesk_helper_options', array() );
+			}
 			$type = '';
 			if ( isset( $_REQUEST['type'] ) ) {
 				$type = $_REQUEST['type'];
@@ -156,10 +174,15 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 				update_option( 'wpdesk_helper_options', $options );
 			}
 			if ( $type == 'dismiss_coupon' ) {
+				self::$dismiss_coupon = true;
 				$options = get_option('wpdesk_helper_options', array() );
 				if ( !is_array( $options ) ) {
 					$options = array();
 				}
+				remove_action( 'update_option_wpdesk_helper_options', array( __CLASS__, 'update_option_wpdesk_helper_options' ), 10, 3 );
+				unset( $options['wpdesk_tracker_agree'] );
+				update_option( 'wpdesk_helper_options', $options );
+				add_action( 'update_option_wpdesk_helper_options', array( __CLASS__, 'update_option_wpdesk_helper_options' ), 10, 3 );
 				delete_option( 'wpdesk_tracker_notice' );
 				$options['wpdesk_tracker_agree'] = '0';
 				update_option( 'wpdesk_helper_options', $options );
@@ -169,28 +192,46 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 
 		public static function update_option_wpdesk_helper_options( $old_value, $value, $option ) {
 			if ( empty( $old_value ) ) {
-				$old_value = array( 'wpdesk_tracker_agree' => '0' );
+				$old_value = array( 'wpdesk_tracker_agree' => '-1' );
 			}
-			if ( empty( $old_value['wpdesk_tracker_agree'] ) ) {
-				$old_value['wpdesk_tracker_agree'] = '0';
+			if ( !isset( $old_value['wpdesk_tracker_agree'] ) ) {
+				$old_value['wpdesk_tracker_agree'] = '-1';
 			}
 			if ( empty( $value ) ) {
-				$value = array( 'wpdesk_tracker_agree' => '0' );
+				$value = array( 'wpdesk_tracker_agree' => '-1' );
 			}
-			if ( empty( $value['wpdesk_tracker_agree'] ) ) {
-				$value['wpdesk_tracker_agree'] = '0';
+			if ( !isset( $value['wpdesk_tracker_agree'] ) ) {
+				$value['wpdesk_tracker_agree'] = '-1';
 			}
-			if ( $old_value['wpdesk_tracker_agree'] == '0' ) {
+			if ( $old_value['wpdesk_tracker_agree'] != '1' ) {
 				if ( $value['wpdesk_tracker_agree'] == '1' ) {
 					self::send_tracking_data( true, 'agree' );
 				}
 			}
-			if ( $old_value['wpdesk_tracker_agree'] == '1' ) {
+			if ( $old_value['wpdesk_tracker_agree'] != '0' ) {
 				if ( $value['wpdesk_tracker_agree'] == '0' ) {
 					self::send_tracking_data( true, 'no' );
 					update_option( 'wpdesk_tracker_notice', 'dismiss_all' );
 				}
 			}
+		}
+
+		public static function option_wpdesk_helper_options( $value, $option ) {
+			if ( apply_filters( 'wpdesk_tracker_do_not_ask', false ) ) {
+				if ( !is_array( $value ) ) {
+					$value = array();
+				}
+				$value['wpdesk_tracker_agree'] = 1;
+			}
+			return $value;
+		}
+
+		public static function default_option_wpdesk_helper_options( $default, $option = null, $passed_default = null ) {
+			if ( apply_filters( 'wpdesk_tracker_do_not_ask', false ) ) {
+				$default = array();
+				$default['wpdesk_tracker_agree'] = 1;
+			}
+			return $default;
 		}
 
 		public static function admin_notices() {
@@ -212,6 +253,7 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 						$user     = wp_get_current_user();
 						$username = $user->first_name ? $user->first_name : $user->user_login;
 						$terms_url = get_locale() == 'pl_PL' ? 'https://www.wpdesk.pl/dane-uzytkowania/' : 'https://www.wpdesk.net/usage-tracking/';
+						$shop_url = get_locale() == 'pl_PL' ? 'https://www.wpdesk.pl/' : 'https://www.wpdesk.net/';
 						include( 'views/tracker-notice.php' );
 					}
 				}
@@ -259,10 +301,19 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 						$options = array();
 					}
 					if ( $_GET['allow'] == '0' ) {
+						remove_action( 'update_option_wpdesk_helper_options', array( __CLASS__, 'update_option_wpdesk_helper_options' ), 10, 3 );
+						unset( $options['wpdesk_tracker_agree'] );
+						update_option( 'wpdesk_helper_options', $options );
+						add_action( 'update_option_wpdesk_helper_options', array( __CLASS__, 'update_option_wpdesk_helper_options' ), 10, 3 );
 						$options['wpdesk_tracker_agree'] = '0';
 						update_option( 'wpdesk_helper_options', $options );
+						update_option( 'wpdesk_tracker_notice', '1' );
 					}
 					else {
+						remove_action( 'update_option_wpdesk_helper_options', array( __CLASS__, 'update_option_wpdesk_helper_options' ), 10, 3 );
+						unset( $options['wpdesk_tracker_agree'] );
+						update_option( 'wpdesk_helper_options', $options );
+						add_action( 'update_option_wpdesk_helper_options', array( __CLASS__, 'update_option_wpdesk_helper_options' ), 10, 3 );
 						delete_option( 'wpdesk_tracker_notice' );
 						update_option( 'wpdesk_tracker_agree', '1' );
 						$options['wpdesk_tracker_agree'] = '1';
@@ -356,6 +407,42 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 			return $data;
 		}
 
+		public static function wpdesk_tracker_data_shipping_methods_in_zones( $data ) {
+			if ( class_exists( 'WC_Shipping_Zones' )) {
+				$other_zones = WC_Shipping_Zones::get_zones();
+				$zones = array();
+				foreach ( $other_zones as $zone ) {
+					$zones[] = WC_Shipping_Zones::get_zone_by( 'zone_id', $zone['zone_id'] );
+				}
+				$zones[] = WC_Shipping_Zones::get_zone_by();
+				$data['shipping_methods_by_title'] = array();
+				$data['shipping_zones_by_name'] = array();
+				foreach ( $zones as $zone ) {
+					if ( empty( $data['shipping_zones_by_name'][$zone->get_zone_name()] ) ) {
+						$data['shipping_zones_by_name'][$zone->get_zone_name()] = 1;
+					}
+					else {
+						$data['shipping_zones_by_name'][$zone->get_zone_name()]++;
+					}
+					foreach ( $zone->get_shipping_methods() as $shipping_method ) {
+						if ( empty( $data['shipping_methods_by_title'][$shipping_method->method_title] ) ) {
+							$data['shipping_methods_by_title'][$shipping_method->method_title] = 1;
+						}
+						else {
+							$data['shipping_methods_by_title'][$shipping_method->method_title]++;
+						}
+					}
+				}
+			}
+			return $data;
+		}
+
+		public static function wpdesk_tracker_message_version( $data ) {
+
+			$data['message_version'] = self::$message_version;
+
+			return $data;
+		}
 
 		public static function send_deactivation_data() {
 
@@ -449,6 +536,10 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 			}
 			else {
 				$params = array( 'click_action' => 'no' );
+				if ( self::$dismiss_coupon ) {
+					$params = array( 'click_action' => 'no_coupon' );
+				}
+				$params['url'] = home_url();
 			}
 
 			$params['localhost'] = 'no';
@@ -801,4 +892,16 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 		}
 	}
 
+}
+
+if ( !function_exists( 'wpdesk_tracker_enabled' ) ) {
+	function wpdesk_tracker_enabled() {
+		$tracker_enabled = true;
+		if ( !empty( $_SERVER['SERVER_ADDR'] ) && $_SERVER['SERVER_ADDR'] == '127.0.0.1' ) {
+			$tracker_enabled = false;
+		}
+		return apply_filters( 'wpdesk_tracker_enabled', $tracker_enabled );
+		// add_filter( 'wpdesk_tracker_enabled', '__return_true' );
+		// add_filter( 'wpdesk_tracker_do_not_ask', '__return_true' );
+	}
 }

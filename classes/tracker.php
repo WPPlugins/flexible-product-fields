@@ -102,7 +102,7 @@ if ( ! class_exists( 'WPDesk_Flexible_Product_Fields_Tracker' ) ) {
 		}
 
 		public function plugin_action_links( $links ) {
-			if ( !wpdesk_tracker_enabled() ) {
+			if ( !wpdesk_tracker_enabled() || apply_filters( 'wpdesk_tracker_do_not_ask', false ) ) {
 				return $links;
 			}
 			$options = get_option('wpdesk_helper_options', array() );
@@ -139,8 +139,10 @@ if ( ! class_exists( 'WPDesk_Flexible_Product_Fields_Tracker' ) ) {
 				if ( $options['wpdesk_tracker_agree'] == '0' && $wpdesk_tracker_skip_plugin == '0' ) {
 					update_option( 'wpdesk_tracker_notice', '1' );
 					update_option( 'wpdesk_tracker_skip_flexible_product_fields', '1' );
-					wp_redirect( admin_url( 'admin.php?page=wpdesk_tracker&plugin=flexible-product-fields/flexible-product-fields.php' ) );
-					exit;
+					if ( !apply_filters( 'wpdesk_tracker_do_not_ask', false ) ) {
+						wp_redirect( admin_url( 'admin.php?page=wpdesk_tracker&plugin=flexible-product-fields/flexible-product-fields.php' ) );
+						exit;
+					}
 				}
 			}
 		}
