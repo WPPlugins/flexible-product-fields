@@ -160,7 +160,8 @@ class FPF_Cart {
     }
 
     public function woocommerce_add_cart_item_data( $cart_item_data, $product_id, $variation_id ) {
-        $product_data = wc_get_product( $variation_id ? $variation_id : $product_id );
+	    $product_data = wc_get_product( $product_id );
+        //$product_data = wc_get_product( $variation_id ? $variation_id : $product_id );
         $fields = $this->_product->get_fields_for_product( $product_data );
         foreach ( $fields['fields'] as $field ) {
             $data = $this->get_field_data( $field, $product_id, $variation_id );
