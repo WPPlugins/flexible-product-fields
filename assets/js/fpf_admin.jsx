@@ -26,6 +26,15 @@ let { SortableContainer, SortableElement, SortableHandle, arrayMove } = window.S
 const DragHandle = SortableHandle(() => <span className="fpf-drag"><span className="dashicons dashicons-menu"></span></span>);
 
 
+const SortableItemOptionsNoPrice = SortableElement (
+    ( {value, i, onRemove} ) =>
+        <FPF_Option_No_Price
+            value={value}
+            i={i}
+            onRemove={onRemove}
+        />
+);
+
 const SortableItemOptions = SortableElement (
     ( {value, i, onRemove} ) =>
             <FPF_Option
@@ -35,6 +44,47 @@ const SortableItemOptions = SortableElement (
             />
 );
 
+const SortableItemRules = SortableElement (
+    ( {value, i, onRemove} ) =>
+        <FPF_Rule
+            value={value}
+            i={i}
+            onRemove={onRemove}
+        />
+);
+
+const SortableListRules = SortableContainer(({items,onRemove}) => {
+    return (
+        <tbody>
+        {items.map((value, index) =>
+            <SortableItemRules
+                key={`item-${value.id}`}
+                index={index}
+                i={index}
+                value={value}
+                onRemove={onRemove}
+            />
+        )}
+        </tbody>
+    );
+});
+
+
+const SortableListOptionsNoPrice = SortableContainer(({items,onRemove}) => {
+    return (
+        <tbody>
+        {items.map((value, index) =>
+            <SortableItemOptionsNoPrice
+                key={`item-${value.id}`}
+                index={index}
+                i={index}
+                value={value}
+                onRemove={onRemove}
+            />
+        )}
+        </tbody>
+    );
+});
 
 const SortableListOptions = SortableContainer(({items,onRemove}) => {
     return (
@@ -51,8 +101,6 @@ const SortableListOptions = SortableContainer(({items,onRemove}) => {
         </tbody>
     );
 });
-
-
 
 const SortableItem = SortableElement (
     ( {value, i, onRemove} ) =>
@@ -100,21 +148,12 @@ class SortableComponent extends React.Component {
         }
         this.setState({items: items});
         Fields.setState( { fields: this.state.items } );
-/*
-        if ( typeof i != "undefined" ) {
-            let items = this.state.items;
-            items.splice(i, 1);
-            this.setState({items: items});
-            Fields.setState( { fields: this.state.items } );
-        }
-*/
     }
 
     onSortEnd = ( {oldIndex, newIndex} ) => {
         this.setState({
             items: arrayMove( this.state.items, oldIndex, newIndex )
         });
-        //console.log( this.state.items );
         Fields.setState( { fields: this.state.items } );
         fpf_settings.fields = this.state.items;
     };
@@ -129,6 +168,56 @@ class SortableComponent extends React.Component {
             />
         )
     }
+}
+
+
+
+class FPF_Option_No_Price extends React.Component {
+
+    constructor(props) {
+        super( props );
+        this.state = {
+            data: props.value,
+        };
+
+        this.onChangeValue = this.onChangeValue.bind(this);
+        this.onChangeLabel = this.onChangeLabel.bind(this);
+    }
+
+    onChangeValue(event) {
+        let data2 = this.state.data;
+        data2.value = event.target.value;
+        this.setState( { data: data2 } );
+    }
+
+    onChangeLabel(event) {
+        let data2 = this.state.data;
+        data2.label = event.target.value;
+        this.setState( { data: data2 } );
+    }
+
+    render() {
+        return (
+            <tr>
+                <td className="fpf-row-handle">
+                    <DragHandle/>
+                </td>
+                <td>
+                    <input type="text" className="fpf-field-option-value" name="option_value" value={this.state.data.value} onChange={this.onChangeValue}/>
+                </td>
+                <td>
+                    <input type="text" className="fpf-field-option-label" name="option_label" value={this.state.data.label} onChange={this.onChangeLabel}/>
+                </td>
+                <td>
+                    {fpf_admin.price_adv} <a href={fpf_admin.price_adv_link}>{fpf_admin.price_adv_link_text}</a>
+                </td>
+                <td className="fpf-row-handle">
+                    <a className="fpf-option-delete dashicons dashicons-trash" onClick={() => this.props.onRemove(this.state.data.id)}> </a>
+                </td>
+            </tr>
+        )
+    }
+
 }
 
 
@@ -209,6 +298,121 @@ class FPF_Option extends React.Component {
 
 }
 
+class FPF_Rule extends React.Component {
+
+    constructor(props) {
+        super( props );
+        let fields = [];
+        let values = [];
+        jQuery.each(fpf_settings['fields'], function( index, value) {
+            if ( value.type == 'select' || value.type == 'radio' ) {
+                fields.push( value );
+                if ( props.value.field == value.id ) {
+                    jQuery.each(value.options, function (option_index, option_value) {
+                        values.push(option_value);
+                    });
+                }
+            }
+            if ( value.type == 'checkbox' ) {
+                fields.push( value );
+                if ( props.value.field == value.id ) {
+                    values.push({value: 'checked', label: fpf_admin.checked_label});
+                    values.push({value: 'unchecked', label: fpf_admin.unchecked_label});
+                }
+            }
+        });
+        this.state = {
+            data: props.value,
+            fields: fields,
+            field_values: values,
+        };
+
+        this.onChangeField = this.onChangeField.bind(this);
+        this.onChangeCompare = this.onChangeCompare.bind(this);
+        this.onChangeFieldValue = this.onChangeFieldValue.bind(this);
+    }
+
+    onChangeField(event) {
+        let data2 = this.state.data;
+        data2.field = event.target.value;
+        data2.field_value = '';
+        let fields = [];
+        let values = [];
+        jQuery.each(fpf_settings['fields'], function( index, value) {
+            if ( value.type == 'select' || value.type == 'radio' ) {
+                fields.push( value );
+                if ( data2.field == value.id ) {
+                    jQuery.each(value.options, function (option_index, option_value) {
+                        values.push(option_value);
+                    });
+                }
+            }
+            if ( value.type == 'checkbox' ) {
+                fields.push( value );
+                if ( data2.field == value.id ) {
+                    values.push( { value: 'checked', label: fpf_admin.checked_label } );
+                    values.push( { value: 'unchecked', label: fpf_admin.unchecked_label } );
+                }
+            }
+        });
+        this.setState( {
+            data: data2,
+            fields: fields,
+            field_values: values,
+        } );
+        this.forceUpdate();
+    }
+
+    onChangeCompare(event) {
+        let data2 = this.state.data;
+        data2.compare = event.target.value;
+        this.setState( { data: data2 } );
+    }
+
+    onChangeFieldValue(event) {
+        let data2 = this.state.data;
+        data2.field_value = event.target.value;
+        this.setState( { data: data2 } );
+    }
+
+
+    render() {
+        return (
+            <tr>
+                <td className="fpf-row-handle">
+                    <DragHandle/>
+                </td>
+                <td>
+                    <select name="field_logic_field" onChange={this.onChangeField} value={this.state.data.field}>
+                        <option>{fpf_admin.logic_select_field}</option>
+                        {this.state.fields.map((value, index) =>
+                            <option key={index} value={value.id}>{value.title}</option>
+                        )}
+                    </select>
+                </td>
+                <td>
+                    <select name="field_logic_compare" onChange={this.onChangeCompare} value={this.state.data.compare}>
+                        <option value="is">{fpf_admin.logic_compare_is}</option>
+                        <option value="is_not">{fpf_admin.logic_compare_is_not}</option>
+                    </select>
+                </td>
+                <td>
+                    <select name="field_logic_field_value" onChange={this.onChangeFieldValue} value={this.state.data.field_value}>
+                        <option>{fpf_admin.logic_select_field_value}</option>
+                        {this.state.field_values.map((value, index) =>
+                            <option key={index} value={value.value}>{value.label}</option>
+                        )}
+                    </select>
+                </td>
+                <td className="fpf-row-handle">
+                    <a className="fpf-rule-delete dashicons dashicons-trash" onClick={() => this.props.onRemove(this.state.data.id)}> </a>
+                </td>
+            </tr>
+        )
+    }
+
+}
+
 class FPF_Field extends React.Component {
 
     constructor(props) {
@@ -218,18 +422,29 @@ class FPF_Field extends React.Component {
             i: props.i,
             key: props.key,
             other: props.other,
+            id: props.data.id,
         };
         if ( typeof this.state.data.options == 'undefined' ) {
             this.state.data.options = [];
         }
+        if ( typeof this.state.data.logic_rules == 'undefined' ) {
+            this.state.data.logic_rules = [];
+        }
         this.onChangeTitle = this.onChangeTitle.bind(this);
         this.onChangeType = this.onChangeType.bind(this);
         this.onChangeRequired = this.onChangeRequired.bind(this);
+        this.onChangeMaxLength = this.onChangeMaxLength.bind(this);
         this.onChangeCssClass = this.onChangeCssClass.bind(this);
         this.onChangePlaceholder = this.onChangePlaceholder.bind(this);
         this.onChangeValue = this.onChangeValue.bind(this);
         this.onChangePriceType = this.onChangePriceType.bind(this);
         this.onChangePrice = this.onChangePrice.bind(this);
+        this.onChangeDateFormat = this.onChangeDateFormat.bind(this);
+        this.onChangeDaysBefore = this.onChangeDaysBefore.bind(this);
+        this.onChangeDaysAfter = this.onChangeDaysAfter.bind(this);
+
+        this.onChangeLogic = this.onChangeLogic.bind(this);
+        this.onChangeLogicOperator = this.onChangeLogicOperator.bind(this);
 
         this.onClickToggleDisplay = this.onClickToggleDisplay.bind(this);
         this.handleMouseEnter = this.handleMouseEnter.bind(this);
@@ -237,6 +452,9 @@ class FPF_Field extends React.Component {
 
         this.handleAddOption = this.handleAddOption.bind(this);
         this.onRemoveOption = this.onRemoveOption.bind(this);
+
+        this.handleAddRule = this.handleAddRule.bind(this);
+        this.onRemoveRule = this.onRemoveRule.bind(this);
 
     }
 
@@ -261,6 +479,12 @@ class FPF_Field extends React.Component {
     onChangeRequired(event) {
         let data2 = this.state.data;
         data2.required = !data2.required;
+        this.setState( { data: data2 } );
+    }
+
+    onChangeMaxLength(event) {
+        let data2 = this.state.data;
+        data2.max_length = event.target.value;
         this.setState( { data: data2 } );
     }
 
@@ -297,6 +521,36 @@ class FPF_Field extends React.Component {
     onChangePrice(event) {
         let data2 = this.state.data;
         data2.price = event.target.value;
+        this.setState( { data: data2 } );
+    }
+
+    onChangeDateFormat(event) {
+        let data2 = this.state.data;
+        data2.date_format = event.target.value;
+        this.setState( { data: data2 } );
+    }
+
+    onChangeDaysBefore(event) {
+        let data2 = this.state.data;
+        data2.days_before = event.target.value;
+        this.setState( { data: data2 } );
+    }
+
+    onChangeDaysAfter(event) {
+        let data2 = this.state.data;
+        data2.days_after = event.target.value;
+        this.setState( { data: data2 } );
+    }
+
+    onChangeLogic(event) {
+        let data2 = this.state.data;
+        data2.logic = !data2.logic;
+        this.setState( { data: data2 } );
+    }
+
+    onChangeLogicOperator(event) {
+        let data2 = this.state.data;
+        data2.logic_operator = event.target.value;
         this.setState( { data: data2 } );
     }
 
@@ -353,6 +607,48 @@ class FPF_Field extends React.Component {
         }
         this.setState({data: data});
     }
+
+
+    handleAddRule(event) {
+
+        event.preventDefault();
+
+        let data = this.state.data;
+        if ( typeof data.logic_rules == 'undefined' ) {
+            data.logic_rules = [];
+        }
+
+        var key = "fpf_"+Math.floor((Math.random() * 10000000) + 1);
+        var rule = { id: key, field: '', compare: '', field_value: '' };
+
+        data.logic_rules.push( rule );
+
+        this.setState(
+            { data: data }
+        );
+    }
+
+    onSortEndRules = ( {oldIndex, newIndex} ) => {
+        let data = this.state.data;
+        data.logic_rules = arrayMove( data.logic_rules, oldIndex, newIndex );
+        this.setState({
+            data: data
+        });
+
+    };
+
+    onRemoveRule( i ) {
+        let data = this.state.data;
+        for ( var n = 0 ; n < data.logic_rules.length ; n++) {
+            if ( data.logic_rules[n].id == i ) {
+                var removedObject = data.logic_rules.splice(n,1);
+                removedObject = null;
+                break;
+            }
+        }
+        this.setState({data: data});
+    }
+
 
     render() {
         const showHide = {
@@ -445,6 +741,29 @@ class FPF_Field extends React.Component {
                                 : null
                             }
 
+                            {  fpf_field_types[this.state.data.type]['has_max_length'] ?
+                                <tr className="fpf-field">
+                                    <td className="fpf-label">
+                                        <label
+                                            htmlFor={"field_max_length_" + this.state.id}>{fpf_admin.field_max_length_label}</label>
+                                    </td>
+
+                                    <td className="fpf-input">
+                                        <input
+                                            type="number"
+                                            className="fpf-field-max-length"
+                                            id={"field_max_length_" + this.state.id}
+                                            name="field_max_length"
+                                            value={this.state.data.max_length}
+                                            onChange={this.onChangeMaxLength}
+                                            step="1"
+                                            min="1"
+                                        />
+                                    </td>
+                                </tr>
+                                : null
+                            }
+
                             {  fpf_field_types[this.state.data.type]['has_placeholder'] ?
                                 <tr className="fpf-field">
                                     <td className="fpf-label">
@@ -453,9 +772,14 @@ class FPF_Field extends React.Component {
                                     </td>
 
                                     <td className="fpf-input">
-                                        <input type="text" className="fpf-field-placeholder"
-                                               id={"field_placeholder_" + this.state.id} name="field_placeholder"
-                                               value={this.state.data.placeholder} onChange={this.onChangePlaceholder}/>
+                                        <input
+                                            type="text"
+                                            className="fpf-field-placeholder"
+                                            id={"field_placeholder_" + this.state.id}
+                                            name="field_placeholder"
+                                            value={this.state.data.placeholder}
+                                            onChange={this.onChangePlaceholder}
+                                        />
                                     </td>
                                 </tr>
                                 : null
@@ -489,6 +813,80 @@ class FPF_Field extends React.Component {
                                            value={this.state.data.css_class} onChange={this.onChangeCssClass}/>
                                 </td>
                             </tr>
+
+                            {  this.state.data.type == 'fpfdate' ?
+
+                                <tr className="fpf-field">
+                                    <td className="fpf-label">
+                                        <label
+                                            htmlFor={"field_date_format_" + this.state.id}>{fpf_admin.field_date_format_label}
+                                        </label>
+                                    </td>
+                                    <td className="fpf-input">
+                                        <input
+                                            type="text"
+                                            className="fpf-field-date-format"
+                                            id={"field_date_format_" + this.state.id}
+                                            name="field_date_format"
+                                            value={this.state.data.date_format}
+                                            onChange={this.onChangeDateFormat}
+                                        />
+                                    </td>
+                                </tr>
+
+                                :
+                                null
+                            }
+
+                            {  this.state.data.type == 'fpfdate' ?
+
+                                <tr className="fpf-field">
+                                    <td className="fpf-label">
+                                        <label
+                                            htmlFor={"field_days_before_" + this.state.id}>{fpf_admin.field_days_before_label}
+                                        </label>
+                                    </td>
+                                    <td className="fpf-input">
+                                        <input
+                                            type="number"
+                                            className="fpf-field-days-before"
+                                            id={"field_days_before_" + this.state.id}
+                                            name="field_days_before"
+                                            value={this.state.data.days_before}
+                                            onChange={this.onChangeDaysBefore}
+                                            step="1"
+                                        />
+                                    </td>
+                                </tr>
+
+                                :
+                                null
+                            }
+
+                            {  this.state.data.type == 'fpfdate' ?
+
+                                <tr className="fpf-field">
+                                    <td className="fpf-label">
+                                        <label
+                                            htmlFor={"field_days_after_" + this.state.id}>{fpf_admin.field_days_after_label}
+                                        </label>
+                                    </td>
+                                    <td className="fpf-input">
+                                        <input
+                                            type="number"
+                                            className="fpf-field-days-after"
+                                            id={"field_days_after_" + this.state.id}
+                                            name="field_days_after"
+                                            value={this.state.data.days_after}
+                                            onChange={this.onChangeDaysAfter}
+                                            step="1"
+                                        />
+                                    </td>
+                                </tr>
+
+                                :
+                                null
+                            }
 
                             {  fpf_field_types[this.state.data.type]['has_price'] ?
 
@@ -541,10 +939,14 @@ class FPF_Field extends React.Component {
                                     </td>
 
                                     <td className="fpf-input">
-                                        <input type="number" className="fpf-field-price"
-                                               id={"field_price_" + this.state.id} name="field_price"
-                                               value={this.state.data.price} onChange={this.onChangePrice}
-                                               step="0.01"
+                                        <input
+                                            type="number"
+                                            className="fpf-field-price"
+                                            id={"field_price_" + this.state.id}
+                                            name="field_price"
+                                            value={this.state.data.price}
+                                            onChange={this.onChangePrice}
+                                            step="0.01"
                                         />
                                     </td>
                                 </tr>
@@ -570,7 +972,7 @@ class FPF_Field extends React.Component {
                                 null
                             }
 
-                            {  fpf_field_types[this.state.data.type]['has_options'] ?
+                            { fpf_field_types[this.state.data.type]['has_options'] ?
                                 <tr className="fpf-field">
                                     <td className="fpf-label">
                                         <label>{fpf_admin.field_options_label}</label>
@@ -582,19 +984,47 @@ class FPF_Field extends React.Component {
                                                 <th className="fpf-row-handle"></th>
                                                 <th>{fpf_admin.option_value_label}</th>
                                                 <th>{fpf_admin.option_label_label}</th>
-                                                <th className="fpf-row-price">{fpf_admin.option_price_type_label}</th>
-                                                <th>{fpf_admin.option_price_label}</th>
+                                                { fpf_field_types[this.state.data.type]['has_price_in_options'] ?
+                                                    <th className="fpf-row-price">{fpf_admin.option_price_type_label}</th>
+                                                    :
+                                                    null
+                                                }
+                                                { fpf_field_types[this.state.data.type]['has_price_in_options'] ?
+                                                    <th>{fpf_admin.option_price_label}</th>
+                                                    :
+                                                    null
+                                                }
+                                                { fpf_field_types[this.state.data.type]['price_not_available_in_options'] ?
+                                                    <th>{fpf_admin.option_price_label}</th>
+                                                    :
+                                                    null
+                                                }
                                                 <th className="fpf-row-handle"></th>
                                             </tr>
                                             </thead>
 
-                                            <SortableListOptions
-                                                items={this.state.data.options}
-                                                onRemove={this.onRemoveOption}
-                                                useDragHandle={true}
-                                                onSortEnd={this.onSortEndOptions}
-                                                helperClass="fpf-option-drag"
-                                            />
+                                            {fpf_field_types[this.state.data.type]['has_price_in_options'] ?
+                                                <SortableListOptions
+                                                    items={this.state.data.options}
+                                                    onRemove={this.onRemoveOption}
+                                                    useDragHandle={true}
+                                                    onSortEnd={this.onSortEndOptions}
+                                                    helperClass="fpf-option-drag"
+                                                />
+                                                :
+                                                null
+                                            }
+                                            { fpf_field_types[this.state.data.type]['price_not_available_in_options'] ?
+                                                <SortableListOptionsNoPrice
+                                                    items={this.state.data.options}
+                                                    onRemove={this.onRemoveOption}
+                                                    useDragHandle={true}
+                                                    onSortEnd={this.onSortEndOptions}
+                                                    helperClass="fpf-option-drag"
+                                                />
+                                                :
+                                                null
+                                            }
 
                                         </table>
                                         <button className="fpf-add-option button button-primary"
@@ -606,6 +1036,111 @@ class FPF_Field extends React.Component {
                                 :
                                 null
                             }
+
+                            {  fpf_field_types[this.state.data.type]['has_logic'] ?
+                                <tr className="fpf-field">
+                                    <td className="fpf-label">
+                                        <label
+                                            htmlFor={"field_logic_" + this.state.id}
+                                        >
+                                            {fpf_admin.field_logic_label}
+                                        </label>
+                                    </td>
+                                    <td className="fpf-input">
+                                        <input
+                                            name="field_logic"
+                                            className="fpf-field-logic"
+                                            id={"field_logic_" + this.state.id}
+                                            type="checkbox"
+                                            checked={this.state.data.logic}
+                                            onChange={this.onChangeLogic}
+                                        />
+                                    </td>
+                                </tr>
+                                :
+                                null
+                            }
+
+                            {  fpf_field_types[this.state.data.type]['logic_not_available'] ?
+
+                                <tr className="fpf-field">
+                                    <td className="fpf-label">
+                                        <label
+                                            htmlFor={"field_logic_" + this.state.id}
+                                        >
+                                            {fpf_admin.field_logic_label}
+                                        </label>
+                                    </td>
+
+                                    <td className="fpf-input">
+                                        {fpf_admin.logic_adv} <a href={fpf_admin.logic_adv_link}>{fpf_admin.logic_adv_link_text}</a>
+                                    </td>
+                                </tr>
+
+                                :
+                                null
+                            }
+
+                            {  fpf_field_types[this.state.data.type]['has_logic'] && this.state.data.logic ?
+                                <tr className="fpf-field">
+                                    <td className="fpf-label">
+                                        <label
+                                            htmlFor={"field_logic_operator" + this.state.id}
+                                        >
+                                            {fpf_admin.logic_label_operator}
+                                        </label>
+                                    </td>
+                                    <td className="fpf-input">
+                                        <select name="field_logic_operator" onChange={this.onChangeLogicOperator} value={this.state.data.logic_operator}>
+                                            <option value="or">{fpf_admin.logic_label_operator_or}</option>
+                                            <option value="and">{fpf_admin.logic_label_operator_and}</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                :
+                                null
+                            }
+
+                            {  fpf_field_types[this.state.data.type]['has_logic'] && this.state.data.logic ?
+                                <tr className="fpf-field">
+                                    <td className="fpf-label">
+                                        <label
+                                            htmlFor={"field_logic_rules" + this.state.id}
+                                        >
+                                            {fpf_admin.logic_label_rules}
+                                        </label>
+                                    </td>
+                                    <td className="fpf-input">
+                                        <table className="fpf-table fpf-options">
+                                            <thead>
+                                            <tr>
+                                                <th className="fpf-row-handle"></th>
+                                                <th>{fpf_admin.logic_label_field}</th>
+                                                <th>{fpf_admin.logic_label_compare}</th>
+                                                <th>{fpf_admin.logic_label_value}</th>
+                                                <th className="fpf-row-handle"></th>
+                                            </tr>
+                                            </thead>
+
+                                            <SortableListRules
+                                                items={this.state.data.logic_rules}
+                                                onRemove={this.onRemoveRule}
+                                                useDragHandle={true}
+                                                onSortEnd={this.onSortEndRules}
+                                                helperClass="fpf-option-drag"
+                                            />
+
+                                        </table>
+                                        <button className="fpf-add-option button button-primary"
+                                                onClick={this.handleAddRule}>
+                                            {fpf_admin.add_rule_label}
+                                        </button>
+                                    </td>
+                                </tr>
+                                :
+                                null
+                            }
+
                             </tbody>
                         </table>
                         : null
@@ -616,8 +1151,6 @@ class FPF_Field extends React.Component {
     }
 }
 
-
-//var FPF_Fields = React.createClass({
 class FPF_Fields extends React.Component {
 
     constructor( props ) {
@@ -636,8 +1169,6 @@ class FPF_Fields extends React.Component {
     }
 }
 
-
-//var FPF_Button_Add = React.createClass({
 class FPF_Button_Add extends React.Component {
 
     constructor( props ) {
@@ -652,11 +1183,17 @@ class FPF_Button_Add extends React.Component {
             id: key,
             title: fpf_admin.new_field_title,
             type: 'text',
+            max_length: '',
             required: false,
             placeholder: '',
             css_class: '',
             price: '',
             price_type: fpf_price_type_options[0].value,
+            date_format: 'dd.mm.yy',
+            days_before: '',
+            days_after: '',
+            logic: false,
+            logic_operator: 'or',
             display: true,
         };
         this.props.addField(data);
@@ -671,9 +1208,6 @@ class FPF_Button_Add extends React.Component {
     }
 }
 
-
-
-//var FPF_Fields_Container = React.createClass({
 class FPF_Fields_Container extends React.Component {
 
     constructor(props) {
@@ -702,7 +1236,6 @@ class FPF_Fields_Container extends React.Component {
     }
 
     render() {
-        console.log(fpf_settings.assign_to.value);
         return (
             <div className="fpf-fields-set">
                 <div>
@@ -716,17 +1249,16 @@ class FPF_Fields_Container extends React.Component {
     }
 }
 
-//var FPF_Settings_Assing_Group = React.createClass({
 class FPF_Settings_Field extends React.Component {
 
     constructor(props) {
         super( props );
-        console.log(props);
         this.state = {
             assign_to: props.assign_to,
             section: props.section,
             products: props.products,
             categories: props.categories,
+            menu_order: props.menu_order,
         }
         if ( fpf_assign_to_values[this.state.assign_to.value]['is_available'] ) {
             document.getElementById('fpf_fields').style.display = 'block';
@@ -738,6 +1270,7 @@ class FPF_Settings_Field extends React.Component {
         this.sectionChange = this.sectionChange.bind(this);
         this.productsChange = this.productsChange.bind(this);
         this.categoriesChange = this.categoriesChange.bind(this);
+        this.menuOrderChange = this.menuOrderChange.bind(this);
 
     }
 
@@ -758,21 +1291,24 @@ class FPF_Settings_Field extends React.Component {
         var assign_to = this.state.assign_to;
         assign_to.value = val.value;
         this.setState( { assign_to: assign_to } );
-        //fpf_settings.assign_to = val.value;
     }
 
     sectionChange(event) {
         var section = this.state.section;
         section.value = event.target.value;
         this.setState( { section: section } );
-        //fpf_settings.assign_to = val.value;
+    }
+
+    menuOrderChange(event) {
+        var menu_order = this.state.menu_order;
+        menu_order.value = event.target.value;
+        this.setState( { menu_order: menu_order } );
     }
 
     sectionChange2(val) {
         var section = this.state.section;
         section.value = val.value;
         this.setState( { section: section } );
-        //fpf_settings.assign_to = val.value;
     }
 
     productsChange(val) {
@@ -887,6 +1423,17 @@ class FPF_Settings_Field extends React.Component {
                         </tr>
                         : null
                     }
+                    <tr className="fpf-field">
+                        <td className="fpf-label">
+                            <label htmlFor="">{fpf_admin.menu_order_label}</label>
+                        </td>
+                        <td className="fpf-input">
+                            { fpf_field_group_menu_order_is_available ?
+                                <input type="number" className="fpf-field-menu-order" name="menu_order" value={this.state.menu_order.value} onChange={this.menuOrderChange} step="1" />
+                                : <span>{fpf_admin.menu_order_adv} <a href={fpf_admin.menu_order_adv_link}>{fpf_admin.menu_order_adv_link_text}</a></span>
+                            }
+                        </td>
+                    </tr>
                 </tbody>
             </table>
         );
@@ -912,6 +1459,7 @@ class FPF_Settings_Container extends React.Component {
                         section={fpf_settings.section}
                         products={fpf_settings.products}
                         categories={fpf_settings.categories}
+                        menu_order={fpf_settings.menu_order}
                         ref="settings_group"
                     />
                 </div>
@@ -997,9 +1545,11 @@ jQuery(document).ready(function () {
             if (fpf_saved) {
                 return;
             }
+            jQuery(this).focus();
             document.getElementById('publish').disabled = true;
             document.getElementById('publish').className += ' disabled';
             e.preventDefault();
+            //jQuery(this).parent().find('.spinner').addClass('is-active');
 
             fpf_settings.post_title.value = document.getElementById('title').value;
             var xmlhttp = new XMLHttpRequest();

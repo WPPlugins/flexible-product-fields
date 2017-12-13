@@ -1,15 +1,15 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: WooCommerce Flexible Product Fields\n"
-"POT-Creation-Date: 2017-05-30 20:14+0200\n"
-"PO-Revision-Date: 2017-05-30 20:14+0200\n"
-"Last-Translator: Maciej Swoboda <maciej.swoboda@gmail.com>\n"
+"POT-Creation-Date: 2017-12-11 14:23+0100\n"
+"PO-Revision-Date: 2017-12-11 14:23+0100\n"
+"Last-Translator: Piotr Jabłonowski <piotr.jablonowski@wpdesk.net>\n"
 "Language-Team: Maciej Swoboda <support@wpdesk.pl>\n"
 "Language: pl_PL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.0\n"
+"X-Generator: Poedit 2.0.4\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-WPHeader: flexible-product-fields.php\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
@@ -21,92 +21,101 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 "X-Poedit-SearchPathExcluded-1: classes/wpdesk\n"
-"X-Poedit-SearchPathExcluded-2: inc/wpdesk-tracker\n"
 
-#: classes/fpf-cart.php:88
+#: classes/fpf-cart.php:87
 #, php-format
 msgid "%s is required."
 msgstr "%s jest wymagane."
 
-#: classes/fpf-cart.php:97
+#: classes/fpf-cart.php:92
+#, php-format
+msgid "Exceeded maximum number of characters for the %s field. (max: %s)"
+msgstr "Przekroczono maksymalną liczbę znaków w polu % s. (maks: % s)"
+
+#: classes/fpf-cart.php:103
 msgid "yes"
 msgstr "tak"
 
-#: classes/fpf-post-type.php:45
+#: classes/fpf-post-type.php:47
 msgid "Fields Groups"
 msgstr "Grupy pól"
 
-#: classes/fpf-post-type.php:46 classes/fpf-post-type.php:47
-#: classes/fpf-post-type.php:49 classes/fpf-post-type.php:247
-#: classes/fpf-post-type.php:248
+#: classes/fpf-post-type.php:48 classes/fpf-post-type.php:49
+#: classes/fpf-post-type.php:51 classes/fpf-post-type.php:264
+#: classes/fpf-post-type.php:265
 msgid "Product Fields"
 msgstr "Pola produktów"
 
-#: classes/fpf-post-type.php:50
+#: classes/fpf-post-type.php:52
 msgid "View Product Fields"
 msgstr "View Product Fields"
 
-#: classes/fpf-post-type.php:51
+#: classes/fpf-post-type.php:53
 msgid "Add new Fields Group"
 msgstr "Nowa grupa pól"
 
-#: classes/fpf-post-type.php:52
+#: classes/fpf-post-type.php:54
 msgid "Add New"
 msgstr "Dodaj nową"
 
-#: classes/fpf-post-type.php:53
+#: classes/fpf-post-type.php:55
 msgid "Edit Fields Group"
 msgstr "Edytuj grupę pól"
 
-#: classes/fpf-post-type.php:54
+#: classes/fpf-post-type.php:56
 msgid "Save Fields Group"
 msgstr "Zapisz grupę pól"
 
-#: classes/fpf-post-type.php:55
+#: classes/fpf-post-type.php:57
 msgid "Search Fields Group"
 msgstr "Szukaj grupy pól"
 
-#: classes/fpf-post-type.php:56
+#: classes/fpf-post-type.php:58
 msgid "Fields Group not found"
 msgstr "Nie znaleziono grup pól"
 
-#: classes/fpf-post-type.php:57
+#: classes/fpf-post-type.php:59
 msgid "Fields Group not found in trash"
 msgstr "Nie znaleziono grup pól w koszu"
 
-#: classes/fpf-post-type.php:59
+#: classes/fpf-post-type.php:61
 msgid "Product Fields."
 msgstr "Product Fields."
 
-#: classes/fpf-post-type.php:82
+#: classes/fpf-post-type.php:84
 msgid "Assign to"
 msgstr "Przypisana do"
 
-#: classes/fpf-post-type.php:83 classes/fpf-post-type.php:158
+#: classes/fpf-post-type.php:85 classes/fpf-post-type.php:162
 msgid "Fields"
 msgstr "Pola"
 
-#: classes/fpf-post-type.php:111 classes/fpf-post-type.php:168
+#: classes/fpf-post-type.php:113 classes/fpf-post-type.php:183
 msgid "Product"
 msgstr "Produkt"
 
-#: classes/fpf-post-type.php:112 classes/fpf-post-type.php:169
+#: classes/fpf-post-type.php:114 classes/fpf-post-type.php:184
 msgid "Category"
 msgstr "Kategoria"
 
-#: classes/fpf-post-type.php:113 classes/fpf-post-type.php:170
+#: classes/fpf-post-type.php:115 classes/fpf-post-type.php:185
 msgid "All products"
 msgstr "Wszystkie produkty"
 
-#: classes/fpf-post-type.php:151 flexible-product-fields.php:249
+#: classes/fpf-post-type.php:155 flexible-product-fields.php:296
 msgid "Settings"
 msgstr "Ustawienia"
 
-#: classes/fpf-post-type.php:220
+#: classes/fpf-post-type.php:169 classes/views/admin-head-edit.php:30
+#: flexible-product-fields.php:297
+msgid "Documentation"
+msgstr "Dokumentacja"
+
+#: classes/fpf-post-type.php:236
 msgid "Fixed"
 msgstr "Kwota"
 
-#: classes/fpf-post-type.php:221
+#: classes/fpf-post-type.php:237
 msgid "Percent"
 msgstr "Procent"
 
@@ -118,33 +127,37 @@ msgstr "Przed Dodaj do koszyka"
 msgid "After add to cart button"
 msgstr "Po Dodaj do koszyka"
 
-#: classes/fpf-product-fields.php:80
+#: classes/fpf-product-fields.php:84
 msgid "Text"
 msgstr "Tekst (input)"
 
-#: classes/fpf-product-fields.php:91
+#: classes/fpf-product-fields.php:98
 msgid "Textarea"
-msgstr "Pole tekstowe (textarea)"
+msgstr "Obszar tekstowy (textarea)"
 
-#: classes/fpf-product-fields.php:102
+#: classes/fpf-product-fields.php:112
 msgid "Select"
-msgstr "Select"
+msgstr "Lista rozwijana (select)"
 
-#: classes/fpf-product-fields.php:113
+#: classes/fpf-product-fields.php:128
 msgid "Radio"
-msgstr "Radio"
+msgstr "Wybór (radio)"
 
-#: classes/fpf-product-fields.php:124
+#: classes/fpf-product-fields.php:144
 msgid "Checkbox"
-msgstr "Checkbox"
+msgstr "Wybór (checkbox)"
 
-#: classes/fpf-product-fields.php:135
+#: classes/fpf-product-fields.php:158
 msgid "Heading"
 msgstr "Nagłówek"
 
+#: classes/fpf-product-fields.php:172
+msgid "Date"
+msgstr "Data"
+
 #. Plugin Name of the plugin/theme
-#: classes/fpf-product-fields.php:292 classes/fpf-product-fields.php:295
-#: classes/fpf-product-fields.php:300 classes/fpf-product-fields.php:303
+#: classes/fpf-product-fields.php:332 classes/fpf-product-fields.php:335
+#: classes/fpf-product-fields.php:340 classes/fpf-product-fields.php:343
 msgid "Flexible Product Fields"
 msgstr "Flexible Product Fields"
 
@@ -153,115 +166,192 @@ msgstr "Flexible Product Fields"
 msgid "<strong>%s</strong>  is required field."
 msgstr "<strong>%s</strong> jest wymaganym polem."
 
-#: classes/fpf-product.php:87
+#: classes/fpf-product.php:90
 msgid "Select options"
 msgstr "Wybierz opcję"
 
-#: classes/fpf-product.php:263
+#: classes/fpf-product.php:280
 msgid "required"
 msgstr "wymagane"
 
-#: classes/fpf-product.php:358
+#: classes/fpf-product.php:380
 msgid "Required field"
 msgstr "Wymagane pole"
 
-#: classes/tracker.php:115
+#: classes/tracker.php:144
 msgid "Opt-in"
 msgstr "Opt-in"
 
-#: classes/tracker.php:119
+#: classes/tracker.php:148
 msgid "Opt-out"
 msgstr "Opt-out"
 
-#: flexible-product-fields.php:90
+#: classes/views/admin-head-edit.php:10
+msgid "Get Flexible Product Fields PRO"
+msgstr "Kup Flexible Product Fields PRO"
+
+#: classes/views/admin-head-edit.php:13
+#: classes/views/documentation-content.php:37
+msgid "Conditional logic for fields"
+msgstr "Logika warunkowa dla pól"
+
+#: classes/views/admin-head-edit.php:14
+msgid "Add price to fields"
+msgstr "Dodawanie cen dla pól"
+
+#: classes/views/admin-head-edit.php:15
+msgid "Field type Data"
+msgstr "Typ pola Data"
+
+#: classes/views/admin-head-edit.php:16
+msgid "Field type Heading"
+msgstr "Typ pola Nagłówek"
+
+#: classes/views/admin-head-edit.php:17
+msgid "Assign field groups to all products"
+msgstr "Przypisywanie grupy pól do wszystkich produktów"
+
+#: classes/views/admin-head-edit.php:18
+msgid "Assign field groups to categories"
+msgstr "Przypisywanie grupy pól do kategorii"
+
+#: classes/views/admin-head-edit.php:25
+msgid "Upgrade now →"
+msgstr "Zaktualizuj do PRO →"
+
+#: classes/views/documentation-content.php:7
+msgid "Getting Started"
+msgstr "Pierwsze kroki"
+
+#: classes/views/documentation-content.php:13
+msgid "Fields Groups List"
+msgstr "Zestawienie grup pól"
+
+#: classes/views/documentation-content.php:19
+msgid "Fields Group Configuration"
+msgstr "Konfiguracja grupy pól"
+
+#: classes/views/documentation-content.php:25
+msgid "Fields Basic Options"
+msgstr "Podstawowe opcje pól"
+
+#: classes/views/documentation-content.php:31
+msgid "Fields Price"
+msgstr "Ceny dla pól"
+
+#: flexible-product-fields.php:96
 msgid "Total"
 msgstr "Suma"
 
-#: flexible-product-fields.php:145
+#: flexible-product-fields.php:166
 msgid "Add Field"
 msgstr "Dodaj pole"
 
-#: flexible-product-fields.php:146
+#: flexible-product-fields.php:167
 msgid "Section"
 msgstr "Sekcja"
 
-#: flexible-product-fields.php:147
+#: flexible-product-fields.php:168
 msgid "Assign this group to"
 msgstr "Przypisz grupę do"
 
-#: flexible-product-fields.php:148
+#: flexible-product-fields.php:169
 msgid "Select products"
 msgstr "Wybierz produkty"
 
-#: flexible-product-fields.php:149
+#: flexible-product-fields.php:170
 msgid "Select categories"
 msgstr "Wybierz kategorie"
 
-#: flexible-product-fields.php:150
+#: flexible-product-fields.php:171
+msgid "Order Group"
+msgstr "Kolejność grupy"
+
+#: flexible-product-fields.php:172
 msgid "Select ..."
 msgstr "Wybierz ..."
 
-#: flexible-product-fields.php:151 flexible-product-fields.php:165
+#: flexible-product-fields.php:173 flexible-product-fields.php:192
 msgid "Label"
 msgstr "Etykieta"
 
-#: flexible-product-fields.php:152
+#: flexible-product-fields.php:174
 msgid "Field Type"
 msgstr "Typ pola"
 
-#: flexible-product-fields.php:153
+#: flexible-product-fields.php:175
 msgid "Required"
 msgstr "Wymagane"
 
-#: flexible-product-fields.php:154
+#: flexible-product-fields.php:176
+msgid "Character Limit"
+msgstr "Limit znaków"
+
+#: flexible-product-fields.php:177
 msgid "CSS Class"
 msgstr "Klasa CSS"
 
-#: flexible-product-fields.php:155
+#: flexible-product-fields.php:178
 msgid "Placeholder"
 msgstr "Placeholder"
 
-#: flexible-product-fields.php:156 flexible-product-fields.php:164
+#: flexible-product-fields.php:179 flexible-product-fields.php:191
 msgid "Value"
 msgstr "Wartość"
 
-#: flexible-product-fields.php:157
+#: flexible-product-fields.php:180
 msgid "Price type"
 msgstr "Typ ceny"
 
-#: flexible-product-fields.php:158 flexible-product-fields.php:167
+#: flexible-product-fields.php:181 flexible-product-fields.php:194
 msgid "Price"
 msgstr "Cena"
 
-#: flexible-product-fields.php:159
+#: flexible-product-fields.php:182
+msgid "Date format"
+msgstr "Format daty"
+
+#: flexible-product-fields.php:183
+msgid "Days before"
+msgstr "Dni przed"
+
+#: flexible-product-fields.php:184
+msgid "Days after"
+msgstr "Dni po"
+
+#: flexible-product-fields.php:185
 msgid "Options"
 msgstr "Opcje"
 
-#: flexible-product-fields.php:160
+#: flexible-product-fields.php:186
+msgid "Conditional logic"
+msgstr "Logika warunkowa"
+
+#: flexible-product-fields.php:187
 msgid "New field"
 msgstr "Nowe pole"
 
-#: flexible-product-fields.php:161
+#: flexible-product-fields.php:188
 msgid "Edit field"
 msgstr "Edytuj"
 
-#: flexible-product-fields.php:162
+#: flexible-product-fields.php:189
 msgid "Delete field"
 msgstr "Usuń"
 
-#: flexible-product-fields.php:163
+#: flexible-product-fields.php:190
 msgid "Add Option"
 msgstr "Dodaj opcję"
 
-#: flexible-product-fields.php:166
+#: flexible-product-fields.php:193
 msgid "Price Type"
 msgstr "Typ ceny"
 
-#: flexible-product-fields.php:168
+#: flexible-product-fields.php:195
 msgid "Type to search"
 msgstr "Wpisz aby szukać"
 
-#: flexible-product-fields.php:169
+#: flexible-product-fields.php:196
 msgid ""
 "Sorry, there has been an error. Please try again later. Returned status "
 "code: "
@@ -269,38 +359,259 @@ msgstr ""
 "Przepraszamy, wystąpił błąd. Proszę spróbować ponownie później. Zwrócony kod "
 "statusu: "
 
-#: flexible-product-fields.php:170
+#: flexible-product-fields.php:197
 msgid "This field type is available in PRO version."
 msgstr "To pole jest dostępne w wersji PRO."
 
-#: flexible-product-fields.php:172 flexible-product-fields.php:175
-#: flexible-product-fields.php:178 flexible-product-fields.php:181
+#: flexible-product-fields.php:199 flexible-product-fields.php:202
+#: flexible-product-fields.php:205 flexible-product-fields.php:207
+#: flexible-product-fields.php:211 flexible-product-fields.php:226
 msgid "Upgrade to PRO →"
 msgstr "Zaktualizuj do PRO →"
 
-#: flexible-product-fields.php:173
+#: flexible-product-fields.php:200 flexible-product-fields.php:206
 msgid "This option is available in PRO version."
 msgstr "Ta opcja jest dostępna w wersji PRO."
 
-#: flexible-product-fields.php:176
+#: flexible-product-fields.php:203
 msgid "Fields are available in PRO version."
 msgstr "Pola są dostępne w wersji PRO."
 
-#: flexible-product-fields.php:179
+#: flexible-product-fields.php:209
 msgid "Price fields are available in PRO version."
 msgstr "Pola ceny są dostępne w wersji PRO."
 
-#: flexible-product-fields.php:250
-msgid "Documentation"
-msgstr "Dokumentacja"
+#: flexible-product-fields.php:212
+msgid "Show this field if"
+msgstr "Pokaż to pole jeśli"
 
-#: flexible-product-fields.php:251
+#: flexible-product-fields.php:213
+msgid "Rules"
+msgstr "Reguły"
+
+#: flexible-product-fields.php:214
+msgid "all rules match (and)"
+msgstr "spełnione są wszystkie reguły (i)"
+
+#: flexible-product-fields.php:215
+msgid "one or more rules match (or)"
+msgstr "spełniona jest jedna lub kilka reguł (lub)"
+
+#: flexible-product-fields.php:216
+msgid "Field"
+msgstr "Pole"
+
+#: flexible-product-fields.php:217
+msgid "Condition"
+msgstr "Warunek"
+
+#: flexible-product-fields.php:218
+msgid "Field value"
+msgstr "Wartość pola"
+
+#: flexible-product-fields.php:219
+msgid "is"
+msgstr "jest równy"
+
+#: flexible-product-fields.php:220
+msgid "is not"
+msgstr "jest inny niż"
+
+#: flexible-product-fields.php:221
+msgid "Select field"
+msgstr "Wybierz pole"
+
+#: flexible-product-fields.php:222
+msgid "Select field value"
+msgstr "Wybierz wartość pola"
+
+#: flexible-product-fields.php:223
+msgid "Add rule"
+msgstr "Dodaj regułę"
+
+#: flexible-product-fields.php:224
+msgid "Conditional logis is available in PRO version."
+msgstr "Logika warunkowa dostępna jest w wersji PRO."
+
+#: flexible-product-fields.php:228
+msgid "checked"
+msgstr "zaznaczone"
+
+#: flexible-product-fields.php:229
+msgid "unchecked"
+msgstr "niezaznaczone"
+
+#: flexible-product-fields.php:298
 msgid "Support"
 msgstr "Wsparcie"
 
-#: flexible-product-fields.php:258
+#: flexible-product-fields.php:305
 msgid "Upgrade"
 msgstr "Kup PRO"
+
+#: inc/wpdesk-tracker/views/tracker-connect.php:7
+#: inc/wpdesk-tracker/views/tracker-notice.php:5
+#: inc/wpdesk-tracker/views/tracker-notice.php:22
+#, php-format
+msgid "Hey %s,"
+msgstr "Hej %s,"
+
+#: inc/wpdesk-tracker/views/tracker-connect.php:8
+#: inc/wpdesk-tracker/views/tracker-notice.php:23
+msgid ""
+"Please help us improve our plugins! If you opt-in, we will collect some non-"
+"sensitive data and usage information. If you skip this, that's okay! All "
+"plugins will work just fine."
+msgstr ""
+"Proszę pomóż nam udoskonalić nasze wtyczki! Jeśli się zgodzisz, będziemy "
+"zbierać niewrażliwe dane użytkowania. Jeśli pominiesz ten krok, w porządku! "
+"Wszystkie wtyczki będą działać."
+
+#: inc/wpdesk-tracker/views/tracker-connect.php:13
+msgid "Allow & Continue &rarr;"
+msgstr "Pozwól i kontunuuj &rarr;"
+
+#: inc/wpdesk-tracker/views/tracker-connect.php:14
+msgid "Skip"
+msgstr "Pomiń"
+
+#: inc/wpdesk-tracker/views/tracker-connect.php:19
+msgid "What permissions are being granted?"
+msgstr "Jakie uprawnienia są przyznawane?"
+
+#: inc/wpdesk-tracker/views/tracker-connect.php:26
+msgid "Your Site Overview"
+msgstr "Dane witryny"
+
+#: inc/wpdesk-tracker/views/tracker-connect.php:27
+msgid "Site URL, WP version, PHP info, admin email"
+msgstr "URL strony, wersja WP, wersja PHP, email admina"
+
+#: inc/wpdesk-tracker/views/tracker-connect.php:33
+msgid "Plugin Usage"
+msgstr "Dane użytkowania wtyczek"
+
+#: inc/wpdesk-tracker/views/tracker-connect.php:34
+msgid "Current settings and usage information of WP Desk plugins"
+msgstr "Ustawienia i informacje o użytkowaniu wtyczek WP Desk"
+
+#: inc/wpdesk-tracker/views/tracker-connect.php:40
+msgid "Your Store Overview"
+msgstr "Dane sklepu"
+
+#: inc/wpdesk-tracker/views/tracker-connect.php:41
+msgid "Non-sensitive store usage information"
+msgstr "Tylko niewrażliwe dane o użytkowaniu sklepu"
+
+#: inc/wpdesk-tracker/views/tracker-connect.php:47
+msgid "Admin Updates"
+msgstr "Powiadomienia"
+
+#: inc/wpdesk-tracker/views/tracker-connect.php:48
+msgid "Announcements, updates, marketing, no spam and easy opt-out"
+msgstr ""
+"Ważne powiadomienia, uaktualnienia, marketing, żadnego spamu i łatwa "
+"rezygnacja"
+
+#: inc/wpdesk-tracker/views/tracker-connect.php:54
+#: inc/wpdesk-tracker/views/tracker-notice.php:24
+msgid "Find out more &raquo;"
+msgstr "Dowiedz się więcej &raquo;"
+
+#: inc/wpdesk-tracker/views/tracker-deactivate.php:3
+#, php-format
+msgid "You are deactivating %s plugin."
+msgstr "Dezaktywowałeś wtyczkę %s."
+
+#: inc/wpdesk-tracker/views/tracker-deactivate.php:9
+msgid ""
+" If you have a moment, please let us know why you are deactivating plugin "
+"(anonymous feedback):"
+msgstr ""
+" Jeśli masz chwilę, prosimy daj nam znać dlaczego dezaktywowałeś wtyczkę "
+"(anonimowa opinia):"
+
+#: inc/wpdesk-tracker/views/tracker-deactivate.php:16
+msgid "The plugin suddenly stopped working"
+msgstr "Wtyczka nagle przestała działać"
+
+#: inc/wpdesk-tracker/views/tracker-deactivate.php:24
+msgid "The plugin broke my site"
+msgstr "Wtyczka zepsuła moją stronę"
+
+#: inc/wpdesk-tracker/views/tracker-deactivate.php:32
+msgid "I found a better plugin"
+msgstr "Znalazłem lepszą wtyczkę"
+
+#: inc/wpdesk-tracker/views/tracker-deactivate.php:35
+msgid "What's the plugin's name?"
+msgstr "Jaka jest nazwa wtyczki?"
+
+#: inc/wpdesk-tracker/views/tracker-deactivate.php:43
+msgid "I only needed the plugin for a short period"
+msgstr "Potrzebowałem wtyczki tylko przez krótki okres"
+
+#: inc/wpdesk-tracker/views/tracker-deactivate.php:51
+msgid "I no longer need the plugin"
+msgstr "Nie potrzebuję już wtyczki"
+
+#: inc/wpdesk-tracker/views/tracker-deactivate.php:59
+msgid "It's a temporary deactivation. I'm just debugging an issue."
+msgstr "Jest to tymczasowa dezaktywacja, debuguję problem."
+
+#: inc/wpdesk-tracker/views/tracker-deactivate.php:67
+msgid "Other"
+msgstr "Inny"
+
+#: inc/wpdesk-tracker/views/tracker-deactivate.php:70
+msgid "Kindly tell us the reason so we can improve"
+msgstr "Napisz nam powód abyśmy mogli go poprawić"
+
+#: inc/wpdesk-tracker/views/tracker-deactivate.php:77
+msgid "Skip &amp; Deactivate"
+msgstr "Pomiń i dezaktywuj"
+
+#: inc/wpdesk-tracker/views/tracker-deactivate.php:78
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: inc/wpdesk-tracker/views/tracker-deactivate.php:92
+msgid "Submit &amp; Deactivate"
+msgstr "Wyślij i dezaktywuj"
+
+#: inc/wpdesk-tracker/views/tracker-notice.php:8
+#, php-format
+msgid ""
+"We need your help to improve <strong>WP Desk plugins</strong>, so they are "
+"more useful for you and the rest of <strong>10,000+ users</strong>. By "
+"collecting data on how you use our plugins, you will help us a lot. We will "
+"not collect any sensitive data, so you can feel safe. As a thank you for "
+"your consent, we will send you a <strong>discount coupon</strong> for %sWP "
+"Desk plugins%s, which you can use yourself or share with others. %sFind out "
+"more &raquo;%s"
+msgstr ""
+"Potrzebujemy Twojej pomocy, aby dalej rozwijać <strong>wtyczki WP Desk</"
+"strong> i były one jeszcze bardziej pomocne dla Ciebie i pozostałych ponad "
+"<strong>10 000 użytkowników</strong>. Zbierając dane na temat tego jak "
+"korzystasz z naszych wtyczek bardzo nam w tym pomożesz. Nie będziemy zbierać "
+"żadnych danych wrażliwych, więc możesz czuć się bezpiecznie. W zamian za "
+"Twoją zgodę otrzymasz <strong>kupon rabatowy</strong> na %swtyczki WP Desk"
+"%s, który możesz wykorzystać sam lub podzielić się z innymi. %sDowiedz się "
+"więcej &raquo;%s"
+
+#: inc/wpdesk-tracker/views/tracker-notice.php:16
+#: inc/wpdesk-tracker/views/tracker-notice.php:27
+msgid "Allow"
+msgstr "Pozwól"
+
+#: inc/wpdesk-tracker/views/tracker-opt-out-notice.php:3
+msgid ""
+"You successfully opted out of collecting usage data by WP Desk. If you "
+"change your mind, you can always opt in later in the plugin's quick links."
+msgstr ""
+"Twoja rezygnacja ze zbierania danych użytkowania wtyczek przez WP Desk "
+"została przyjęta. Jeśli zmienisz zdanie, zawsze możesz włączyć zgodę poprzez "
+"szybkie linki w menu wtyczek."
 
 #. Plugin URI of the plugin/theme
 msgid "https://wordpress.org/plugins/flexible-product-fields/"
@@ -322,8 +633,11 @@ msgstr "WP Desk"
 msgid "https://www.wpdesk.net/"
 msgstr "https://www.wpdesk.pl/"
 
-#~ msgid "Cancel"
-#~ msgstr "Anuluj"
+#~ msgid "Product page and checkout"
+#~ msgstr "Strona produktu, koszyk i zamówienie"
+
+#~ msgid "Compare"
+#~ msgstr "Warunek"
 
 #~ msgid ""
 #~ "Allow customers to customize WooCommerce products before adding them to "
@@ -332,9 +646,6 @@ msgstr "https://www.wpdesk.pl/"
 #~ "Umożliwiaj klientom konfigurację produktów WooCommerce przed dodaniem do "
 #~ "koszyka. Dodaj pola: tekst, pole tekstowe, select, checkbox, radio i "
 #~ "przypisz ceny kwotowo lub procentowo."
-
-#~ msgid "Create additional product fields."
-#~ msgstr "Twórz dodatkowe pola dla produktów."
 
 #~ msgid "Create additional product fields for WooCommerce."
 #~ msgstr "Twórz dodatkowe pola dla produktów WooCommerce."
@@ -371,9 +682,6 @@ msgstr "https://www.wpdesk.pl/"
 
 #~ msgid "Section214 Settings"
 #~ msgstr "Section214 Settings"
-
-#~ msgid "Settings updated."
-#~ msgstr "Ustawienia zostały zaktualizowane."
 
 #~ msgid "Maximum cost"
 #~ msgstr "Maksymalny koszt"
@@ -412,9 +720,6 @@ msgstr "https://www.wpdesk.pl/"
 
 #~ msgid "An unknown error occurred"
 #~ msgstr "Wystąpił nieznany błąd"
-
-#~ msgid "Additional cost"
-#~ msgstr "Dodatkowy koszt"
 
 #~ msgid "Enter additional shipping cost based on the Value field."
 #~ msgstr "Wpisz dodatkowy koszt bazujący na polu Wartość."

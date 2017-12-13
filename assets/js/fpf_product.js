@@ -4,43 +4,52 @@ jQuery(document).ready(function() {
             wrap = jQuery('#fpf_totals');
         wrap.empty();
         var adjust_price = 0;
+        var adjusted_price = false;
         jQuery.each(fpf_fields,function(i,val){
             var price_display = false;
             var price_value = 0;
-            if ( !val.has_options && val.has_price && val.price_value != 0 ) {
-                if ( val.type == 'text' || val.type == 'textarea' ) {
-                    var field_val = jQuery('#' + val.id).val();
-                    if (field_val != '') {
-                        price_value = val.price_value;
-                        price_display = val.price_display;
-                    }
-                }
-                if ( val.type == 'checkbox' ) {
-                    if (jQuery('#' + val.id).is(':checked')) {
-                        price_value = val.price_value;
-                        price_display = val.price_display;
-                    }
+            var calculate_price = true;
+            if ( typeof fpf_product.fields_rules[val.id] !== 'undefined' ) {
+                if ( !fpf_product.fields_rules[val.id].enabled ) {
+                    calculate_price = false;
                 }
             }
-            if ( val.has_options ) {
-                jQuery.each(val.options,function(i,val_option) {
-                    if ( val.type == 'select' ) {
+            if ( calculate_price ) {
+                if (!val.has_options && val.has_price && val.price_value != 0) {
+                    if (val.type == 'text' || val.type == 'textarea' || val.type == 'fpfdate') {
                         var field_val = jQuery('#' + val.id).val();
-                        if (field_val == val_option.value) {
-                            price_value = val_option.price_value;
-                            price_display = val_option.price_display;
+                        if (field_val != '') {
+                            price_value = val.price_value;
+                            price_display = val.price_display;
                         }
                     }
-                    if ( val.type == 'radio' ) {
-                        var field_val = jQuery('input[name='+val.id+']:checked').val()
-                        if (field_val == val_option.value) {
-                            price_value = val_option.price_value;
-                            price_display = val_option.price_display;
+                    if (val.type == 'checkbox') {
+                        if (jQuery('#' + val.id).is(':checked')) {
+                            price_value = val.price_value;
+                            price_display = val.price_display;
                         }
                     }
-                });
+                }
+                if (val.has_options) {
+                    jQuery.each(val.options, function (i, val_option) {
+                        if (val.type == 'select') {
+                            var field_val = jQuery('#' + val.id).val();
+                            if (field_val == val_option.value) {
+                                price_value = val_option.price_value;
+                                price_display = val_option.price_display;
+                            }
+                        }
+                        if (val.type == 'radio') {
+                            var field_val = jQuery('input[name=' + val.id + ']:checked').val()
+                            if (field_val == val_option.value) {
+                                price_value = val_option.price_value;
+                                price_display = val_option.price_display;
+                            }
+                        }
+                    });
+                }
             }
-            if ( price_value > 0 ) {
+            if ( price_value != 0 ) {
                 price_value = price_value * qty;
                 price_display = accounting.formatMoney( price_value, {
                     symbol 		: fpf_product.currency_format_symbol,
@@ -52,10 +61,11 @@ jQuery(document).ready(function() {
                 wrap.append('<dt>' + val.title + ':</dt>');
                 wrap.append('<dd>' + price_display + '</dd>');
                 adjust_price += price_value;
+                adjusted_price = true;
 
             }
         });
-        if ( adjust_price != 0 ) {
+        if ( adjusted_price ) {
             var total_price = ( qty * fpf_product_price ) + adjust_price;
             total_price = accounting.formatMoney( total_price, {
                 symbol 		: fpf_product.currency_format_symbol,

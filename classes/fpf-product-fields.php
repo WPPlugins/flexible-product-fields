@@ -46,6 +46,11 @@ class FPF_Product_Fields {
     }
 
     public function calculate_price( $price, $price_type, WC_Product $product, $with_tax = true ) {
+    	$sign = 1;
+    	if ( $price < 0 ) {
+    		$sign = -1;
+    		$price = $price * $sign;
+	    }
         if ( $price_type == 'percent' ) {
             $regular_price = $product->get_regular_price();
             $price = $regular_price * $price / 100;
@@ -53,14 +58,13 @@ class FPF_Product_Fields {
         if ( $with_tax ) {
 	        $tax_display_mode = get_option( 'woocommerce_tax_display_shop' );
 	        if ( $tax_display_mode == 'excl' ) {
-		        //$price = $product->get_price_excluding_tax( 1, $price );
 		        $price = wpdesk_get_price_excluding_tax( $product, 1, $price );
 	        } else {
-		        //$price = $product->get_price_including_tax( 1, $price );
 		        $price = wpdesk_get_price_including_tax( $product, 1, $price );
 	        }
         }
         $price = round( $price, wc_get_price_decimals() );
+    	$price = $sign * $price;
         return $price;
     }
 
@@ -78,6 +82,7 @@ class FPF_Product_Fields {
             'text' => array(
                 'value'                 => 'text',
                 'label'                 => __( 'Text', 'flexible-product-fields' ),
+                'has_max_length'        => true,
                 'has_required'          => true,
                 'has_options'           => false,
                 'has_price'             => false,
@@ -85,10 +90,13 @@ class FPF_Product_Fields {
                 'has_placeholder'       => true,
                 'has_value'             => false,
 	            'is_available'          => true,
+	            'has_logic'             => false,
+	            'logic_not_available'   => true,
             ),
 	        'textarea' => array(
                 'value'                 => 'textarea',
                 'label'                 => __( 'Textarea', 'flexible-product-fields' ),
+                'has_max_length'        => true,
                 'has_required'          => true,
                 'has_options'           => false,
                 'has_price'             => false,
@@ -96,43 +104,59 @@ class FPF_Product_Fields {
                 'has_placeholder'       => true,
                 'has_value'             => false,
                 'is_available'          => true,
+                'has_logic'             => false,
+                'logic_not_available'   => true,
             ),
             'select' => array(
 	            'value'                 => 'select',
-	            'label'                 => __( 'Select', 'flexible-product-fields-pro' ),
+	            'label'                 => __( 'Select', 'flexible-product-fields' ),
+	            'has_max_length'        => false,
 	            'has_required'          => true,
 	            'has_options'           => true,
+	            'has_price_in_options'  => false,
+	            'price_not_available_in_options'    => true,
 	            'has_price'             => false,
 	            'price_not_available'   => false,
 	            'has_placeholder'       => false,
 	            'has_value'             => false,
-	            'is_available'          => false,
+	            'is_available'          => true,
+	            'has_logic'             => false,
+	            'logic_not_available'   => true,
             ),
             'radio' => array(
 	            'value'                 => 'radio',
-	            'label'                 => __( 'Radio', 'flexible-product-fields-pro' ),
+	            'label'                 => __( 'Radio', 'flexible-product-fields' ),
+	            'has_max_length'        => false,
 	            'has_required'          => true,
 	            'has_options'           => true,
+	            'has_price_in_options'  => false,
+	            'price_not_available_in_options'    => true,
 	            'has_price'             => false,
 	            'price_not_available'   => false,
 	            'has_placeholder'       => false,
 	            'has_value'             => false,
-	            'is_available'          => false,
+	            'is_available'          => true,
+	            'has_logic'             => false,
+	            'logic_not_available'   => true,
             ),
             'checkbox' => array(
 	            'value'                 => 'checkbox',
-	            'label'                 => __( 'Checkbox', 'flexible-product-fields-pro' ),
+	            'label'                 => __( 'Checkbox', 'flexible-product-fields' ),
+	            'has_max_length'        => false,
 	            'has_required'          => true,
 	            'has_options'           => false,
-	            'has_price'             => true,
-	            'price_not_available'   => false,
+	            'has_price'             => false,
+	            'price_not_available'   => true,
 	            'has_placeholder'       => false,
 	            'has_value'             => true,
-	            'is_available'          => false,
+	            'is_available'          => true,
+	            'has_logic'             => false,
+	            'logic_not_available'   => true,
             ),
             'heading' => array(
 	            'value'                 => 'heading',
-	            'label'                 => __( 'Heading', 'flexible-product-fields-pro' ),
+	            'label'                 => __( 'Heading', 'flexible-product-fields' ),
+	            'has_max_length'        => false,
 	            'has_required'          => false,
 	            'has_options'           => false,
 	            'has_price'             => false,
@@ -140,7 +164,23 @@ class FPF_Product_Fields {
 	            'has_placeholder'       => false,
 	            'has_value'             => false,
 	            'is_available'          => false,
+	            'has_logic'             => false,
+	            'logic_not_available'   => true,
             ),
+	        'fpfdate' => array(
+		        'value'                 => 'fpfdate',
+		        'label'                 => __( 'Date', 'flexible-product-fields' ),
+		        'has_max_length'        => false,
+		        'has_required'          => true,
+		        'has_options'           => false,
+		        'has_price'             => false,
+		        'price_not_available'   => true,
+		        'has_placeholder'       => true,
+		        'has_value'             => false,
+		        'is_available'          => false,
+		        'has_logic'             => false,
+		        'logic_not_available'   => true,
+	        ),
         );
         $ret = apply_filters( 'flexible_product_fields_field_types', $ret );
         $field_types = array();

@@ -43,6 +43,9 @@ class FPF_Product {
 
         $product = wc_get_product( $product_id );
         $fields = $this->get_fields_for_product( $product );
+
+        $fields = apply_filters( 'flexible_product_fields_apply_logic_rules', $fields, $post_data );
+
         if ( is_array( $fields['fields'] ) ) {
             foreach ( $fields['fields'] as $field ) {
                 $value = null;
@@ -217,7 +220,7 @@ class FPF_Product {
             foreach ($posts as $post) {
                 $ret['posts'][] = $post;
             }
-
+	        $ret['posts'] = apply_filters( 'flexible_product_fields_sort_groups_posts', $ret['posts'] );
             foreach ( $ret['posts'] as $key => $post ) {
                 $ret['posts'][$key]->fields_meta = get_post_meta( $post->ID, '_fields', true );
                 if ( is_array( $ret['posts'][$key]->fields_meta ) ) {
@@ -227,6 +230,7 @@ class FPF_Product {
             foreach ( $ret['fields'] as $key => $field ) {
                 $field_type = $this->get_field_type( $field['type'] );
                 $ret['fields'][$key]['has_price'] = isset( $field_type['has_price'] ) ? $field_type['has_price'] : false;
+	            $ret['fields'][$key]['has_price_in_options'] = isset( $field_type['has_price_in_options'] ) ? $field_type['has_price_in_options'] : false;
                 $ret['fields'][$key]['has_options'] = $field_type['has_options'];
                 if ( empty( $field_type['is_available'] ) && !$field_type['is_available'] ) {
                     unset( $ret['fields'][$key] );
@@ -240,6 +244,19 @@ class FPF_Product {
             $this->_product_fields->cache_set( $cache_key, $ret );
         }
         return $ret;
+    }
+
+    public function get_logic_rules_for_product( $product ) {
+        $fields = $this->get_fields_for_product( $product );
+	    $rules = array();
+        foreach ( $fields['fields'] as $field ) {
+            if ( isset( $field['logic'] ) && $field['logic'] == '1' && isset( $field['logic_operator'] ) && isset( $field['logic_rules'] ) ) {
+                $rules[$field['id']] = array();
+	            $rules[$field['id']]['rules'] = $field['logic_rules'];
+	            $rules[$field['id']]['operator'] = $field['logic_operator'];
+            }
+        }
+        return $rules;
     }
 
     public function create_fields_for_product( $product, $hook ) {
@@ -345,23 +362,51 @@ class FPF_Product {
             if ( is_array( $field['options'] ) ) {
                 foreach ( $field['options'] as $option ) {
                     $options[$option['value']] = wpdesk__( $option['label'], 'flexible-product-fields' );
-                    if ( isset( $option['price_type'] ) && $option['price_type'] != '' && isset( $option['price'] ) && $option['price'] != '' ) {
-                        $price = $this->_product_fields->calculate_price( floatval( $option['price'] ), $option['price_type'], $product );
-                        $price = $this->wc_price( $price );
-                        $options[$option['value']] .= ' (' . $price . ')';
+	                if ( $field_type['has_price_in_options'] ) {
+                        if ( isset( $option['price_type'] ) && $option['price_type'] != '' && isset( $option['price'] ) && $option['price'] != '' ) {
+	                        $price                       = $this->_product_fields->calculate_price( floatval( $option['price'] ), $option['price_type'], $product );
+	                        $price                       = $this->wc_price( $price );
+	                        $options[ $option['value'] ] .= ' (' . $price . ')';
+                        }
                     }
                 }
             }
             $args['options'] = $options;
+        }
+        if ( isset( $field['max_length'] ) ) {
+            $args['custom_attributes'] = array( 'maxlength' => $field['max_length'] );
         }
         if ( $field_type['has_required'] && isset( $field['required'] ) && $field['required'] == '1' ) {
             $args['label'] .= ' <abbr class="required" title="' . __( 'Required field', 'flexible-product-fields' ) . '">*</abbr>';
             $args['class'][] = 'fpf-required';
         }
         $args['input_class'] = array( 'fpf-input-field' );
+	    if ( $field['type'] == 'fpfdate' ) {
+	        if ( empty( $args['custom_attributes'] ) ) {
+		        $args['custom_attributes'] = array();
+            }
+		    $args['custom_attributes']['date_format'] = $field['date_format'];
+		    $args['custom_attributes']['days_before'] = '';
+		    if ( isset( $field['days_before'] ) ) {
+			    $args['custom_attributes']['days_before'] = $field['days_before'];
+			    if ( $field['days_before'] == '0' ) {
+				    $args['custom_attributes']['days_before'] = '00';
+			    }
+		    }
+		    $args['custom_attributes']['days_after'] = '';
+		    if ( isset( $field['days_after'] ) ) {
+			    $args['custom_attributes']['days_after'] = $field['days_after'];
+			    if ( $field['days_after'] == '0' ) {
+				    $args['custom_attributes']['days_after'] = '00';
+			    }
+		    }
+	    }
         if ( $field['type'] == 'heading' ) {
-            $ret = $this->_plugin->load_template( 'heading', 'fields', array( 'title' => wpdesk__( $field['title'], 'flexible-product-fields' ), 'type' => $field['type'] ) );
+            $ret = $this->_plugin->load_template( 'heading', 'fields', array( 'title' => wpdesk__( $field['title'], 'flexible-product-fields' ), 'type' => $field['type'], 'args' => $args, 'key' => $key ) );
         }
+	    else if ( $field['type'] == 'fpfdate' ) {
+		    $ret = $this->_plugin->load_template( 'date', 'fields', array( 'key' => $key, 'args' => $args, 'value' => $value, 'type' => $field['type'] ) );
+	    }
         else if ( $field['type'] == 'radio' ) {
             add_filter( 'woocommerce_form_field_radio', array( $this, 'woocommerce_form_field_radio' ), 10, 4 );
 	        $ret = $this->_plugin->load_template( $field['type'], 'fields', array( 'key' => $key, 'args' => $args, 'value' => $value, 'type' => $field['type'] ) );
@@ -399,20 +444,20 @@ class FPF_Product {
             if ( $field['has_options'] ) {
                 foreach ( $fields['fields'][$key]['options'] as $option_key => $option ) {
                     $fields['fields'][$key]['options'][$option_key]['price_value'] = 0;
-                    if ( isset($option['price_type']) && $option['price_type'] != '' && isset($option['price']) && $option['price'] != '' ) {
-                        $fields['fields'][$key]['options'][$option_key]['price_value'] = $this->_product_fields->calculate_price( floatval($option['price']), $option['price_type'], $product );
-                        $fields['fields'][$key]['options'][$option_key]['price_display'] = $this->wc_price( $fields['fields'][$key]['options'][$option_key]['price_value'] );
+	                if ( $field['has_price_in_options'] ) {
+                        if ( isset($option['price_type']) && $option['price_type'] != '' && isset($option['price']) && $option['price'] != '' ) {
+	                        $fields['fields'][ $key ]['options'][ $option_key ]['price_value']   = $this->_product_fields->calculate_price( floatval( $option['price'] ), $option['price_type'], $product );
+	                        $fields['fields'][ $key ]['options'][ $option_key ]['price_display'] = $this->wc_price( $fields['fields'][ $key ]['options'][ $option_key ]['price_value'] );
+                        }
                     }
                 }
             }
         }
         $tax_display_mode = get_option( 'woocommerce_tax_display_shop' );
         if ( $tax_display_mode == 'excl' ) {
-            //$product_price = $product->get_price_excluding_tax();
 	        $product_price = wpdesk_get_price_excluding_tax( $product );
         }
         else {
-            //$product_price = $product->get_price_including_tax();
 	        $product_price = wpdesk_get_price_including_tax( $product );
         }
         ?>

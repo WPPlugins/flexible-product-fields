@@ -171,4 +171,45 @@
 .post-type-fpf_fields .misc-pub-curtime {
   display: none; }
 
+/* adversting */
+.fpf-left-column {
+  width: 70%;
+  float: left; }
+
+.fpf-right-column {
+  width: 30%;
+  float: left;
+  padding-top: 40px; }
+
+.fpf-message-box {
+  background: #fff;
+  margin-top: 29px;
+  margin-left: 20px;
+  -webkit-box-shadow: 0 0px 5px rgba(0, 0, 0, 0.04);
+  -moz-box-shadow: 0 0px 5px rgba(0, 0, 0, 0.04);
+  -ms-box-shadow: 0 0px 5px rgba(0, 0, 0, 0.04);
+  -o-box-shadow: 0 0px 5px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 0px 5px rgba(0, 0, 0, 0.04); }
+
+.fpf-msg-header,
+.fpf-msg-footer,
+.fpf-msg-content {
+  padding: 5px 20px; }
+
+.fpf-msg-header {
+  border-bottom: solid 1px #e1e1e1; }
+
+.fpf-msg-header h3,
+.fpf-msg-content h5 {
+  margin: 10px 0px; }
+
+.fpf-msg-footer a,
+.fpf-msg-content a {
+  display: block;
+  line-height: 25px; }
+
+.fpf-msg-content h5 {
+  font-size: 15px;
+  font-weight: bold; }
+
 /*# sourceMappingURL=admin.css.map */

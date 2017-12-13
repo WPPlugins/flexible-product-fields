@@ -28,6 +28,8 @@ class FPF_Post_Type {
 
 	    add_action( 'admin_menu', array( $this, 'admin_menu' ), 9999 );
 
+	    add_action( 'admin_head-edit.php', array( $this, 'admin_head_edit' ) );
+
 	}
 
     /**
@@ -112,7 +114,9 @@ class FPF_Post_Type {
 			    'category'   => __( 'Category', 'flexible-product-fields' ),
 			    'all'        => __( 'All products', 'flexible-product-fields' ),
 		    );
-		    echo '<b>' . $assign_to_options[$assign_to] . '</b>';
+		    if ( isset( $assign_to_options[$assign_to] ) ) {
+			    echo '<b>' . $assign_to_options[ $assign_to ] . '</b>';
+		    }
 		    if ( $assign_to == 'product' ) {
 			    $products = get_post_meta( $post->ID, '_products', true );
 			    if ( !is_array( $products ) ) {
@@ -161,12 +165,23 @@ class FPF_Post_Type {
 		    'advanced',
 		    'default'
 	    );
+	    add_meta_box(
+		    'fpf_docs', __( 'Documentation', 'flexible-product-fields' ),
+		    array( $this, 'documentation_meta_box_output' ),
+		    'fpf_fields',
+		    'side',
+		    'default'
+	    );
+    }
+
+    public function documentation_meta_box_output() {
+        include( 'views/metabox-documentation.php' );
     }
 
     public function flexible_product_fields_assign_to_options( $fpf_assign_to_options = array() ) {
 	    $fpf_assign_to_options = array(
 		    array( 'value' => 'product', 'label' => __( 'Product', 'flexible-product-fields' ), 'is_available' => true ),
-		    array( 'value' => 'category', 'label' => __( 'Category', 'flexible-product-fields-pro' ), 'is_available' => false ),
+		    array( 'value' => 'category', 'label' => __( 'Category', 'flexible-product-fields' ), 'is_available' => false ),
 		    array( 'value' => 'all', 'label' => __( 'All products', 'flexible-product-fields' ), 'is_available' => false ),
 	    );
 	    remove_filter( 'flexible_product_fields_assign_to_options', array( $this, 'flexible_product_fields_assign_to_options' ), 10 );
@@ -194,6 +209,7 @@ class FPF_Post_Type {
         if ( !is_array( $fpf_settings['categories'] ) ) {
 		    $fpf_settings['categories'] = array( 'value' => array() );
 	    }
+	    $fpf_settings['menu_order'] = array( 'value' => $post->menu_order );
 	    $fpf_settings['fields'] = get_post_meta( $post->ID, '_fields', true );
     	if ( $fpf_settings['fields'] == '' ) {
 		    $fpf_settings['fields'] = array();
@@ -230,7 +246,8 @@ class FPF_Post_Type {
             var fpf_field_type_options = <?php echo json_encode( $fpf_field_type_options ); ?>;
             var fpf_field_types = <?php echo json_encode( $fpf_field_types ); ?>;
             var fpf_price_type_options = <?php echo json_encode( $fpf_price_type_options ); ?>;
-		</script>
+            var fpf_field_group_menu_order_is_available = <?php echo json_encode( is_flexible_products_fields_pro_active() ); ?>;
+        </script>
 		<?php
 	}
 
@@ -261,6 +278,13 @@ class FPF_Post_Type {
 	function bulk_actions( $actions ){
 		unset( $actions[ 'edit' ] );
 		return $actions;
+	}
+
+	function admin_head_edit( $hook_suffix ) {
+		global $post_type;
+		if ( $post_type == "fpf_fields" ) {
+		   include( 'views/admin-head-edit.php' );
+		}
 	}
 
 }

@@ -3,8 +3,8 @@ Contributors: wpdesk
 Donate link: https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/
 Tags: product fields woocommerce, product addons woocommerce, woocommerce product add-ons, woocommerce extra product options, woocommerce product customizer, woocommerce product fields manager, woocommerce product fields editor, woocommerce product engraving, woocommerce product insurance, woocommerce product add to cart, woocommerce product options, woocommerce product checkboxes
 Requires at least: 4.5
-Tested up to: 4.9
-Stable tag: 1.0.6
+Tested up to: 4.9.1
+Stable tag: 1.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -54,12 +54,12 @@ Add new fields to WooCommerce products:
 
 * Single Line Text
 * Paragraph Text
-
-**PRO**
-
 * Checkbox
 * Radio Button
 * Select (Drop Down)
+
+**PRO**
+
 * Headline
 
 [Upgrade to PRO Now &rarr;](https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/)
@@ -74,7 +74,7 @@ Flexible Product Fields is compatible with WPML and Polylang and lets you transl
 
 = WooCommerce Compatibility =
 
-**WooCommerce 3.0 ready!** Flexible Product Fields plugin is compatible with WooCommerce 2.6.14 - 3.2.x.
+**WooCommerce 3.x ready!** Flexible Product Fields plugin is compatible with WooCommerce 2.6.14 - 3.2.x.
 
 = Docs =
 
@@ -128,6 +128,10 @@ We provide a limited support for the free version in the [plugin Support Forum](
 3. Product fields frontend display.
 
 == Changelog ==
+
+= 1.1 - 2017-12-13 =
+* Added new field types: checkbox, select and radio
+* Added character limit option for text fields
 
 = 1.0.6 - 2017-11-08 =
 * Fixed adding price field in checkout when fields group is assigned to category and product is variation

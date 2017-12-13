@@ -31,6 +31,12 @@ if ( ! class_exists( 'WPDesk_Flexible_Product_Fields_Tracker' ) ) {
 				'assign_to'         => array(),
 				'sections'          => array(),
 				'price_count'       => 0,
+				'minus_price_count' => 0,
+				'max_length_count'  => 0,
+				'logic' => array(
+					'count'         => 0,
+					'rules_count'   => 0,
+				),
 			);
 			
 			if ( is_flexible_products_fields_pro_active() ) {
@@ -83,11 +89,34 @@ if ( ! class_exists( 'WPDesk_Flexible_Product_Fields_Tracker' ) ) {
 						$plugin_data['field_types'][$field['type']]++;
 						if ( !empty($field['price']) ) {
 							$plugin_data['price_count']++;
+							if ( floatval( $field['price'] ) < 0 ) {
+								$plugin_data['minus_price_count']++;
+							}
+						}
+						if ( !empty($field['max_length']) ) {
+							$plugin_data['max_length_count']++;
+						}
+						if ( ! empty( $field['logic'] ) && $field['logic'] == '1' ) {
+							$plugin_data['logic']['count']++;
+							if ( isset( $field['logic_operator'] ) ) {
+								if ( !isset( $plugin_data['logic']['operator_' . $field['logic_operator']] ) ) {
+									$plugin_data['logic']['operator_' . $field['logic_operator']] = 0;
+								}
+								$plugin_data['logic']['operator_' . $field['logic_operator']]++;
+							}
+						}
+						if ( is_array( $field['logic_rules'] ) ) {
+							$plugin_data['logic']['rules_count'] = $plugin_data['logic']['rules_count'] + count( $field['logic_rules'] );
+							foreach ( $field['logic_rules'] as $rule ) {
+								if ( !isset( $plugin_data['logic']['compare_' . $rule['compare']] ) ) {
+									$plugin_data['logic']['compare_' . $rule['compare']] = 0;
+								}
+								$plugin_data['logic']['compare_' . $rule['compare']]++;
+							}
 						}
 					}
 				}
 			}
-
 			$data['flexible_product_fields'] = $plugin_data;
 
 			return $data;

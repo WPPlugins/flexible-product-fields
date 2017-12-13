@@ -67,12 +67,11 @@ class FPF_Cart {
         if ( ! empty( $cart_item['flexible_product_fields'] ) ) {
             $extra_cost = 0;
             foreach ( $cart_item['flexible_product_fields'] as $field ) {
-                if ( isset( $field['price_type'] ) && $field['price_type'] != '' && isset( $field['price'] ) && floatval( $field['price'] ) > 0 ) {
+                if ( isset( $field['price_type'] ) && $field['price_type'] != '' && isset( $field['price'] ) && floatval( $field['price'] ) != 0 ) {
 	                $price = floatval( $field['price'] );
                     $extra_cost += $price;
                 }
             }
-            //$cart_item['data']->adjust_price( $extra_cost );
 	        $cart_item['data']->set_price( $cart_item['data']->get_price() + $extra_cost );
         }
         return $cart_item;
@@ -86,6 +85,13 @@ class FPF_Cart {
         }
         if ( $value == null && $field['required'] == '1' ) {
             return new WP_Error( 'error', sprintf( __( '%s is required.', 'flexible-product-fields' ), $field['title'] ) );
+        }
+        if ( $field['type'] == 'text' || $field['type'] == 'textarea' ) {
+        	if ( !empty( $field['max_length'] ) ) {
+        		if ( strlen( $value ) > intval( $field['max_length'] ) ) {
+        			throw new Exception( sprintf( __( 'Exceeded maximum number of characters for the %s field. (max: %s)', 'flexible-product-fields' ), $field['title'], $field['max_length'] ) );
+		        }
+	        }
         }
         if ( $value != null ) {
             $ret = array(
@@ -113,9 +119,11 @@ class FPF_Cart {
                 foreach ( $field['options'] as $option ) {
                     if ( $option['value'] == $ret['value'] ) {
                         $ret['value'] = $option['label'];
-                        if ( isset($option['price_type']) && $option['price_type'] != '' && isset($option['price']) && $option['price'] != '' ) {
-                            $ret['price_type'] = $option['price_type'];
-                            $ret['price'] = $option['price'];
+                        if ( $this->_fields_types_by_type[$field['type']]['has_price_in_options'] ) {
+	                        if ( isset( $option['price_type'] ) && $option['price_type'] != '' && isset( $option['price'] ) && $option['price'] != '' ) {
+		                        $ret['price_type'] = $option['price_type'];
+		                        $ret['price']      = $option['price'];
+	                        }
                         }
                     }
                 }
@@ -126,7 +134,11 @@ class FPF_Cart {
                 }
                 $product = wc_get_product( $product_id );
                 $price = $this->_product_fields->calculate_price( floatval( $ret['price'] ), $ret['price_type'], $product, false );
-
+	            $sign = 1;
+	            if ( $price < 0 ) {
+		            $sign = -1;
+		            $price = $price * $sign;
+	            }
 	            $tax_display_mode = get_option( 'woocommerce_tax_display_cart' );
 	            if ( $tax_display_mode == 'excl' ) {
 		            $price = wpdesk_get_price_excluding_tax( $product, 1, $price );
@@ -134,7 +146,8 @@ class FPF_Cart {
 		            $price = wpdesk_get_price_including_tax( $product, 1, $price );
 	            }
 
-	            $ret['price'] = $price;
+	            $price = $sign * $price;
+	            $ret['price'] = $price ;
 
                 $price = $this->_product->wc_price( $price );
 
@@ -161,8 +174,11 @@ class FPF_Cart {
 
     public function woocommerce_add_cart_item_data( $cart_item_data, $product_id, $variation_id ) {
 	    $product_data = wc_get_product( $product_id );
-        //$product_data = wc_get_product( $variation_id ? $variation_id : $product_id );
         $fields = $this->_product->get_fields_for_product( $product_data );
+
+        $post_data = $_POST;
+	    $fields = apply_filters( 'flexible_product_fields_apply_logic_rules', $fields, $post_data );
+
         foreach ( $fields['fields'] as $field ) {
             $data = $this->get_field_data( $field, $product_id, $variation_id );
             if ( $data ) {

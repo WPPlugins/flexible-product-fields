@@ -3,15 +3,15 @@
 	Plugin Name: Flexible Product Fields
 	Plugin URI: https://wordpress.org/plugins/flexible-product-fields/
 	Description: Allow customers to customize WooCommerce products before adding them to cart. Add fields text or textarea.
-	Version: 1.0.6
+	Version: 1.1
 	Author: WP Desk
 	Author URI: https://www.wpdesk.net/
 	Text Domain: flexible-product-fields
 	Domain Path: /lang/
 	Requires at least: 4.5
-	Tested up to: 4.9
+	Tested up to: 4.9.1
 	WC requires at least: 2.6.14
-    WC tested up to: 3.2.3
+    WC tested up to: 3.2.5
 
 	Copyright 2017 WP Desk Ltd.
 
@@ -45,7 +45,7 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
 
     static 		$_instance = null;
     private     $fpf_post_type = null;
-    private     $scripts_version = '4';
+    private     $scripts_version = '11';
 
     public function __construct( $plugin_data ) {
 
@@ -90,6 +90,7 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
             else {
                 $currency_format = esc_attr( str_replace( array( '%1$s', '%2$s' ), array( '%s', '%v' ), get_woocommerce_price_format() ) );
             }
+            $product = wc_get_product( get_the_ID() );
             wp_localize_script( 'fpf_product', 'fpf_product',
                 array(
                     'total'                         => __( 'Total', 'flexible-product-fields'),
@@ -98,6 +99,7 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
                     'currency_format_decimal_sep'   => esc_attr( stripslashes( get_option( 'woocommerce_price_decimal_sep' ) ) ),
                     'currency_format_thousand_sep'  => esc_attr( stripslashes( get_option( 'woocommerce_price_thousand_sep' ) ) ),
                     'currency_format'               => $currency_format,
+	                'fields_rules'                  => $this->product->get_logic_rules_for_product( $product )
                 )
             );
         }
@@ -166,16 +168,22 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
                     'assign_to_label'           => __( 'Assign this group to', 'flexible-product-fields'),
                     'products_label'            => __( 'Select products', 'flexible-product-fields'),
                     'categories_label'          => __( 'Select categories', 'flexible-product-fields'),
+					'menu_order_label'          => __( 'Order Group', 'flexible-product-fields'),
 					'select_placeholder'        => __( 'Select ...', 'flexible-product-fields'),
                     'field_title_label'         => __( 'Label', 'flexible-product-fields'),
                     'field_type_label'          => __( 'Field Type', 'flexible-product-fields'),
                     'field_required_label'      => __( 'Required', 'flexible-product-fields'),
+					'field_max_length_label'    => __( 'Character Limit', 'flexible-product-fields'),
                     'field_css_class_label'     => __( 'CSS Class', 'flexible-product-fields'),
                     'field_placeholder_label'   => __( 'Placeholder', 'flexible-product-fields'),
 					'field_value_label'         => __( 'Value', 'flexible-product-fields'),
                     'field_price_type_label'    => __( 'Price type', 'flexible-product-fields'),
                     'field_price_label'         => __( 'Price', 'flexible-product-fields'),
+					'field_date_format_label'   => __( 'Date format', 'flexible-product-fields'),
+					'field_days_before_label'   => __( 'Days before', 'flexible-product-fields'),
+					'field_days_after_label'    => __( 'Days after', 'flexible-product-fields'),
 					'field_options_label'       => __( 'Options', 'flexible-product-fields'),
+					'field_logic_label'         => __( 'Conditional logic', 'flexible-product-fields'),
                     'new_field_title'           => __( 'New field', 'flexible-product-fields'),
                     'edit_label'                => __( 'Edit field', 'flexible-product-fields'),
                     'delete_label'              => __( 'Delete field', 'flexible-product-fields'),
@@ -186,19 +194,39 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
                     'option_price_label'        => __( 'Price', 'flexible-product-fields'),
 					'select_type_to_search'     => __( 'Type to search', 'flexible-product-fields'),
                     'save_error'                => __( 'Sorry, there has been an error. Please try again later. Returned status code: ', 'flexible-product-fields' ),
-					'fields_adv'                => __( 'This field type is available in PRO version.' ),
+					'fields_adv'                => __( 'This field type is available in PRO version.', 'flexible-product-fields' ),
 					'fields_adv_link'           => $pro_link,
-					'fields_adv_link_text'      => __( 'Upgrade to PRO →' ),
-					'assign_to_adv'             => __( 'This option is available in PRO version.' ),
+					'fields_adv_link_text'      => __( 'Upgrade to PRO →', 'flexible-product-fields' ),
+					'assign_to_adv'             => __( 'This option is available in PRO version.', 'flexible-product-fields' ),
 					'assign_to_adv_link'        => $pro_link,
-					'assign_to_adv_link_text'   => __( 'Upgrade to PRO →' ),
-					'assign_to_fields_adv'      => __( 'Fields are available in PRO version.' ),
+					'assign_to_adv_link_text'   => __( 'Upgrade to PRO →', 'flexible-product-fields' ),
+					'assign_to_fields_adv'      => __( 'Fields are available in PRO version.', 'flexible-product-fields' ),
 					'assign_to_fields_adv_link' => $pro_link,
-					'assign_to_fields_adv_link_text'   => __( 'Upgrade to PRO →' ),
-					'price_adv'                 => __( 'Price fields are available in PRO version.' ),
+					'assign_to_fields_adv_link_text'   => __( 'Upgrade to PRO →', 'flexible-product-fields' ),
+					'menu_order_adv'            => __( 'This option is available in PRO version.', 'flexible-product-fields' ),
+					'menu_order_adv_link_text'  => __( 'Upgrade to PRO →', 'flexible-product-fields' ),
+					'menu_order_adv_link'       => $pro_link,
+					'price_adv'                 => __( 'Price fields are available in PRO version.', 'flexible-product-fields' ),
 					'price_adv_link'            => $pro_link,
-					'price_adv_link_text'       => __( 'Upgrade to PRO →' ),
-					'number_step'               => $number_step
+					'price_adv_link_text'       => __( 'Upgrade to PRO →', 'flexible-product-fields' ),
+					'logic_label_operator'      => __( 'Show this field if', 'flexible-product-fields' ),
+					'logic_label_rules'         => __( 'Rules', 'flexible-product-fields' ),
+					'logic_label_operator_and'  => __( 'all rules match (and)', 'flexible-product-fields' ),
+					'logic_label_operator_or'   => __( 'one or more rules match (or)', 'flexible-product-fields' ),
+					'logic_label_field'         => __( 'Field', 'flexible-product-fields' ),
+					'logic_label_compare'       => __( 'Condition', 'flexible-product-fields' ),
+					'logic_label_value'         => __( 'Field value', 'flexible-product-fields' ),
+					'logic_compare_is'          => __( 'is', 'flexible-product-fields' ),
+					'logic_compare_is_not'      => __( 'is not', 'flexible-product-fields' ),
+					'logic_select_field'        => __( 'Select field', 'flexible-product-fields' ),
+					'logic_select_field_value'  => __( 'Select field value', 'flexible-product-fields' ),
+					'add_rule_label'            => __( 'Add rule', 'flexible-product-fields' ),
+					'logic_adv'                 => __( 'Conditional logis is available in PRO version.', 'flexible-product-fields' ),
+					'logic_adv_link'            => $pro_link,
+					'logic_adv_link_text'       => __( 'Upgrade to PRO →', 'flexible-product-fields' ),
+					'number_step'               => $number_step,
+					'checked_label'             => __( 'checked', 'flexible-product-fields' ),
+					'unchecked_label'           => __( 'unchecked', 'flexible-product-fields' ),
 				)
 			);
 
@@ -258,23 +286,19 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
 
 	public function links_filter( $links ) {
 		$pl = get_locale() === 'pl_PL';
-		$domain = 'net';
-		$domain_wp = '';
-		if ( $pl ) {
-			$domain = 'pl';
-			$domain_wp = 'pl.';
-		}
+		$domain = $pl ? 'pl' : 'net';
+		$utm_source = $this->_plugin_namespace;
+		$utm_medium = 'quick-link';
+        $pro_link = $pl ? 'https://www.wpdesk.pl/sklep/flexible-product-fields-pro-woocommerce/' : 'https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/';
+
 		$plugin_links = array(
 			'<a href="' . admin_url( 'edit.php?post_type=fpf_fields') . '">' . __( 'Settings', 'flexible-product-fields' ) . '</a>',
-			'<a href="https://www.wpdesk.' . $domain . '/docs/flexible-product-fields-woocommerce/?utm_source=wp-admin-plugins&utm_medium=quick-link&utm_campaign=flexible-product-fields-docs-link">' . __( 'Documentation', 'flexible-product-fields' ) . '</a>',
-			'<a href="https://' . $domain_wp . 'wordpress.org/support/plugin/flexible-product-fields">' . __( 'Support', 'flexible-product-fields' ) . '</a>',
+			'<a href="https://www.wpdesk.' . $domain . '/docs/flexible-product-fields-woocommerce/?utm_source=' . $utm_source . '&utm_medium=' . $utm_medium . '&utm_campaign=docs-quick-link" target="_blank">' . __( 'Documentation', 'flexible-product-fields' ) . '</a>',
+			'<a href="https://wordpress.org/support/plugin/flexible-product-fields" target="_blank">' . __( 'Support', 'flexible-product-fields' ) . '</a>',
 		);
 
-        $pro_link = get_locale() === 'pl_PL' ? 'https://www.wpdesk.pl/sklep/flexible-product-fields-pro-woocommerce/' : 'https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/';
-        $utm = '?utm_source=wp-admin-plugins&utm_medium=link&utm_campaign=flexible-product-fields-plugins-upgrade-link';
-
         if ( ! wpdesk_is_plugin_active( 'flexible-product-fields-pro/flexible-product-fields-pro.php' ) )
-            $plugin_links[] = '<a href="' . $pro_link . $utm . '" target="_blank" style="color:#d64e07;font-weight:bold;">' . __( 'Upgrade', 'flexible-shipping' ) . '</a>';
+            $plugin_links[] = '<a href="' . $pro_link . '?utm_source=' . $utm_source . '&utm_medium=' . $utm_medium . '&utm_campaign=upgrade-quick-link" target="_blank" style="color:#d64e07;font-weight:bold;">' . __( 'Upgrade', 'flexible-shipping' ) . '</a>';
 
 		return array_merge( $plugin_links, $links );
 	}
