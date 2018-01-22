@@ -186,6 +186,7 @@ class FPF_Post_Type {
 	    );
 	    remove_filter( 'flexible_product_fields_assign_to_options', array( $this, 'flexible_product_fields_assign_to_options' ), 10 );
 	    $fpf_assign_to_options = apply_filters( 'flexible_product_fields_assign_to_options', $fpf_assign_to_options );
+	    add_filter( 'flexible_product_fields_assign_to_options', array( $this, 'flexible_product_fields_assign_to_options' ), 10 );
 	    return $fpf_assign_to_options;
     }
 
@@ -195,8 +196,13 @@ class FPF_Post_Type {
 		$fpf_settings['post_id'] = array( 'value' => $post->ID );
 		$fpf_settings['assign_to'] = array( 'value' => get_post_meta( $post->ID, '_assign_to', true ) );
 	    if ( $fpf_settings['assign_to']['value'] == '' ) {
-		    $fpf_settings['assign_to']['value'] = 'all';
-        }
+		    $assign_to_options = apply_filters( 'flexible_product_fields_assign_to_options', array() );
+		    foreach ( $assign_to_options as $assign_to_option ) {
+			    if ( $assign_to_option['is_available'] ) {
+				    $fpf_settings['assign_to']['value'] = $assign_to_option['value'];
+			    }
+		    }
+	    }
         $fpf_settings['section'] = array( 'value' => get_post_meta( $post->ID, '_section', true ) );
 	    if ( $fpf_settings['section']['value'] == '' ) {
 		    $fpf_settings['section']['value'] = 'woocommerce_before_add_to_cart_button';

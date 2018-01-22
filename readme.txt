@@ -1,105 +1,111 @@
-=== Flexible Product Fields WooCommerce ===
+=== Flexible Product Add-Ons Free WooCommerce ===
 Contributors: wpdesk
 Donate link: https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/
-Tags: product fields woocommerce, product addons woocommerce, woocommerce product add-ons, woocommerce extra product options, woocommerce product customizer, woocommerce product fields manager, woocommerce product fields editor, woocommerce product engraving, woocommerce product insurance, woocommerce product add to cart, woocommerce product options, woocommerce product checkboxes
+Tags: product addons woocommerce, woocommerce product add-ons, woocommerce extra product options, woocommerce product customizer, product fields woocommerce, woocommerce product fields manager, woocommerce product fields editor, woocommerce product engraving, woocommerce product insurance, woocommerce product add to cart, woocommerce product options, woocommerce product checkboxes
 Requires at least: 4.5
 Tested up to: 4.9.1
-Stable tag: 1.1
+Stable tag: 1.1.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-The most flexible plugin for creating product fields for WooCommerce. Customize your store experience with product fields & add-ons.
+Download the FREE WooCommerce Product Add-Ons Plugin. Boost sales and customize your store experience with product fields & add-ons.
 
 == Description ==
 
-= Powerful WooCommerce Product Fields Manager =
+= Free WooCommerce Product Add-Ons Manager =
 
-Customize and personalize your products with the power of WooCommerce product fields and add-ons. Enable customers to customize products with additional options such as text fields, checkboxes, radio buttons or dropdowns.
+Customize and personalize your products with the power of WooCommerce product fields and add-ons. Enable customers to customize products with additional options such as **text fields, checkboxes, radio buttons, dropdowns** and more.
 
-Customers will be able to add engravings, messages, insurance, gift packaging. Right on the product screen, directly above or below the add to cart button.
+Customers will be able to add **t-shirts colors, jewellery engravings, messages on mugs, extra paid insurance or gift packaging**, etc. Right on the product screen, directly above or below the add to cart button.
 
-> **Upgrade to Flexible Product Fields PRO**<br />
-> Please note that some fatures mentioned below are only available in the PRO version. They are labeled "PRO" in All Features section.<br />
-> Get priority e-mail support and access all PRO features, upgrade to [Flexible Product Fields PRO now &rarr;](https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/)
+= Free Product Add-Ons for WooCommerce =
 
-= Powerful, yet Simple Fields Editor =
+* Single Line Text (input)
+* Paragraph Text (textarea)
+* Checkbox
+* Radio Button
+* Dropdown (select)
+
+= PRO Product Add-Ons available as an upgrade =
+
+* Date
+* Headline
+
+[Upgrade to WooCommerce Product Add-Ons PRO Now &rarr;](https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/)
+
+= All Features of Flexible Product Add-Ons =
+
+* 7 add-on types for creating unlimited input fields.
+* Add add-on groups above or below WooCommerce add to cart button.
+* Assign field groups to selected products.
+* Add-Ons visible in the cart, checkout and admin.
+* Required or optional fields.
+* Manage labels, values, placeholders and CSS classes for each field.
+* Support for WPML and Polylang.
+* Duplicate add-on groups.
+* Save field groups as drafts (handy when you want to hide add-on group for some time without deleting it).
+* Add fixed or percentage prices to add-on (PRO).
+* Assign add-on groups to all products or selected categories (PRO).
+* Product add-ons conditional logic (PRO).
+
+= WooCommerce Compatibility =
+
+**WooCommerce 3.3 ready!** Flexible Product Add-Ons plugin is compatible with WooCommerce 2.6.14 - 3.3.x.
+
+= Powerful, yet simple fields editor =
 
 Simplicity is key. There are many bloated fields plugins. We decided to use a simple design as much as possible to create a really flexible fields editor.
 
-= Flexible Placement Options =
+= Product Add-Ons Placement Options =
 
-Show field groups above or under the add to cart button. Assign to all products, selected products or selected categories. It's your choice.
+Show add-on groups above or under the *add to cart* button. Assign to all products, selected products or selected categories. It's your choice.
 
-= Frontend Display =
+= Product Fields Frontend Display =
 
-The fields will seamlessly integrate with your theme with minimum CSS added by the plugin. Apart from just selecting options the plugin will also display a clear options prices (if added) and totals.
+The add-ons will seamlessly integrate with your theme with minimum CSS added by the plugin. Apart from just selecting options the plugin will also display a clear options prices (if added) and totals.
 
-= All Features =
+= Product Add-Ons Conditional Logic (PRO) =
 
-* Add field groups above or below WooCommerce add to cart button.
-* Assign field groups to selected products.
-* Assign field groups to all products or selected categories (PRO).
-* Required or optional fields.
-* Manage labels, values, placeholders and CSS classes for each field.
-* Add fixed or percentage prices to fields (PRO).
-* Support for WPML and Polylang.
-* Save field groups as drafts (handy when you want to hide field group for some time without deleting it).
-* Duplicate field groups.
+Conditional logic for fields allows to show or hide a field based on values from other fields:
 
-= Field Types =
-
-Add new fields to WooCommerce products:
-
-**Free**
-
-* Single Line Text
-* Paragraph Text
-* Checkbox
-* Radio Button
-* Select (Drop Down)
-
-**PRO**
-
-* Headline
-
-[Upgrade to PRO Now &rarr;](https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/)
+* checkbox,
+* radio,
+* select.
 
 = Multilanguage ready =
 
-Flexible Product Fields is compatible with WPML and Polylang and lets you translate fields data to other languages.
+Flexible Product Add-Ons is compatible with **WPML** and **Polylang** and lets you translate fields data to other languages.
 
 = Supported Currency Switchers =
 
 * WPML
 
-= WooCommerce Compatibility =
+= Product Add-Ons Docs =
 
-**WooCommerce 3.x ready!** Flexible Product Fields plugin is compatible with WooCommerce 2.6.14 - 3.2.x.
-
-= Docs =
-
-[View Flexible Product Fields Docs](https://www.wpdesk.net/docs/flexible-product-fields-pro-woocommerce-docs/)
+View the docs, learn [how to add WooCommerce custom product fields &rarr;](https://www.wpdesk.net/docs/flexible-product-fields-pro-woocommerce-docs/)
 
 = Support Policy =
 
 We provide a limited support for the free version in the [plugin Support Forum](https://wordpress.org/support/plugin/flexible-product-fields/). Please upgrade to PRO version to get priority e-mail support as well as all pro features. [Upgrade Now &rarr;](https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/)
 
-> **Get more WooCommerce plugins from WP Desk**<br />
-> We provide premium plugins for customizing checkout, shipping, invoicing and more. Check out our [premium WooCommerce plugins here →](https://www.wpdesk.net/products/)
+= Flexible Product Add-Ons Free in a nutshell =
 
-= Flexible Product Fields in a nutshell =
+Do you need to add some WooCommerce product add-ons for calculating additional cost in WooCommerce products?
 
-Do you need to add some WooCommerce product fields for calculating additional cost in WooCommerce products?
-
-Key features:
+**Key features:**
 
 * Make the purchasing experience as flowless as possible.
 * Give your users unique personalization fields.
-* Insert additional cost in WooCommerce Products.
-* WooCommerce gift packaging additional cost product fields.
-* WooCommerce engravings additional cost product fields.
-* Woocommerce customer message additional cost product fields.
-* Woocommerce insurance additional cost product fields.
+* Insert additional cost for WooCommerce products.
+* WooCommerce bookings with the date add-on.
+* WooCommerce gift packaging.
+* WooCommerce engravings.
+* WooCommerce customer message.
+* WooCommerce product insurance.
+
+> **Upgrade to Flexible Product Add-Ons PRO**<br />
+> Please note that some fatures mentioned below are only available in the PRO version. They are labeled "PRO" in All Features section.<br />
+> Get priority e-mail support and access all PRO features, upgrade to [Flexible Product Add-Ons PRO now &rarr;](https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/)
 
 == Installation	 ==
 
@@ -115,7 +121,7 @@ You can also use WordPress uploader to upload plugin zip file in menu Plugins ->
 
 = How to configure the plugin? =
 
-Just check out our [Flexible Product Fields Docs here](https://www.wpdesk.net/docs/flexible-product-fields-pro-woocommerce-docs/).
+Just check out our [Flexible Product Add-Ons Docs here](https://www.wpdesk.net/docs/flexible-product-fields-pro-woocommerce-docs/).
 
 = Do you offer support? =
 
@@ -123,11 +129,17 @@ We provide a limited support for the free version in the [plugin Support Forum](
 
 == Screenshots ==
 
-1. Adding product fields.
-2. Product fields placement settings.
-3. Product fields frontend display.
+1. Product add-ons configurator example - frontend display.
+2. Product fields editor.
+3. Product add-ons conditional logic.
+4. Product add-ons placement settings.
+
 
 == Changelog ==
+
+= 1.1.1 - 2018-01-15 =
+* Added support for WooCommerce 3.3
+* Fixed default option for group assignment
 
 = 1.1 - 2017-12-13 =
 * Added new field types: checkbox, select and radio

@@ -25,13 +25,16 @@ class FPF_Cart {
         add_filter( 'woocommerce_add_cart_item_data', array( $this, 'woocommerce_add_cart_item_data' ), 11, 3 );
         add_filter( 'woocommerce_get_item_data', array( $this, 'woocommerce_get_item_data' ), 10, 2 );
 
-	    if ( version_compare( WC_VERSION, '2.7', '<' ) ) {
-		    add_action( 'woocommerce_add_order_item_meta', array( $this, 'woocommerce_add_order_item_meta' ), 10, 2 );
+	    if ( defined( 'WC_VERSION' ) ) {
+		    if ( version_compare( WC_VERSION, '2.7', '<' ) ) {
+			    add_action( 'woocommerce_add_order_item_meta', array(
+				    $this,
+				    'woocommerce_add_order_item_meta'
+			    ), 10, 2 );
+		    } else {
+			    add_action( 'woocommerce_new_order_item', array( $this, 'woocommerce_new_order_item' ), 10, 3 );
+		    }
 	    }
-	    else {
-		    add_action( 'woocommerce_new_order_item', array( $this, 'woocommerce_new_order_item' ), 10, 3 );
-	    }
-
     }
 
     public function woocommerce_add_order_item_meta( $item_id, $values ) {

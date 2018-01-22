@@ -1,15 +1,15 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: WooCommerce Flexible Product Fields\n"
-"POT-Creation-Date: 2017-12-11 14:23+0100\n"
-"PO-Revision-Date: 2017-12-11 14:23+0100\n"
+"POT-Creation-Date: 2018-01-15 15:42+0100\n"
+"PO-Revision-Date: 2018-01-15 15:43+0100\n"
 "Last-Translator: Piotr Jabłonowski <piotr.jablonowski@wpdesk.net>\n"
 "Language-Team: Maciej Swoboda <support@wpdesk.pl>\n"
 "Language: pl_PL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.0.4\n"
+"X-Generator: Poedit 2.0.5\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-WPHeader: flexible-product-fields.php\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
@@ -22,17 +22,17 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 "X-Poedit-SearchPathExcluded-1: classes/wpdesk\n"
 
-#: classes/fpf-cart.php:87
+#: classes/fpf-cart.php:90
 #, php-format
 msgid "%s is required."
 msgstr "%s jest wymagane."
 
-#: classes/fpf-cart.php:92
+#: classes/fpf-cart.php:95
 #, php-format
 msgid "Exceeded maximum number of characters for the %s field. (max: %s)"
-msgstr "Przekroczono maksymalną liczbę znaków w polu % s. (maks: % s)"
+msgstr "Przekroczono maksymalną liczbę znaków w polu %s. (maks: %s)"
 
-#: classes/fpf-cart.php:103
+#: classes/fpf-cart.php:106
 msgid "yes"
 msgstr "tak"
 
@@ -41,8 +41,8 @@ msgid "Fields Groups"
 msgstr "Grupy pól"
 
 #: classes/fpf-post-type.php:48 classes/fpf-post-type.php:49
-#: classes/fpf-post-type.php:51 classes/fpf-post-type.php:264
-#: classes/fpf-post-type.php:265
+#: classes/fpf-post-type.php:51 classes/fpf-post-type.php:270
+#: classes/fpf-post-type.php:271
 msgid "Product Fields"
 msgstr "Pola produktów"
 
@@ -102,20 +102,20 @@ msgstr "Kategoria"
 msgid "All products"
 msgstr "Wszystkie produkty"
 
-#: classes/fpf-post-type.php:155 flexible-product-fields.php:296
+#: classes/fpf-post-type.php:155 flexible-product-fields.php:295
 msgid "Settings"
 msgstr "Ustawienia"
 
 #: classes/fpf-post-type.php:169 classes/views/admin-head-edit.php:30
-#: flexible-product-fields.php:297
+#: flexible-product-fields.php:296
 msgid "Documentation"
 msgstr "Dokumentacja"
 
-#: classes/fpf-post-type.php:236
+#: classes/fpf-post-type.php:242
 msgid "Fixed"
 msgstr "Kwota"
 
-#: classes/fpf-post-type.php:237
+#: classes/fpf-post-type.php:243
 msgid "Percent"
 msgstr "Procent"
 
@@ -441,11 +441,11 @@ msgstr "zaznaczone"
 msgid "unchecked"
 msgstr "niezaznaczone"
 
-#: flexible-product-fields.php:298
+#: flexible-product-fields.php:297
 msgid "Support"
 msgstr "Wsparcie"
 
-#: flexible-product-fields.php:305
+#: flexible-product-fields.php:301
 msgid "Upgrade"
 msgstr "Kup PRO"
 
