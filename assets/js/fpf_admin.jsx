@@ -3,7 +3,7 @@ let Settings = null;
 let Actions = null;
 
 let getProductsOptions = (input) => {
-    return fetch( fpf_admin.rest_url + 'flexible_product_fields/v1/products/?search=' + input + '&_wp_rest_nonce=' + fpf_admin.rest_nonce,
+    return fetch( fpf_admin.rest_url + 'flexible_product_fields/v1/products/' + fpf_admin.rest_param + 'search=' + input + '&_wp_rest_nonce=' + fpf_admin.rest_nonce,
         ).then((response) => {
             return response.json();
         }).then((json) => {
@@ -12,7 +12,7 @@ let getProductsOptions = (input) => {
 }
 
 let getCategoriesOptions = (input) => {
-    return fetch( fpf_admin.rest_url + 'flexible_product_fields/v1/categories/?search=' + input + '&_wp_rest_nonce=' + fpf_admin.rest_nonce,
+    return fetch( fpf_admin.rest_url + 'flexible_product_fields/v1/categories/' + fpf_admin.rest_param + 'search=' + input + '&_wp_rest_nonce=' + fpf_admin.rest_nonce,
     ).then((response) => {
         return response.json();
     }).then((json) => {
