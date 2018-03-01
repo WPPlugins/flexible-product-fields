@@ -135,6 +135,9 @@ if ( ! class_exists( 'WPDesk_Flexible_Product_Fields_Tracker' ) ) {
 				return $links;
 			}
 			$options = get_option('wpdesk_helper_options', array() );
+			if ( !is_array( $options ) ) {
+				$options = array();
+			}
 			if ( empty( $options['wpdesk_tracker_agree'] ) ) {
 				$options['wpdesk_tracker_agree'] = '0';
 			}
@@ -152,6 +155,12 @@ if ( ! class_exists( 'WPDesk_Flexible_Product_Fields_Tracker' ) ) {
 
 
 		public function activated_plugin( $plugin, $network_wide ) {
+			if ( $network_wide ) {
+				return;
+			}
+			if ( defined( 'WP_CLI' ) && WP_CLI ) {
+				return;
+			}
 			if ( !wpdesk_tracker_enabled() ) {
 				return;
 			}

@@ -3,7 +3,7 @@
  * WP Desk Tracker
  *
  * @class 		WPDESK_Tracker
- * @version		1.3.1
+ * @version		1.3.2
  * @package		WPDESK/Helper
  * @category	Class
  * @author 		WP Desk
@@ -32,7 +32,7 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 		 * @var string
 		 */
 		private static $api_url = 'https://data.wpdesk.org/?track=1';
-		//private static $api_url = 'http://woo271.grola.pl/?track=1';
+		private static $test_api_url = 'https://testdata.wpdesk.org/?track=1';
 
 		/**
 		 * Hook into cron event.
@@ -62,12 +62,45 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 
 			add_filter( 'wpdesk_tracker_data', array( __CLASS__, 'wpdesk_tracker_message_version' ) );
 
+			add_action( 'admin_bar_menu', array( __CLASS__, 'admin_bar_menu' ), 999 );
+			add_action( 'wp_head', array( __CLASS__, 'wp_head' ), 999 );
+			add_action( 'admin_head', array( __CLASS__, 'wp_head' ), 999 );
+
 			global $pagenow;
 			if ( 'plugins.php' === $pagenow ) {
 				add_action( 'admin_footer', array( __CLASS__, 'admin_footer' ) );
 			}
 
 		}
+
+		public static function get_api_url() {
+			$api_url = self::$api_url;
+			if ( apply_filters( 'wpdesk_tracker_use_testdata', false ) ) {
+				$api_url = self::$test_api_url;
+			}
+			return $api_url;
+		}
+
+		public static function wp_head() {
+			if ( apply_filters( 'wpdesk_tracker_use_testdata', false ) && apply_filters( 'wpdesk_tracker_show_testdata', false ) ) {
+				include( 'views/tracker-styles.php' );
+			}
+		}
+
+		/**
+		 * @param WP_Admin_Bar $wp_admin_bar
+		 */
+		public static function admin_bar_menu( $wp_admin_bar ) {
+			if ( apply_filters( 'wpdesk_tracker_use_testdata', false ) && apply_filters( 'wpdesk_tracker_show_testdata', false ) ) {
+				$args = array(
+					'id'    => 'my_page',
+					'title' => 'WP Desk Test!',
+					'meta'  => array( 'class' => 'wpdesk-tracker-test' )
+				);
+				$wp_admin_bar->add_node( $args );
+			}
+		}
+
 
 		public static function init_schedule() {
 			$options = get_option( 'wpdesk_helper_options' );
@@ -92,7 +125,7 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 		}
 
 		public static function admin_footer() {
-			if ( wpdesk_tracker_enabled() && !apply_filters( 'wpdesk_tracker_do_not_ask', false ) ) {
+			if ( !is_network_admin() && wpdesk_tracker_enabled() && !apply_filters( 'wpdesk_tracker_do_not_ask', false ) ) {
 				$plugins = array(
 					'wpdesk-helper/wpdesk-helper.php' => 'wpdesk-helper/wpdesk-helper.php'
 				);
@@ -459,7 +492,8 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 			if ( !empty( $_REQUEST['additional_info'] ) ) {
 				$params['additional_info'] = $_REQUEST['additional_info'];
 			}
-			$response = wp_remote_post( self::$api_url, array(
+
+			$response = wp_remote_post( self::get_api_url(), array(
 					'method'      => 'POST',
 					'timeout'     => 5,
 					'redirection' => 5,
@@ -537,7 +571,10 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 			else {
 				$params = array( 'click_action' => 'no' );
 				if ( self::$dismiss_coupon ) {
-					$params = array( 'click_action' => 'no_coupon' );
+					$params = array(
+						'click_action'      => 'no_coupon',
+					);
+					$params['message_version'] = self::$message_version;
 				}
 				$params['url'] = home_url();
 			}
@@ -547,7 +584,7 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 				$params['localhost'] = 'yes';
 			}
 
-			$response = wp_remote_post( self::$api_url, array(
+			$response = wp_remote_post( self::get_api_url(), array(
 					'method'      => 'POST',
 					'timeout'     => 5,
 					'redirection' => 5,
@@ -558,6 +595,7 @@ if ( !class_exists( 'WPDesk_Tracker' ) ) {
 					'cookies'     => array(),
 				)
 			);
+
 		}
 
 		/**

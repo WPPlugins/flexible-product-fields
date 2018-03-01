@@ -384,7 +384,7 @@ class FPF_Rule extends React.Component {
                 </td>
                 <td>
                     <select name="field_logic_field" onChange={this.onChangeField} value={this.state.data.field}>
-                        <option>{fpf_admin.logic_select_field}</option>
+                        <option value="">{fpf_admin.logic_select_field}</option>
                         {this.state.fields.map((value, index) =>
                             <option key={index} value={value.id}>{value.title}</option>
                         )}
@@ -398,7 +398,7 @@ class FPF_Rule extends React.Component {
                 </td>
                 <td>
                     <select name="field_logic_field_value" onChange={this.onChangeFieldValue} value={this.state.data.field_value}>
-                        <option>{fpf_admin.logic_select_field_value}</option>
+                        <option value="">{fpf_admin.logic_select_field_value}</option>
                         {this.state.field_values.map((value, index) =>
                             <option key={index} value={value.value}>{value.label}</option>
                         )}

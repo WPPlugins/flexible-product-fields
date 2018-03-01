@@ -78,7 +78,10 @@ jQuery(document).ready(function() {
             wrap.append('<dd>' + total_price + '</dd>');
         }
     }
-    fpf_price_options();
+
+    if ( typeof fpf_fields != 'undefined' ) {
+        fpf_price_options();
+    }
     jQuery(document).on("change",".fpf-input-field,input.qty",function() {
        fpf_price_options(this);
     });

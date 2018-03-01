@@ -9,7 +9,7 @@ class FPF_Cart {
     private $_product = null;
     private $_fields_types_by_type = array();
 
-    public function __construct(WPDesk_Plugin_1_2 $plugin, FPF_Product_Fields $product_fields, FPF_Product $product ) {
+    public function __construct( Flexible_Product_Fields $plugin, FPF_Product_Fields $product_fields, FPF_Product $product ) {
         $this->_plugin = $plugin;
         $this->_product_fields = $product_fields;
         $this->_product = $product;
