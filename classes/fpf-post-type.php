@@ -276,8 +276,9 @@ class FPF_Post_Type {
 
 	public function post_row_actions( $actions, $post ) {
 		global $current_screen;
-		if ( $current_screen->post_type != 'fpf_fields' ) return $actions;
-		unset( $actions['inline hide-if-no-js'] );
+		if ( !empty( $current_screen ) && $current_screen->post_type == 'fpf_fields' ) {
+			unset( $actions['inline hide-if-no-js'] );
+		}
 		return $actions;
     }
 
