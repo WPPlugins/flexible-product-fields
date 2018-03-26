@@ -45,6 +45,14 @@ class FPF_Product_Fields {
         return $ret;
     }
 
+	/**
+	 * @param float $price
+	 * @param string $price_type
+	 * @param WC_Product $product
+	 * @param bool $with_tax
+	 *
+	 * @return float
+	 */
     public function calculate_price( $price, $price_type, WC_Product $product, $with_tax = true ) {
     	$sign = 1;
     	if ( $price < 0 ) {
@@ -52,8 +60,14 @@ class FPF_Product_Fields {
     		$price = $price * $sign;
 	    }
         if ( $price_type == 'percent' ) {
-            $regular_price = $product->get_regular_price();
-            $price = $regular_price * $price / 100;
+    		$product_extended_info = new FPF_Product_Extendend_Info( $product );
+    		if ( ! $product_extended_info->is_type_variable() && ! $product_extended_info->is_type_grouped() ) {
+			    $regular_price = $product->get_regular_price();
+			    $price = $regular_price * $price / 100;
+		    }
+		    else {
+			    $price = 0;
+		    }
         }
         if ( $with_tax ) {
 	        $tax_display_mode = get_option( 'woocommerce_tax_display_shop' );

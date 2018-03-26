@@ -4,15 +4,42 @@ if ( !defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 class FPF_Product {
 
+	/**
+	 * Priority before default
+	 */
+	const HOOK_BEFORE_DEFAULT = 9;
+
+	/**
+	 * Priority after default
+	 */
+	const HOOK_AFTER_DEFAULT = 20;
+
+
+	/**
+	 * @var null|Flexible_Product_Fields
+	 */
     private $_plugin = null;
+
+	/**
+	 * @var FPF_Product_Fields|null
+	 */
     private $_product_fields = null;
 
-    public function __construct(WPDesk_Plugin_1_2 $plugin, FPF_Product_Fields $product_fields ) {
+	/**
+	 * FPF_Product constructor.
+	 *
+	 * @param Flexible_Product_Fields $plugin
+	 * @param FPF_Product_Fields $product_fields
+	 */
+    public function __construct( Flexible_Product_Fields $plugin, FPF_Product_Fields $product_fields ) {
         $this->_plugin = $plugin;
         $this->_product_fields = $product_fields;
         $this->hooks();
     }
 
+	/**
+	 *
+	 */
     public function hooks() {
 
         add_action( 'woocommerce_before_add_to_cart_button', array( $this, 'woocommerce_before_add_to_cart_button' ) );
@@ -23,19 +50,50 @@ class FPF_Product {
         add_filter( 'woocommerce_product_add_to_cart_url', array( $this, 'add_to_cart_url' ), 10, 1 );
         add_filter( 'woocommerce_product_supports', array( $this, 'woocommerce_product_supports' ), 10, 3 );
 
-        add_filter( 'woocommerce_add_to_cart_validation', array( $this, 'woocommerce_add_to_cart_validation' ), 999, 3 );
+        add_filter( 'woocommerce_add_to_cart_handler', array( $this, 'woocommerce_add_to_cart_handler' ), 10, 2 );
+
     }
 
+	/**
+	 * @param string $type
+	 * @param int $product_id
+	 *
+	 * @return string
+	 */
+    public function woocommerce_add_to_cart_handler( $type, $product_id ) {
+	    if ( $type != FPF_Product_Extendend_Info::PRODUCT_TYPE_GROUPED ) {
+		    add_filter( 'woocommerce_add_to_cart_validation', array( $this, 'woocommerce_add_to_cart_validation' ), self::HOOK_AFTER_DEFAULT, 3 );
+        }
+        return $type;
+    }
+
+	/**
+	 * @param string $error
+	 */
     public function add_error( $error ) {
         wc_add_notice( $error, 'error' );
     }
 
+	/**
+	 * @param array $field
+	 * @param mixed $value
+	 *
+	 * @throws Exception
+	 */
     private function validate_field( $field, $value ) {
         if ( isset( $field['required'] ) && $field['required'] == '1' && ( empty( $value ) || $value == '' ) ) {
             throw new Exception( sprintf( __( '<strong>%s</strong>  is required field.', 'flexible-product-fields' ), wpdesk__( $field['title'], 'flexible-product-fields' ) ) );
         }
     }
 
+	/**
+	 * @param bool $passed
+	 * @param int $product_id
+	 * @param int $qty
+	 * @param null|array $post_data
+	 *
+	 * @return bool
+	 */
     public function woocommerce_add_to_cart_validation( $passed, $product_id, $qty, $post_data = null ) {
         if ( is_null( $post_data ) && isset( $_POST ) ) {
             $post_data = $_POST;
@@ -65,6 +123,13 @@ class FPF_Product {
         return $passed;
     }
 
+	/**
+	 * @param bool $supports
+	 * @param string $feature
+	 * @param WC_Product $product
+	 *
+	 * @return bool
+	 */
     public function woocommerce_product_supports( $supports, $feature, $product ) {
         if ( 'ajax_add_to_cart' === $feature && $this->product_has_required_field( $product ) ) {
             $supports = false;
@@ -72,6 +137,11 @@ class FPF_Product {
         return $supports;
     }
 
+	/**
+	 * @param string $url
+	 *
+	 * @return false|string
+	 */
     public function add_to_cart_url( $url ) {
         global $product;
         if ( $product instanceof WC_Product && !is_single() ) {
@@ -83,16 +153,28 @@ class FPF_Product {
         return $url;
     }
 
+	/**
+	 * @param string $text
+	 *
+	 * @return string
+	 */
     public function add_to_cart_text( $text ) {
         global $product;
         if ( $product instanceof WC_Product &&  !is_single() ) {
-            if ( $this->product_has_required_field( $product ) ) {
+
+	        $product_extended_info = new FPF_Product_Extendend_Info( $product );
+            if ( ! $product_extended_info->is_type_grouped() && $this->product_has_required_field( $product ) ) {
                 $text = __( 'Select options', 'flexible-product-fields' );
             }
         }
         return $text;
     }
 
+	/**
+	 * @param string $type
+	 *
+	 * @return array
+	 */
     public function get_field_type( $type ) {
         $ret = array();
         $field_types = $this->_product_fields->get_field_types();
@@ -104,11 +186,22 @@ class FPF_Product {
         return $ret;
     }
 
+	/**
+	 * @param WC_Product $product
+	 *
+	 * @return bool
+	 */
     public function product_has_required_field( $product ) {
         $fields = $this->get_fields_for_product( $product );
         return $fields['has_required'];
     }
 
+	/**
+	 * @param WC_Product $product
+	 * @param bool|string $hook
+	 *
+	 * @return array
+	 */
     public function get_fields_for_product( $product, $hook = false ) {
         $cache_key = 'product_' . wpdesk_get_product_id( $product );
         if ( $hook ) {
@@ -246,6 +339,11 @@ class FPF_Product {
         return $ret;
     }
 
+	/**
+	 * @param WC_Product $product
+	 *
+	 * @return array
+	 */
     public function get_logic_rules_for_product( $product ) {
         $fields = $this->get_fields_for_product( $product );
 	    $rules = array();
@@ -259,6 +357,12 @@ class FPF_Product {
         return $rules;
     }
 
+	/**
+	 * @param WC_Product $product
+	 * @param bool|string $hook
+	 *
+	 * @return array
+	 */
     public function create_fields_for_product( $product, $hook ) {
         $fields = $this->get_fields_for_product( $product, $hook );
         foreach ( $fields['fields'] as $field ) {
@@ -267,12 +371,25 @@ class FPF_Product {
         return $fields;
     }
 
+	/**
+	 * @param float $price
+	 *
+	 * @return string
+	 */
     public function wc_price( $price ) {
         $price = wc_price( $price );
         $price = strip_tags( $price );
         return $price;
     }
 
+	/**
+	 * @param string $field
+	 * @param string $key
+	 * @param array $args
+	 * @param string $value
+	 *
+	 * @return string
+	 */
 	public function woocommerce_form_field_radio( $field, $key, $args, $value ) {
 
 		if ( $args['required'] ) {
@@ -333,7 +450,12 @@ class FPF_Product {
 		return $field;
 	}
 
-
+	/**
+	 * @param array $field
+	 * @param WC_Product $product
+	 *
+	 * @return string
+	 */
     public function create_field( array $field, WC_Product $product ) {
         $args = array(
             'type'          => $field['type'],
@@ -354,7 +476,7 @@ class FPF_Product {
             if ( isset( $field['price_type'] ) && $field['price_type'] != '' && isset( $field['price'] ) && $field['price'] != '' ) {
                 $price = $this->_product_fields->calculate_price( floatval( $field['price'] ), $field['price_type'], $product );
                 $price = $this->wc_price( $price );
-                $args['label'] .= ' (' . $price . ')';
+	            $args['label'] .= ' <span id="' . $key . '_price">(' . $price . ')</span>';
             }
         }
         if ( $field_type['has_options'] ) {
@@ -366,7 +488,12 @@ class FPF_Product {
                         if ( isset( $option['price_type'] ) && $option['price_type'] != '' && isset( $option['price'] ) && $option['price'] != '' ) {
 	                        $price                       = $this->_product_fields->calculate_price( floatval( $option['price'] ), $option['price_type'], $product );
 	                        $price                       = $this->wc_price( $price );
-	                        $options[ $option['value'] ] .= ' (' . $price . ')';
+	                        if ( $field['type'] == 'radio' ) {
+		                        $options[ $option['value'] ] .= ' <span id="' . $key . '_' . $option['value'] . '_price">(' . $price . ')</span>';
+	                        }
+	                        else {
+		                        $options[ $option['value'] ] .= ' (' . $price . ')';
+                            }
                         }
                     }
                 }
@@ -418,6 +545,9 @@ class FPF_Product {
         return $ret;
     }
 
+	/**
+	 * @param bool|string $hook
+	 */
     public function show_fields( $hook ) {
         global $product;
         $fields = $this->create_fields_for_product( $product, $hook );
@@ -426,8 +556,15 @@ class FPF_Product {
         }
     }
 
+	/**
+	 *
+	 */
     public function woocommerce_before_add_to_cart_button() {
         global $product;
+	    $product_extended_info = new FPF_Product_Extendend_Info( $product );
+        if ( $product_extended_info->is_type_grouped() ) {
+            return;
+        }
         $this->show_fields( 'woocommerce_before_add_to_cart_button' );
         echo $this->_plugin->load_template( 'display', 'totals', array() );
         $fields = $this->get_fields_for_product( $product );
@@ -468,7 +605,15 @@ class FPF_Product {
         <?php
     }
 
+	/**
+	 *
+	 */
     public function woocommerce_after_add_to_cart_button() {
+	    global $product;
+	    $product_extended_info = new FPF_Product_Extendend_Info( $product );
+	    if ( $product_extended_info->is_type_grouped() ) {
+		    return;
+	    }
         $this->show_fields( 'woocommerce_after_add_to_cart_button' );
     }
 

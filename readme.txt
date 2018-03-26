@@ -5,7 +5,7 @@ Tags: product addons woocommerce, woocommerce product add-ons, woocommerce extra
 Requires at least: 4.5
 Tested up to: 4.9.4
 Requires PHP: 5.5
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -137,6 +137,11 @@ We provide a limited support for the free version in the [plugin Support Forum](
 
 
 == Changelog ==
+
+= 1.1.5 - 2018-03-26 =
+* Fixed percentage price type for variable products
+* Fixed display of select field the product/category
+* Deleted display fields for group products
 
 = 1.1.4 - 2018-03-06 =
 * Fixed some minor notices

@@ -1,4 +1,44 @@
 jQuery(document).ready(function() {
+
+    function fpf_variation_price() {
+        jQuery.each(fpf_fields,function(i,val){
+            if ( val.has_price && val.price_type == 'percent' && val.price != 0 ) {
+                val.price_value = fpf_product_price * val.price / 100;
+                var price_display = accounting.formatMoney( val.price_value, {
+                    symbol 		: fpf_product.currency_format_symbol,
+                    decimal 	: fpf_product.currency_format_decimal_sep,
+                    thousand	: fpf_product.currency_format_thousand_sep,
+                    precision 	: fpf_product.currency_format_num_decimals,
+                    format		: fpf_product.currency_format
+                } );
+                var selector = '#'+val.id+'_price';
+                jQuery(selector).html('(' + price_display + ')');
+            }
+            if (val.has_options) {
+                jQuery.each(val.options, function (i, val_option) {
+                    if ( val_option.price_type == 'percent' ) {
+                        val_option.price_value = fpf_product_price * val_option.price / 100;
+                        var price_display = accounting.formatMoney( val_option.price_value, {
+                            symbol 		: fpf_product.currency_format_symbol,
+                            decimal 	: fpf_product.currency_format_decimal_sep,
+                            thousand	: fpf_product.currency_format_thousand_sep,
+                            precision 	: fpf_product.currency_format_num_decimals,
+                            format		: fpf_product.currency_format
+                        } );
+                        if ( val.type == 'select' ) {
+                            var option_selector = '#' + val.id + ' option[value="'+val_option.value+'"]';
+                            jQuery(option_selector).text( val_option.label + ' (' + price_display + ')' );
+                        }
+                        if (val.type == 'radio') {
+                            var option_selector = '#' + val.id + '_' + val_option.value + '_price';
+                            jQuery(option_selector).text( '(' + price_display + ')' );
+                        }
+                    }
+                });
+            }
+        });
+    }
+
     function fpf_price_options( field ) {
         var qty = jQuery('input.qty').val(),
             wrap = jQuery('#fpf_totals');
@@ -90,8 +130,8 @@ jQuery(document).ready(function() {
     });
 
     jQuery(document).on( 'found_variation', 'form.cart', function( event, variation ) {
-        console.log(variation);
         fpf_product_price = variation.display_price;
+        fpf_variation_price();
         fpf_price_options();
     })
 })

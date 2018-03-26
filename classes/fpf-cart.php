@@ -4,11 +4,44 @@ if ( !defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 class FPF_Cart {
 
+	/**
+	 * Priority before default
+	 */
+	const HOOK_BEFORE_DEFAULT = 9;
+
+	/**
+	 * Priority after default
+	 */
+	const HOOK_AFTER_DEFAULT = 20;
+
+	/**
+	 * Plugin
+	 * @var Flexible_Product_Fields|null
+	 */
     private $_plugin = null;
+
+	/**
+	 * @var FPF_Product_Fields|null
+	 */
     private $_product_fields = null;
+
+	/**
+	 * @var FPF_Product|null
+	 */
     private $_product = null;
+
+	/**
+	 * @var array
+	 */
     private $_fields_types_by_type = array();
 
+	/**
+	 * FPF_Cart constructor.
+	 *
+	 * @param Flexible_Product_Fields $plugin
+	 * @param FPF_Product_Fields $product_fields
+	 * @param FPF_Product $product
+	 */
     public function __construct( Flexible_Product_Fields $plugin, FPF_Product_Fields $product_fields, FPF_Product $product ) {
         $this->_plugin = $plugin;
         $this->_product_fields = $product_fields;
@@ -19,10 +52,14 @@ class FPF_Cart {
         //$this->hooks();
     }
 
+	/**
+	 * Define hooks
+	 */
     public function hooks() {
-        add_filter( 'woocommerce_add_cart_item', array( $this, 'woocommerce_add_cart_item' ), 22, 1 );
-        add_filter( 'woocommerce_get_cart_item_from_session', array( $this, 'woocommerce_get_cart_item_from_session' ), 20, 2 );
-        add_filter( 'woocommerce_add_cart_item_data', array( $this, 'woocommerce_add_cart_item_data' ), 11, 3 );
+
+	    add_filter( 'woocommerce_add_to_cart_handler', array( $this, 'woocommerce_add_to_cart_handler' ), 10, 2 );
+
+        add_filter( 'woocommerce_get_cart_item_from_session', array( $this, 'woocommerce_get_cart_item_from_session' ), self::HOOK_AFTER_DEFAULT, 2 );
         add_filter( 'woocommerce_get_item_data', array( $this, 'woocommerce_get_item_data' ), 10, 2 );
 
 	    if ( defined( 'WC_VERSION' ) ) {
@@ -37,7 +74,26 @@ class FPF_Cart {
 	    }
     }
 
-    public function woocommerce_add_order_item_meta( $item_id, $values ) {
+	/**
+	 * Handle filters and actions for add to cart process but not for grouped product.
+	 * @param string $type
+	 * @param int $product_id
+	 *
+	 * @return string
+	 */
+    public function woocommerce_add_to_cart_handler( $type, $product_id ) {
+		if ( $type != FPF_Product_Extendend_Info::PRODUCT_TYPE_GROUPED ) {
+			add_filter( 'woocommerce_add_cart_item', array( $this, 'woocommerce_add_cart_item' ), self::HOOK_AFTER_DEFAULT, 1 );
+			add_filter( 'woocommerce_add_cart_item_data', array( $this, 'woocommerce_add_cart_item_data' ), self::HOOK_AFTER_DEFAULT, 3 );
+		}
+		return $type;
+	}
+
+	/**
+	 * @param int $item_id
+	 * @param array $values
+	 */
+	public function woocommerce_add_order_item_meta( $item_id, $values ) {
         if ( ! empty( $values['flexible_product_fields'] ) ) {
             foreach ( $values['flexible_product_fields'] as $field ) {
                 $name = $field['name'];
@@ -46,6 +102,11 @@ class FPF_Cart {
         }
     }
 
+	/**
+	 * @param int $item_id
+	 * @param mixed $item
+	 * @param int $order_id
+	 */
     public function woocommerce_new_order_item( $item_id, $item, $order_id ) {
     	if ( $item instanceof WC_Order_Item_Product ) {
 		    if ( !empty( $item->legacy_values) && !empty( $item->legacy_values['flexible_product_fields'] ) ) {
@@ -57,6 +118,12 @@ class FPF_Cart {
 	    }
     }
 
+	/**
+	 * @param array $cart_item
+	 * @param array $values
+	 *
+	 * @return mixed
+	 */
     public function woocommerce_get_cart_item_from_session( $cart_item, $values ) {
         if ( ! empty( $values['flexible_product_fields'] ) ) {
             $cart_item['flexible_product_fields'] = $values['flexible_product_fields'];
@@ -65,7 +132,11 @@ class FPF_Cart {
         return $cart_item;
     }
 
-
+	/**
+	 * @param array $cart_item
+	 *
+	 * @return array mixed
+	 */
     public function woocommerce_add_cart_item( $cart_item ) {
         if ( ! empty( $cart_item['flexible_product_fields'] ) ) {
             $extra_cost = 0;
@@ -80,6 +151,14 @@ class FPF_Cart {
         return $cart_item;
     }
 
+	/**
+	 * @param array $field
+	 * @param int $product_id
+	 * @param int $variation_id
+	 *
+	 * @return array|bool|WP_Error
+	 * @throws Exception
+	 */
     private function get_field_data( $field, $product_id, $variation_id ) {
         $ret = false;
         $value = null;
@@ -161,6 +240,12 @@ class FPF_Cart {
         return $ret;
     }
 
+	/**
+	 * @param array $other_data
+	 * @param array $cart_item
+	 *
+	 * @return array
+	 */
     public function woocommerce_get_item_data( $other_data, $cart_item ) {
 		if ( ! empty( $cart_item['flexible_product_fields'] ) ) {
 			foreach ( $cart_item['flexible_product_fields'] as $field ) {
@@ -175,6 +260,14 @@ class FPF_Cart {
         return $other_data;
     }
 
+	/**
+	 * @param array $cart_item_data
+	 * @param int $product_id
+	 * @param int $variation_id
+	 *
+	 * @return array
+	 * @throws Exception
+	 */
     public function woocommerce_add_cart_item_data( $cart_item_data, $product_id, $variation_id ) {
 	    $product_data = wc_get_product( $product_id );
         $fields = $this->_product->get_fields_for_product( $product_data );

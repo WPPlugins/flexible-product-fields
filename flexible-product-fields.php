@@ -3,7 +3,7 @@
 	Plugin Name: Flexible Product Fields
 	Plugin URI: https://wordpress.org/plugins/flexible-product-fields/
 	Description: Allow customers to customize WooCommerce products before adding them to cart. Add fields text or textarea.
-	Version: 1.1.4
+	Version: 1.1.5
 	Author: WP Desk
 	Author URI: https://www.wpdesk.net/
 	Text Domain: flexible-product-fields
@@ -11,7 +11,7 @@
 	Requires at least: 4.5
 	Tested up to: 4.9.4
 	WC requires at least: 2.6.14
-    WC tested up to: 3.3.3
+    WC tested up to: 3.3.4
 
 	Copyright 2018 WP Desk Ltd.
 
@@ -45,7 +45,7 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
 
     static 		$_instance = null;
     private     $fpf_post_type = null;
-    private     $scripts_version = '14';
+    private     $scripts_version = '17';
 
     public function __construct( $plugin_data ) {
 
@@ -237,7 +237,8 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
 				)
 			);
 
-			wp_register_style( 'fpf_react_select', 'https://unpkg.com/react-select/dist/react-select.css', array(), null );
+			//wp_register_style( 'fpf_react_select', 'https://unpkg.com/react-select@1.2.1/dist/react-select.css', array(), null );
+			wp_register_style( 'fpf_react_select', trailingslashit( $this->get_plugin_assets_url() ) . 'css/react-select' . $suffix . '.css', array(), $this->scripts_version );
 			wp_enqueue_style( 'fpf_react_select' );
 
             wp_register_style( 'fpf_admin', trailingslashit( $this->get_plugin_assets_url() ) . 'css/admin' . $suffix . '.css', array(), $this->scripts_version );
@@ -246,6 +247,7 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
 	}
 
     public function init() {
+	    require_once ( 'classes/fpf-product-extended-info.php' );
         require_once ( 'classes/fpf-product-fields.php' );
         $this->product_fields = new FPF_Product_Fields( $this );
         require_once ( 'classes/fpf-product.php' );
