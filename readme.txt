@@ -3,9 +3,9 @@ Contributors: wpdesk
 Donate link: https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/
 Tags: product addons woocommerce, woocommerce product add-ons, woocommerce extra product options, woocommerce product customizer, product fields woocommerce, woocommerce product fields manager, woocommerce product fields editor, woocommerce product engraving, woocommerce product insurance, woocommerce product add to cart, woocommerce product options, woocommerce product checkboxes
 Requires at least: 4.5
-Tested up to: 4.9.4
+Tested up to: 4.9.6
 Requires PHP: 5.5
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -51,7 +51,7 @@ Customers will be able to add **t-shirts colors, jewellery engravings, messages 
 
 = WooCommerce Compatibility =
 
-**WooCommerce 3.3 ready!** Flexible Product Add-Ons plugin is compatible with WooCommerce 2.6.14 - 3.3.x.
+**WooCommerce 3.4 ready!** Flexible Product Add-Ons plugin is compatible with WooCommerce 3.0.0. - 3.4.x.
 
 = Powerful, yet simple fields editor =
 
@@ -137,6 +137,9 @@ We provide a limited support for the free version in the [plugin Support Forum](
 
 
 == Changelog ==
+
+= 1.1.6 - 2018-05-23 =
+* Added support for WooCommerce 3.4
 
 = 1.1.5 - 2018-03-26 =
 * Fixed percentage price type for variable products
