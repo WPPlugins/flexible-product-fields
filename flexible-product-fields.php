@@ -3,7 +3,7 @@
 	Plugin Name: Flexible Product Fields
 	Plugin URI: https://wordpress.org/plugins/flexible-product-fields/
 	Description: Allow customers to customize WooCommerce products before adding them to cart. Add fields text or textarea.
-	Version: 1.1.6
+	Version: 1.1.7
 	Author: WP Desk
 	Author URI: https://www.wpdesk.net/
 	Text Domain: flexible-product-fields
@@ -11,7 +11,7 @@
 	Requires at least: 4.5
     Tested up to: 4.9.6
     WC requires at least: 3.0.0
-    WC tested up to: 3.4.0
+    WC tested up to: 3.4.3
 
 	Copyright 2018 WP Desk Ltd.
 
@@ -39,13 +39,15 @@ require_once( 'inc/wpdesk-woo27-functions.php' );
 
 require_once('classes/tracker.php');
 
+require_once( __DIR__ . '/vendor/autoload.php' );
+
 $plugin_data = array();
 
 class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
 
     static 		$_instance = null;
     private     $fpf_post_type = null;
-    private     $scripts_version = '1.1.6';
+    private     $scripts_version = '1.1.7';
 
     public function __construct( $plugin_data ) {
 
@@ -145,14 +147,14 @@ class Flexible_Product_Fields extends WPDesk_Plugin_1_2 {
 
 			wp_enqueue_script( 'fpf_admin', trailingslashit( $this->get_plugin_assets_url() ) . 'js/fpf_admin.jsx', array(), $this->scripts_version, false );
 
-			$number_step = '1.1.6';
+			$number_step = '1.1.7';
 
 			$price_decimals = wc_get_price_decimals();
 			if ( $price_decimals == 1 ) {
-				$number_step = '1.1.6';
+				$number_step = '1.1.7';
 			}
 			else {
-				$number = '1.1.6';
+				$number = '1.1.7';
 				for ( $i = 1; $i < $price_decimals; $i++ ) {
 					$number_step .= '0';
 				}
@@ -327,10 +329,19 @@ flexible_product_fields_init();
 
 add_action( 'plugins_loaded', 'flexible_product_fields_plugins_loaded', 9 );
 function flexible_product_fields_plugins_loaded() {
-	if ( !class_exists( 'WPDesk_Tracker' ) ) {
-		include( 'inc/wpdesk-tracker/class-wpdesk-tracker.php' );
-		WPDesk_Tracker::init( basename( dirname( __FILE__ ) ) );
+	if ( ! function_exists( 'should_enable_wpdesk_tracker' ) ) {
+		function should_enable_wpdesk_tracker() {
+			$tracker_enabled = true;
+			if ( ! empty( $_SERVER['SERVER_ADDR'] ) && $_SERVER['SERVER_ADDR'] === '127.0.0.1' ) {
+				$tracker_enabled = false;
+			}
+
+			return apply_filters( 'wpdesk_tracker_enabled', $tracker_enabled );
+		}
 	}
+
+	$tracker_factory = new WPDesk_Tracker_Factory();
+	$tracker_factory->create_tracker( basename( dirname( __FILE__ ) ) );
 }
 
 

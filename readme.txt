@@ -5,7 +5,7 @@ Tags: product addons woocommerce, woocommerce product add-ons, woocommerce extra
 Requires at least: 4.5
 Tested up to: 4.9.6
 Requires PHP: 5.5
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -137,6 +137,10 @@ We provide a limited support for the free version in the [plugin Support Forum](
 
 
 == Changelog ==
+
+= 1.1.7 - 2018-06-25 =
+* Tweaked tracker data anonymization
+* Fixed tracker notice
 
 = 1.1.6 - 2018-05-23 =
 * Added support for WooCommerce 3.4
