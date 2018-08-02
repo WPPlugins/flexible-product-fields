@@ -1,15 +1,15 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: WooCommerce Flexible Product Fields\n"
-"POT-Creation-Date: 2018-06-25 12:59+0200\n"
-"PO-Revision-Date: 2018-06-25 12:59+0200\n"
-"Last-Translator: Piotr Jabłonowski <piotr.jablonowski@wpdesk.net>\n"
+"POT-Creation-Date: 2018-08-02 16:15+0200\n"
+"PO-Revision-Date: 2018-08-02 16:15+0200\n"
+"Last-Translator: Maciej Swoboda <maciej.swoboda@gmail.com>\n"
 "Language-Team: Maciej Swoboda <support@wpdesk.pl>\n"
 "Language: pl_PL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.0.8\n"
+"X-Generator: Poedit 2.1.1\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-WPHeader: flexible-product-fields.php\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
@@ -36,86 +36,302 @@ msgstr "Przekroczono maksymalną liczbę znaków w polu %s. (maks: %s)"
 msgid "yes"
 msgstr "tak"
 
-#: classes/fpf-post-type.php:47
-msgid "Fields Groups"
-msgstr "Grupy pól"
+#: classes/fpf-plugin.php:106
+msgid "Total"
+msgstr "Suma"
 
-#: classes/fpf-post-type.php:48 classes/fpf-post-type.php:49
-#: classes/fpf-post-type.php:51 classes/fpf-post-type.php:270
-#: classes/fpf-post-type.php:271
-msgid "Product Fields"
-msgstr "Pola produktów"
+#: classes/fpf-plugin.php:179
+msgid "Add Field"
+msgstr "Dodaj pole"
 
-#: classes/fpf-post-type.php:52
-msgid "View Product Fields"
-msgstr "View Product Fields"
+#: classes/fpf-plugin.php:180
+msgid "Section"
+msgstr "Sekcja"
 
-#: classes/fpf-post-type.php:53
-msgid "Add new Fields Group"
-msgstr "Nowa grupa pól"
+#: classes/fpf-plugin.php:181
+msgid "Assign this group to"
+msgstr "Przypisz grupę do"
 
-#: classes/fpf-post-type.php:54
-msgid "Add New"
-msgstr "Dodaj nową"
+#: classes/fpf-plugin.php:182
+msgid "Select products"
+msgstr "Wybierz produkty"
 
-#: classes/fpf-post-type.php:55
-msgid "Edit Fields Group"
-msgstr "Edytuj grupę pól"
+#: classes/fpf-plugin.php:183
+msgid "Select categories"
+msgstr "Wybierz kategorie"
 
-#: classes/fpf-post-type.php:56
-msgid "Save Fields Group"
-msgstr "Zapisz grupę pól"
+#: classes/fpf-plugin.php:184
+msgid "Order Group"
+msgstr "Kolejność grupy"
 
-#: classes/fpf-post-type.php:57
-msgid "Search Fields Group"
-msgstr "Szukaj grupy pól"
+#: classes/fpf-plugin.php:185
+msgid "Select ..."
+msgstr "Wybierz ..."
 
-#: classes/fpf-post-type.php:58
-msgid "Fields Group not found"
-msgstr "Nie znaleziono grup pól"
+#: classes/fpf-plugin.php:186 classes/fpf-plugin.php:205
+msgid "Label"
+msgstr "Etykieta"
 
-#: classes/fpf-post-type.php:59
-msgid "Fields Group not found in trash"
-msgstr "Nie znaleziono grup pól w koszu"
+#: classes/fpf-plugin.php:187
+msgid "Field Type"
+msgstr "Typ pola"
 
-#: classes/fpf-post-type.php:61
-msgid "Product Fields."
-msgstr "Product Fields."
+#: classes/fpf-plugin.php:188
+msgid "Required"
+msgstr "Wymagane"
 
-#: classes/fpf-post-type.php:84
-msgid "Assign to"
-msgstr "Przypisana do"
+#: classes/fpf-plugin.php:189
+msgid "Character Limit"
+msgstr "Limit znaków"
 
-#: classes/fpf-post-type.php:85 classes/fpf-post-type.php:162
-msgid "Fields"
-msgstr "Pola"
+#: classes/fpf-plugin.php:190
+msgid "CSS Class"
+msgstr "Klasa CSS"
 
-#: classes/fpf-post-type.php:113 classes/fpf-post-type.php:183
-msgid "Product"
-msgstr "Produkt"
+#: classes/fpf-plugin.php:191
+msgid "Placeholder"
+msgstr "Placeholder"
 
-#: classes/fpf-post-type.php:114 classes/fpf-post-type.php:184
-msgid "Category"
-msgstr "Kategoria"
+#: classes/fpf-plugin.php:192 classes/fpf-plugin.php:204
+msgid "Value"
+msgstr "Wartość"
 
-#: classes/fpf-post-type.php:115 classes/fpf-post-type.php:185
-msgid "All products"
-msgstr "Wszystkie produkty"
+#: classes/fpf-plugin.php:193
+msgid "Price type"
+msgstr "Typ ceny"
 
-#: classes/fpf-post-type.php:155 flexible-product-fields.php:308
+#: classes/fpf-plugin.php:194 classes/fpf-plugin.php:207
+msgid "Price"
+msgstr "Cena"
+
+#: classes/fpf-plugin.php:195
+msgid "Date format"
+msgstr "Format daty"
+
+#: classes/fpf-plugin.php:196
+msgid "Days before"
+msgstr "Dni przed"
+
+#: classes/fpf-plugin.php:197
+msgid "Days after"
+msgstr "Dni po"
+
+#: classes/fpf-plugin.php:198
+msgid "Options"
+msgstr "Opcje"
+
+#: classes/fpf-plugin.php:199
+msgid "Conditional logic"
+msgstr "Logika warunkowa"
+
+#: classes/fpf-plugin.php:200
+msgid "New field"
+msgstr "Nowe pole"
+
+#: classes/fpf-plugin.php:201
+msgid "Edit field"
+msgstr "Edytuj"
+
+#: classes/fpf-plugin.php:202
+msgid "Delete field"
+msgstr "Usuń"
+
+#: classes/fpf-plugin.php:203
+msgid "Add Option"
+msgstr "Dodaj opcję"
+
+#: classes/fpf-plugin.php:206
+msgid "Price Type"
+msgstr "Typ ceny"
+
+#: classes/fpf-plugin.php:208
+msgid "Type to search"
+msgstr "Wpisz aby szukać"
+
+#: classes/fpf-plugin.php:209
+msgid ""
+"Sorry, there has been an error. Please try again later. Returned status "
+"code: "
+msgstr ""
+"Przepraszamy, wystąpił błąd. Proszę spróbować ponownie później. Zwrócony kod "
+"statusu: "
+
+#: classes/fpf-plugin.php:210
+msgid "This field type is available in PRO version."
+msgstr "To pole jest dostępne w wersji PRO."
+
+#: classes/fpf-plugin.php:212 classes/fpf-plugin.php:215
+#: classes/fpf-plugin.php:218 classes/fpf-plugin.php:220
+#: classes/fpf-plugin.php:224 classes/fpf-plugin.php:239
+msgid "Upgrade to PRO →"
+msgstr "Zaktualizuj do PRO →"
+
+#: classes/fpf-plugin.php:213 classes/fpf-plugin.php:219
+msgid "This option is available in PRO version."
+msgstr "Ta opcja jest dostępna w wersji PRO."
+
+#: classes/fpf-plugin.php:216
+msgid "Fields are available in PRO version."
+msgstr "Pola są dostępne w wersji PRO."
+
+#: classes/fpf-plugin.php:222
+msgid "Price fields are available in PRO version."
+msgstr "Pola ceny są dostępne w wersji PRO."
+
+#: classes/fpf-plugin.php:225
+msgid "Show this field if"
+msgstr "Pokaż to pole jeśli"
+
+#: classes/fpf-plugin.php:226
+msgid "Rules"
+msgstr "Reguły"
+
+#: classes/fpf-plugin.php:227
+msgid "all rules match (and)"
+msgstr "spełnione są wszystkie reguły (i)"
+
+#: classes/fpf-plugin.php:228
+msgid "one or more rules match (or)"
+msgstr "spełniona jest jedna lub kilka reguł (lub)"
+
+#: classes/fpf-plugin.php:229
+msgid "Field"
+msgstr "Pole"
+
+#: classes/fpf-plugin.php:230
+msgid "Condition"
+msgstr "Warunek"
+
+#: classes/fpf-plugin.php:231
+msgid "Field value"
+msgstr "Wartość pola"
+
+#: classes/fpf-plugin.php:232
+msgid "is"
+msgstr "jest równy"
+
+#: classes/fpf-plugin.php:233
+msgid "is not"
+msgstr "jest inny niż"
+
+#: classes/fpf-plugin.php:234
+msgid "Select field"
+msgstr "Wybierz pole"
+
+#: classes/fpf-plugin.php:235
+msgid "Select field value"
+msgstr "Wybierz wartość pola"
+
+#: classes/fpf-plugin.php:236
+msgid "Add rule"
+msgstr "Dodaj regułę"
+
+#: classes/fpf-plugin.php:237
+msgid "Conditional logis is available in PRO version."
+msgstr "Logika warunkowa dostępna jest w wersji PRO."
+
+#: classes/fpf-plugin.php:241
+msgid "checked"
+msgstr "zaznaczone"
+
+#: classes/fpf-plugin.php:242
+msgid "unchecked"
+msgstr "niezaznaczone"
+
+#: classes/fpf-plugin.php:334 classes/fpf-post-type.php:157
+#: vendor/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:147
 msgid "Settings"
 msgstr "Ustawienia"
 
-#: classes/fpf-post-type.php:169 classes/views/admin-head-edit.php:30
-#: flexible-product-fields.php:309
+#: classes/fpf-plugin.php:335 classes/fpf-post-type.php:181
+#: classes/views/admin-head-edit.php:41
 msgid "Documentation"
 msgstr "Dokumentacja"
 
-#: classes/fpf-post-type.php:242
+#: classes/fpf-plugin.php:336
+#: vendor/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:134
+msgid "Support"
+msgstr "Wsparcie"
+
+#: classes/fpf-plugin.php:340
+msgid "Upgrade"
+msgstr "Kup PRO"
+
+#: classes/fpf-post-type.php:49
+msgid "Fields Groups"
+msgstr "Grupy pól"
+
+#: classes/fpf-post-type.php:50 classes/fpf-post-type.php:51
+#: classes/fpf-post-type.php:53 classes/fpf-post-type.php:287
+#: classes/fpf-post-type.php:288
+msgid "Product Fields"
+msgstr "Pola produktów"
+
+#: classes/fpf-post-type.php:54
+msgid "View Product Fields"
+msgstr "View Product Fields"
+
+#: classes/fpf-post-type.php:55
+msgid "Add new Fields Group"
+msgstr "Nowa grupa pól"
+
+#: classes/fpf-post-type.php:56
+msgid "Add New"
+msgstr "Dodaj nową"
+
+#: classes/fpf-post-type.php:57
+msgid "Edit Fields Group"
+msgstr "Edytuj grupę pól"
+
+#: classes/fpf-post-type.php:58
+msgid "Save Fields Group"
+msgstr "Zapisz grupę pól"
+
+#: classes/fpf-post-type.php:59
+msgid "Search Fields Group"
+msgstr "Szukaj grupy pól"
+
+#: classes/fpf-post-type.php:60
+msgid "Fields Group not found"
+msgstr "Nie znaleziono grup pól"
+
+#: classes/fpf-post-type.php:61
+msgid "Fields Group not found in trash"
+msgstr "Nie znaleziono grup pól w koszu"
+
+#: classes/fpf-post-type.php:63
+msgid "Product Fields."
+msgstr "Product Fields."
+
+#: classes/fpf-post-type.php:86
+msgid "Assign to"
+msgstr "Przypisana do"
+
+#: classes/fpf-post-type.php:87 classes/fpf-post-type.php:164
+msgid "Fields"
+msgstr "Pola"
+
+#: classes/fpf-post-type.php:115 classes/fpf-post-type.php:200
+msgid "Product"
+msgstr "Produkt"
+
+#: classes/fpf-post-type.php:116 classes/fpf-post-type.php:201
+msgid "Category"
+msgstr "Kategoria"
+
+#: classes/fpf-post-type.php:117 classes/fpf-post-type.php:202
+msgid "All products"
+msgstr "Wszystkie produkty"
+
+#: classes/fpf-post-type.php:173 classes/views/admin-head-edit.php:33
+msgid "Enjoying the free version? Rate it!"
+msgstr "Podoba Ci się darmowa wersja? Wystaw nam ocenę!"
+
+#: classes/fpf-post-type.php:259
 msgid "Fixed"
 msgstr "Kwota"
 
-#: classes/fpf-post-type.php:243
+#: classes/fpf-post-type.php:260
 msgid "Percent"
 msgstr "Procent"
 
@@ -200,12 +416,12 @@ msgid "Add price to fields"
 msgstr "Dodawanie cen dla pól"
 
 #: classes/views/admin-head-edit.php:15
-msgid "Field type Data"
-msgstr "Typ pola Data"
+msgid "New field: Date"
+msgstr "Nowe pole: Data"
 
 #: classes/views/admin-head-edit.php:16
-msgid "Field type Heading"
-msgstr "Typ pola Nagłówek"
+msgid "New field: Heading"
+msgstr "Nowe pole: Nagłówek"
 
 #: classes/views/admin-head-edit.php:17
 msgid "Assign field groups to all products"
@@ -239,215 +455,14 @@ msgstr "Podstawowe opcje pól"
 msgid "Fields Price"
 msgstr "Ceny dla pól"
 
-#: flexible-product-fields.php:98
-msgid "Total"
-msgstr "Suma"
-
-#: flexible-product-fields.php:175
-msgid "Add Field"
-msgstr "Dodaj pole"
-
-#: flexible-product-fields.php:176
-msgid "Section"
-msgstr "Sekcja"
-
-#: flexible-product-fields.php:177
-msgid "Assign this group to"
-msgstr "Przypisz grupę do"
-
-#: flexible-product-fields.php:178
-msgid "Select products"
-msgstr "Wybierz produkty"
-
-#: flexible-product-fields.php:179
-msgid "Select categories"
-msgstr "Wybierz kategorie"
-
-#: flexible-product-fields.php:180
-msgid "Order Group"
-msgstr "Kolejność grupy"
-
-#: flexible-product-fields.php:181
-msgid "Select ..."
-msgstr "Wybierz ..."
-
-#: flexible-product-fields.php:182 flexible-product-fields.php:201
-msgid "Label"
-msgstr "Etykieta"
-
-#: flexible-product-fields.php:183
-msgid "Field Type"
-msgstr "Typ pola"
-
-#: flexible-product-fields.php:184
-msgid "Required"
-msgstr "Wymagane"
-
-#: flexible-product-fields.php:185
-msgid "Character Limit"
-msgstr "Limit znaków"
-
-#: flexible-product-fields.php:186
-msgid "CSS Class"
-msgstr "Klasa CSS"
-
-#: flexible-product-fields.php:187
-msgid "Placeholder"
-msgstr "Placeholder"
-
-#: flexible-product-fields.php:188 flexible-product-fields.php:200
-msgid "Value"
-msgstr "Wartość"
-
-#: flexible-product-fields.php:189
-msgid "Price type"
-msgstr "Typ ceny"
-
-#: flexible-product-fields.php:190 flexible-product-fields.php:203
-msgid "Price"
-msgstr "Cena"
-
-#: flexible-product-fields.php:191
-msgid "Date format"
-msgstr "Format daty"
-
-#: flexible-product-fields.php:192
-msgid "Days before"
-msgstr "Dni przed"
-
-#: flexible-product-fields.php:193
-msgid "Days after"
-msgstr "Dni po"
-
-#: flexible-product-fields.php:194
-msgid "Options"
-msgstr "Opcje"
-
-#: flexible-product-fields.php:195
-msgid "Conditional logic"
-msgstr "Logika warunkowa"
-
-#: flexible-product-fields.php:196
-msgid "New field"
-msgstr "Nowe pole"
-
-#: flexible-product-fields.php:197
-msgid "Edit field"
-msgstr "Edytuj"
-
-#: flexible-product-fields.php:198
-msgid "Delete field"
-msgstr "Usuń"
-
-#: flexible-product-fields.php:199
-msgid "Add Option"
-msgstr "Dodaj opcję"
-
-#: flexible-product-fields.php:202
-msgid "Price Type"
-msgstr "Typ ceny"
-
-#: flexible-product-fields.php:204
-msgid "Type to search"
-msgstr "Wpisz aby szukać"
-
-#: flexible-product-fields.php:205
+#: classes/views/rate-it-content.php:2
+#, php-format
 msgid ""
-"Sorry, there has been an error. Please try again later. Returned status "
-"code: "
+"If you want to continue using Flexible Product Fields for free, %splease add "
+"a review%s. You will help us support the free version. Thank you."
 msgstr ""
-"Przepraszamy, wystąpił błąd. Proszę spróbować ponownie później. Zwrócony kod "
-"statusu: "
-
-#: flexible-product-fields.php:206
-msgid "This field type is available in PRO version."
-msgstr "To pole jest dostępne w wersji PRO."
-
-#: flexible-product-fields.php:208 flexible-product-fields.php:211
-#: flexible-product-fields.php:214 flexible-product-fields.php:216
-#: flexible-product-fields.php:220 flexible-product-fields.php:235
-msgid "Upgrade to PRO →"
-msgstr "Zaktualizuj do PRO →"
-
-#: flexible-product-fields.php:209 flexible-product-fields.php:215
-msgid "This option is available in PRO version."
-msgstr "Ta opcja jest dostępna w wersji PRO."
-
-#: flexible-product-fields.php:212
-msgid "Fields are available in PRO version."
-msgstr "Pola są dostępne w wersji PRO."
-
-#: flexible-product-fields.php:218
-msgid "Price fields are available in PRO version."
-msgstr "Pola ceny są dostępne w wersji PRO."
-
-#: flexible-product-fields.php:221
-msgid "Show this field if"
-msgstr "Pokaż to pole jeśli"
-
-#: flexible-product-fields.php:222
-msgid "Rules"
-msgstr "Reguły"
-
-#: flexible-product-fields.php:223
-msgid "all rules match (and)"
-msgstr "spełnione są wszystkie reguły (i)"
-
-#: flexible-product-fields.php:224
-msgid "one or more rules match (or)"
-msgstr "spełniona jest jedna lub kilka reguł (lub)"
-
-#: flexible-product-fields.php:225
-msgid "Field"
-msgstr "Pole"
-
-#: flexible-product-fields.php:226
-msgid "Condition"
-msgstr "Warunek"
-
-#: flexible-product-fields.php:227
-msgid "Field value"
-msgstr "Wartość pola"
-
-#: flexible-product-fields.php:228
-msgid "is"
-msgstr "jest równy"
-
-#: flexible-product-fields.php:229
-msgid "is not"
-msgstr "jest inny niż"
-
-#: flexible-product-fields.php:230
-msgid "Select field"
-msgstr "Wybierz pole"
-
-#: flexible-product-fields.php:231
-msgid "Select field value"
-msgstr "Wybierz wartość pola"
-
-#: flexible-product-fields.php:232
-msgid "Add rule"
-msgstr "Dodaj regułę"
-
-#: flexible-product-fields.php:233
-msgid "Conditional logis is available in PRO version."
-msgstr "Logika warunkowa dostępna jest w wersji PRO."
-
-#: flexible-product-fields.php:237
-msgid "checked"
-msgstr "zaznaczone"
-
-#: flexible-product-fields.php:238
-msgid "unchecked"
-msgstr "niezaznaczone"
-
-#: flexible-product-fields.php:310
-msgid "Support"
-msgstr "Wsparcie"
-
-#: flexible-product-fields.php:314
-msgid "Upgrade"
-msgstr "Kup PRO"
+"Jeśli chcesz używać Flexible Product Fields za darmo, prosimy %sdodaj swoją "
+"opinię%s. Pomożesz nam wspierać darmową wersję. Dziękujemy."
 
 #: inc/wpdesk-tracker/views/tracker-connect.php:7
 #: inc/wpdesk-tracker/views/tracker-notice.php:5
@@ -593,6 +608,82 @@ msgstr ""
 "została przyjęta. Jeśli zmienisz zdanie, zawsze możesz włączyć zgodę poprzez "
 "szybkie linki w menu wtyczek."
 
+#: vendor/10up/wp_mock/tests/FunctionMocksTest.php:65
+msgid "Test"
+msgstr "Test"
+
+#: vendor/10up/wp_mock/tests/FunctionMocksTest.php:75
+#: vendor/10up/wp_mock/tests/FunctionMocksTest.php:77
+msgid "Input"
+msgstr "Input"
+
+#: vendor/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:162
+#, php-format
+msgid ""
+"The &#8220;%s&#8221; plugin cannot run on PHP versions older than %s. Please "
+"contact your host and ask them to upgrade."
+msgstr ""
+"Wtyczka &#8220;%s&#8221; nie może działać w wersjach PHP starszych niż %s. "
+"Skontaktuj się z administratorem hostingu i poproś o aktualizację."
+
+#: vendor/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:166
+#, php-format
+msgid ""
+"The &#8220;%s&#8221; plugin cannot run on WordPress versions older than %s. "
+"Please update WordPress."
+msgstr ""
+"Wtyczka &#8220;%s&#8221; nie może działać w wersjach WordPress starszych niż "
+"%s. Prosimy o aktualizację WordPress."
+
+#: vendor/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:170
+#, php-format
+msgid ""
+"The &#8220;%s&#8221; plugin cannot run on WooCommerce versions older than "
+"%s. Please update WooCommerce."
+msgstr ""
+"Wtyczka &#8220;%s&#8221; nie może działać w wersjach WooCommerce starszych "
+"niż %s. Prosimy o aktualizację WooCommerce."
+
+#: vendor/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:174
+#, php-format
+msgid ""
+"The &#8220;%s&#8221; plugin cannot run without OpenSSL module version at "
+"least %s. Please update OpenSSL module."
+msgstr ""
+"Wtyczka &#8220;%s&#8221; nie może działać bez aktywacji OpenSSL co najmniej "
+"w wersji %s. Zaktualizuj wersję OpenSSL."
+
+#: vendor/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:262
+#, php-format
+msgid ""
+"The &#8220;%s&#8221; plugin cannot run without %s active. Please install and "
+"activate %s plugin."
+msgstr ""
+"Wtyczka &#8220;%s&#8221; nie może działać bez aktywacji %s. Zainstaluj i "
+"aktywuj wtyczkę %s."
+
+#: vendor/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:298
+#, php-format
+msgid ""
+"The &#8220;%s&#8221; plugin cannot run without %s php module installed. "
+"Please contact your host and ask them to install %s."
+msgstr ""
+"Wtyczka &#8220;%s&#8221; nie może działać bez modułu php: %s. Skontaktuj się "
+"z administratorem hostingu i poproś o instalację %s."
+
+#: vendor/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:326
+#, php-format
+msgid ""
+"The &#8220;%s&#8221; plugin cannot run without %s php setting set to %s. "
+"Please contact your host and ask them to set %s."
+msgstr ""
+"Wtyczka &#8220;%s&#8221; nie może działać bez ustawienia php %s ustawionego "
+"na %s. Skontaktuj się z administratorem hostingu i poproś o ustawienie %s."
+
+#: vendor/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:140
+msgid "Docs"
+msgstr "Docs"
+
 #. Plugin URI of the plugin/theme
 msgid "https://wordpress.org/plugins/flexible-product-fields/"
 msgstr "https://pl.wordpress.org/plugins/flexible-product-fields/"
@@ -612,6 +703,12 @@ msgstr "WP Desk"
 #. Author URI of the plugin/theme
 msgid "https://www.wpdesk.net/"
 msgstr "https://www.wpdesk.pl/"
+
+#~ msgid "Field type Data"
+#~ msgstr "Typ pola Data"
+
+#~ msgid "Field type Heading"
+#~ msgstr "Typ pola Nagłówek"
 
 #~ msgid "Admin Updates"
 #~ msgstr "Powiadomienia"
@@ -644,9 +741,6 @@ msgstr "https://www.wpdesk.pl/"
 #~ msgstr ""
 #~ "Klucz licencyjny wtyczki %s%s%s nie został aktywowany, więc wtyczka jest "
 #~ "nieaktywna! %sKliknij tutaj%s, aby aktywować klucz licencyjny wtyczki."
-
-#~ msgid "Docs"
-#~ msgstr "Docs"
 
 #~ msgid ""
 #~ "<a href=\"%s\">Install the WP Desk Helper plugin</a> to activate and get "

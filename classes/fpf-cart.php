@@ -38,11 +38,11 @@ class FPF_Cart {
 	/**
 	 * FPF_Cart constructor.
 	 *
-	 * @param Flexible_Product_Fields $plugin
+	 * @param Flexible_Product_Fields_Plugin $plugin
 	 * @param FPF_Product_Fields $product_fields
 	 * @param FPF_Product $product
 	 */
-    public function __construct( Flexible_Product_Fields $plugin, FPF_Product_Fields $product_fields, FPF_Product $product ) {
+    public function __construct( Flexible_Product_Fields_Plugin $plugin, FPF_Product_Fields $product_fields, FPF_Product $product ) {
         $this->_plugin = $plugin;
         $this->_product_fields = $product_fields;
         $this->_product = $product;

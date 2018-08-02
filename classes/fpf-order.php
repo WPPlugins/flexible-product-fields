@@ -6,7 +6,7 @@ class FPF_Order {
 
 	private $_plugin = null;
 
-	public function __construct( Flexible_Product_Fields $plugin ) {
+	public function __construct( Flexible_Product_Fields_Plugin $plugin ) {
 		$this->_plugin               = $plugin;
 		$this->hooks();
 	}

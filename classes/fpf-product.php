@@ -31,7 +31,7 @@ class FPF_Product {
 	 * @param Flexible_Product_Fields $plugin
 	 * @param FPF_Product_Fields $product_fields
 	 */
-    public function __construct( Flexible_Product_Fields $plugin, FPF_Product_Fields $product_fields ) {
+    public function __construct( Flexible_Product_Fields_Plugin $plugin, FPF_Product_Fields $product_fields ) {
         $this->_plugin = $plugin;
         $this->_product_fields = $product_fields;
         $this->hooks();

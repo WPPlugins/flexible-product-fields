@@ -4,10 +4,12 @@ if ( !defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 class FPF_Post_Type {
 
+    const POST_TYPE = 'fpf_fields';
+
 	private $plugin = null;
 	private $product_fields = null;
 
-    public function __construct( WPDesk_Plugin_1_2 $plugin, FPF_Product_Fields $product_fields ) {
+    public function __construct( Flexible_Product_Fields_Plugin $plugin, FPF_Product_Fields $product_fields ) {
     	$this->plugin = $plugin;
     	$this->product_fields = $product_fields;
     	$this->hooks();
@@ -165,6 +167,16 @@ class FPF_Post_Type {
 		    'advanced',
 		    'default'
 	    );
+	    $activation_tracker = new \WPDesk\PluginBuilder\Plugin\ActivationTracker( $this->plugin->get_namespace() );
+	    if ( $activation_tracker->is_activated_more_than_two_weeks() ) {
+		    add_meta_box(
+			    'fpf_rate_it', __( 'Enjoying the free version? Rate it!', 'flexible-product-fields' ),
+			    array( $this, 'rate_it_meta_box_output' ),
+			    'fpf_fields',
+			    'side',
+			    'default'
+		    );
+	    }
 	    add_meta_box(
 		    'fpf_docs', __( 'Documentation', 'flexible-product-fields' ),
 		    array( $this, 'documentation_meta_box_output' ),
@@ -172,6 +184,11 @@ class FPF_Post_Type {
 		    'side',
 		    'default'
 	    );
+    }
+
+    public function rate_it_meta_box_output() {
+error_log('rim');
+	    include( 'views/metabox-rate-it.php' );
     }
 
     public function documentation_meta_box_output() {
@@ -287,9 +304,23 @@ class FPF_Post_Type {
 		return $actions;
 	}
 
+	/**
+     * Hook action: admin_head-edit.php.
+     *
+	 * @param $hook_suffix Hook suffix.
+	 */
 	function admin_head_edit( $hook_suffix ) {
 		global $post_type;
-		if ( $post_type == "fpf_fields" ) {
+		if ( 'fpf_fields' === $post_type ) {
+			$activation_tracker = new \WPDesk\PluginBuilder\Plugin\ActivationTracker( $this->plugin->get_namespace() );
+			$show_rate_it_metabox = false;
+			/* Show Rate It metabox 2 weeks after plugin activation and when there are any fields groups. */
+			if ( $activation_tracker->is_activated_more_than_two_weeks() ) {
+			    $posts = get_posts( array( 'post_type' => self::POST_TYPE, 'post_status' => 'any' ) );
+			    if ( count( $posts ) ) {
+				    $show_rate_it_metabox = true;
+			    }
+			}
 		   include( 'views/admin-head-edit.php' );
 		}
 	}

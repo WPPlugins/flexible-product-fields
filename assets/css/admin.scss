@@ -236,51 +236,40 @@
     display:none;
 }
 
-/* adversting */
-.fpf-left-column {
-    width: 70%;
-    float:left;
+.fpf-fields span.optional {
+    display: none;
 }
 
-.fpf-right-column {
-    width: 30%;
-    float:left;
-    padding-top: 40px;
+/* Metaboxes */
+.inspire-settings {
+	display: table;
+	width: 100%;
+
+	.inspire-main-content,
+	.inspire-sidebar {
+		display: table-cell;
+		height: 500px;
+		margin: 0;
+		padding: 0;
+		vertical-align: top;
+	}
+
+	.inspire-main-content {
+		min-width: 770px;
+	}
+
+	.inspire-sidebar {
+		padding-left: 30px;
+		width: 280px;
+	}
 }
 
-.fpf-message-box {
-    background:#fff;
-    margin-top: 29px;
-    margin-left: 20px;
-    -webkit-box-shadow: 0 0px 5px rgba(0,0,0,.04);
-    -moz-box-shadow: 0 0px 5px rgba(0,0,0,.04);
-    -ms-box-shadow: 0 0px 5px rgba(0,0,0,.04);
-    -o-box-shadow: 0 0px 5px rgba(0,0,0,.04);
-    box-shadow: 0 0px 5px rgba(0,0,0,.04);
-}
+.inside {
+	p.rate {
+    	text-align: center;
 
-.fpf-msg-header,
-.fpf-msg-footer,
-.fpf-msg-content {
-    padding: 5px 20px;
-}
-
-.fpf-msg-header {
-    border-bottom: solid 1px #e1e1e1;
-}
-
-.fpf-msg-header h3,
-.fpf-msg-content h5 {
-    margin: 10px 0px;
-}
-
-.fpf-msg-footer a,
-.fpf-msg-content a {
-    display:block;
-    line-height: 25px;
-}
-
-.fpf-msg-content h5 {
-    font-size: 15px;
-    font-weight:bold;
+    	a {
+	    	text-decoration: none;
+    	}
+    }
 }

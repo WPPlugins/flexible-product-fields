@@ -8,7 +8,7 @@ class FPF_Product_Fields {
 
     private $local_cache = array();
 
-    public function __construct( WPDesk_Plugin_1_2 $plugin ) {
+    public function __construct( Flexible_Product_Fields_Plugin $plugin ) {
         $this->plugin = $plugin;
         $this->hooks();
     }
