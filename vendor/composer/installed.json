@@ -94,12 +94,12 @@
         "source": {
             "type": "git",
             "url": "https://gitlab.com/wpdesk/wp-basic-requirements.git",
-            "reference": "5ad4b6818628f75add19dfdad8892a5df57e4da5"
+            "reference": "57d76f5acf312f632210db71884f282d8fcf1838"
         },
         "dist": {
             "type": "zip",
-            "url": "https://gitlab.com/api/v4/projects/wpdesk%2Fwp-basic-requirements/repository/archive.zip?sha=5ad4b6818628f75add19dfdad8892a5df57e4da5",
-            "reference": "5ad4b6818628f75add19dfdad8892a5df57e4da5",
+            "url": "https://gitlab.com/api/v4/projects/wpdesk%2Fwp-basic-requirements/repository/archive.zip?sha=57d76f5acf312f632210db71884f282d8fcf1838",
+            "reference": "57d76f5acf312f632210db71884f282d8fcf1838",
             "shasum": ""
         },
         "require": {
@@ -114,7 +114,7 @@
             "wimg/php-compatibility": "^8",
             "wp-coding-standards/wpcs": "^0.14.1"
         },
-        "time": "2018-07-26T10:03:52+00:00",
+        "time": "2018-08-05T15:46:18+00:00",
         "type": "library",
         "installation-source": "source",
         "notification-url": "https://packagist.org/downloads/",

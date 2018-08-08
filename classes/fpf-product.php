@@ -14,6 +14,12 @@ class FPF_Product {
 	 */
 	const HOOK_AFTER_DEFAULT = 20;
 
+	/**
+     * Is hook woocommerce_before_add_to_cart_button already fired?
+     *
+	 * @var bool
+	 */
+	private $is_woocommerce_before_add_to_cart_button_fired = false;
 
 	/**
 	 * @var null|Flexible_Product_Fields
@@ -241,7 +247,7 @@ class FPF_Product {
             }
             $posts = get_posts($args);
             foreach ($posts as $post) {
-                $ret['posts'][] = $post;
+                $ret['posts'][$post->ID] = $post;
             }
 
             $categories = wp_get_post_terms( wpdesk_get_product_id( $product ), 'product_cat', array( 'fields' => 'ids' ) );
@@ -279,7 +285,7 @@ class FPF_Product {
                     $this->_product_fields->cache_set( $cat_cache_key, $posts );
                 }
                 foreach ($posts as $post) {
-                    $ret['posts'][] = $post;
+                    $ret['posts'][$post->ID] = $post;
                 }
             }
 
@@ -311,7 +317,7 @@ class FPF_Product {
                 $this->_product_fields->cache_set( $cat_cache_key, $posts );
             }
             foreach ($posts as $post) {
-                $ret['posts'][] = $post;
+                $ret['posts'][$post->ID] = $post;
             }
 	        $ret['posts'] = apply_filters( 'flexible_product_fields_sort_groups_posts', $ret['posts'] );
             foreach ( $ret['posts'] as $key => $post ) {
@@ -557,9 +563,14 @@ class FPF_Product {
     }
 
 	/**
-	 *
+	 * Fired by woocommerce_before_add_to_cart_button hook.
 	 */
     public function woocommerce_before_add_to_cart_button() {
+        /** Prevent display fields more than once. Action may be fired by other third party plugins, ie. Woocommerce Subscriptions */
+        if ( $this->is_woocommerce_before_add_to_cart_button_fired ) {
+            return;
+        }
+	    $this->is_woocommerce_before_add_to_cart_button_fired = true;
         global $product;
 	    $product_extended_info = new FPF_Product_Extendend_Info( $product );
         if ( $product_extended_info->is_type_grouped() ) {
