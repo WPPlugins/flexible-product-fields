@@ -5,7 +5,7 @@ Tags: product addons woocommerce, woocommerce product add-ons, woocommerce extra
 Requires at least: 4.5
 Tested up to: 4.9.7
 Requires PHP: 5.5
-Stable tag: 1.1.10
+Stable tag: 1.1.11
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -137,6 +137,9 @@ We provide a limited support for the free version in the [plugin Support Forum](
 
 
 == Changelog ==
+
+= 1.1.11 - 2018-08-20 =
+* Fixed price for percentage discount for simple products
 
 = 1.1.10 - 2018-08-08 =
 * Fixed issue with prevent multiple fields display on subcategories

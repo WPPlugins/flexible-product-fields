@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: WooCommerce Flexible Product Fields\n"
-"POT-Creation-Date: 2018-08-02 16:15+0200\n"
-"PO-Revision-Date: 2018-08-02 16:15+0200\n"
-"Last-Translator: Maciej Swoboda <maciej.swoboda@gmail.com>\n"
+"POT-Creation-Date: 2018-08-20 11:54+0200\n"
+"PO-Revision-Date: 2018-08-20 11:54+0200\n"
+"Last-Translator: Piotr Jabłonowski <piotr.jablonowski@wpdesk.net>\n"
 "Language-Team: Maciej Swoboda <support@wpdesk.pl>\n"
 "Language: pl_PL\n"
 "MIME-Version: 1.0\n"
@@ -343,54 +343,54 @@ msgstr "Przed Dodaj do koszyka"
 msgid "After add to cart button"
 msgstr "Po Dodaj do koszyka"
 
-#: classes/fpf-product-fields.php:98
+#: classes/fpf-product-fields.php:118
 msgid "Text"
 msgstr "Tekst (input)"
 
-#: classes/fpf-product-fields.php:112
+#: classes/fpf-product-fields.php:132
 msgid "Textarea"
 msgstr "Obszar tekstowy (textarea)"
 
-#: classes/fpf-product-fields.php:126
+#: classes/fpf-product-fields.php:146
 msgid "Select"
 msgstr "Lista rozwijana (select)"
 
-#: classes/fpf-product-fields.php:142
+#: classes/fpf-product-fields.php:162
 msgid "Radio"
 msgstr "Wybór (radio)"
 
-#: classes/fpf-product-fields.php:158
+#: classes/fpf-product-fields.php:178
 msgid "Checkbox"
 msgstr "Wybór (checkbox)"
 
-#: classes/fpf-product-fields.php:172
+#: classes/fpf-product-fields.php:192
 msgid "Heading"
 msgstr "Nagłówek"
 
-#: classes/fpf-product-fields.php:186
+#: classes/fpf-product-fields.php:206
 msgid "Date"
 msgstr "Data"
 
 #. Plugin Name of the plugin/theme
-#: classes/fpf-product-fields.php:346 classes/fpf-product-fields.php:349
-#: classes/fpf-product-fields.php:354 classes/fpf-product-fields.php:357
+#: classes/fpf-product-fields.php:366 classes/fpf-product-fields.php:369
+#: classes/fpf-product-fields.php:374 classes/fpf-product-fields.php:377
 msgid "Flexible Product Fields"
 msgstr "Flexible Product Fields"
 
-#: classes/fpf-product.php:85
+#: classes/fpf-product.php:91
 #, php-format
 msgid "<strong>%s</strong>  is required field."
 msgstr "<strong>%s</strong> jest wymaganym polem."
 
-#: classes/fpf-product.php:167
+#: classes/fpf-product.php:173
 msgid "Select options"
 msgstr "Wybierz opcję"
 
-#: classes/fpf-product.php:397
+#: classes/fpf-product.php:403
 msgid "required"
 msgstr "wymagane"
 
-#: classes/fpf-product.php:507
+#: classes/fpf-product.php:513
 msgid "Required field"
 msgstr "Wymagane pole"
 

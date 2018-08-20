@@ -132,12 +132,12 @@
         "source": {
             "type": "git",
             "url": "https://gitlab.com/wpdesk/wp-builder.git",
-            "reference": "1d98f9035daa96c5ea4b435f69d35248dfdc422c"
+            "reference": "c89382f7c060c2bf2048b1195a1276eb2882ac55"
         },
         "dist": {
             "type": "zip",
-            "url": "https://gitlab.com/api/v4/projects/wpdesk%2Fwp-builder/repository/archive.zip?sha=1d98f9035daa96c5ea4b435f69d35248dfdc422c",
-            "reference": "1d98f9035daa96c5ea4b435f69d35248dfdc422c",
+            "url": "https://gitlab.com/api/v4/projects/wpdesk%2Fwp-builder/repository/archive.zip?sha=c89382f7c060c2bf2048b1195a1276eb2882ac55",
+            "reference": "c89382f7c060c2bf2048b1195a1276eb2882ac55",
             "shasum": ""
         },
         "require": {
@@ -152,7 +152,7 @@
             "wimg/php-compatibility": "^8",
             "wp-coding-standards/wpcs": "^0.14.1"
         },
-        "time": "2018-07-27T09:01:02+00:00",
+        "time": "2018-08-13T12:43:38+00:00",
         "type": "library",
         "installation-source": "source",
         "autoload": {

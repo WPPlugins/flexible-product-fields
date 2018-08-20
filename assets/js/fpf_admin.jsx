@@ -1327,7 +1327,7 @@ class FPF_Settings_Field extends React.Component {
         return (
             <table className="fpf-table">
                 <tbody>
-                    <tr className="fpf-field">
+                    <tr className="fpf-field fpf-field-section">
                         <td className="fpf-label">
                             <label htmlFor="">{fpf_admin.section_label}</label>
                         </td>
@@ -1342,7 +1342,7 @@ class FPF_Settings_Field extends React.Component {
                             </select>
                         </td>
                     </tr>
-                    <tr className="fpf-field">
+                    <tr className="fpf-field fpf-field-assign-to-label">
                         <td className="fpf-label">
                             <label htmlFor="">{fpf_admin.assign_to_label}</label>
                         </td>
@@ -1366,7 +1366,7 @@ class FPF_Settings_Field extends React.Component {
                         </td>
                     </tr>
                     { this.state.assign_to.value == 'product' && fpf_assign_to_values[this.state.assign_to.value]['is_available'] ?
-                        <tr className="fpf-field">
+                        <tr className="fpf-field fpf-field-product-label">
                             <td className="fpf-label">
                                 <label htmlFor="">{fpf_admin.products_label}</label>
                             </td>
@@ -1395,7 +1395,7 @@ class FPF_Settings_Field extends React.Component {
                         : null
                     }
                     { this.state.assign_to.value == 'category' && fpf_assign_to_values[this.state.assign_to.value]['is_available'] ?
-                        <tr className="fpf-field">
+                        <tr className="fpf-field fpf-field-categories">
                             <td className="fpf-label">
                                 <label htmlFor="">{fpf_admin.categories_label}</label>
                             </td>
@@ -1423,7 +1423,7 @@ class FPF_Settings_Field extends React.Component {
                         </tr>
                         : null
                     }
-                    <tr className="fpf-field">
+                    <tr className="fpf-field fpf-field-menu-order-label">
                         <td className="fpf-label">
                             <label htmlFor="">{fpf_admin.menu_order_label}</label>
                         </td>
