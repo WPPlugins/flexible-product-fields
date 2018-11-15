@@ -535,7 +535,19 @@ class FPF_Product {
 		    }
 	    }
         if ( $field['type'] == 'heading' ) {
-            $ret = $this->_plugin->load_template( 'heading', 'fields', array( 'title' => wpdesk__( $field['title'], 'flexible-product-fields' ), 'type' => $field['type'], 'args' => $args, 'key' => $key ) );
+	        $class = implode( '', $args['class'] );
+            $ret = $this->_plugin->load_template(
+            	'heading',
+	            'fields',
+	            array(
+	            	'title' => wpdesk__( $field['title'],
+			            'flexible-product-fields' ),
+		            'type' => $field['type'],
+		            'args' => $args,
+		            'key' => $key,
+		            'class' => $class,
+	            )
+            );
         }
 	    else if ( $field['type'] == 'fpfdate' ) {
 		    $ret = $this->_plugin->load_template( 'date', 'fields', array( 'key' => $key, 'args' => $args, 'value' => $value, 'type' => $field['type'] ) );

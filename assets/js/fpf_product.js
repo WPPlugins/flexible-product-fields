@@ -89,7 +89,7 @@ jQuery(document).ready(function() {
                     });
                 }
             }
-            if ( price_value != 0 ) {
+            if ( price_display ) {
                 price_value = price_value * qty;
                 price_display = accounting.formatMoney( price_value, {
                     symbol 		: fpf_product.currency_format_symbol,

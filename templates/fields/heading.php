@@ -10,5 +10,5 @@
  */
 ?>
 <div class="fpf-field fpf-<?php echo $type; ?>">
-    <h2 id="<?php echo $key; ?>_field"><?php echo $title; ?></h2>
+    <h2 class="<?php echo $class; ?>" id="<?php echo $key; ?>_field"><?php echo $title; ?></h2>
 </div>
