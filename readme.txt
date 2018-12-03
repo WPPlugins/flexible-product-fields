@@ -5,7 +5,7 @@ Tags: product addons woocommerce, woocommerce product add-ons, woocommerce extra
 Requires at least: 4.5
 Tested up to: 5.0
 Requires PHP: 5.6
-Stable tag: 1.1.13
+Stable tag: 1.1.14
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -51,7 +51,7 @@ Customers will be able to add **t-shirts colors, jewellery engravings, messages 
 
 = WooCommerce Compatibility =
 
-**WooCommerce 3.4 ready!** Flexible Product Add-Ons plugin is compatible with WooCommerce 3.0.0. - 3.4.x.
+**WooCommerce 3.5 ready!** Flexible Product Add-Ons plugin is compatible with WooCommerce 3.1.0. - 3.5.x.
 
 = Powerful, yet simple fields editor =
 
@@ -137,6 +137,9 @@ We provide a limited support for the free version in the [plugin Support Forum](
 
 
 == Changelog ==
+
+= 1.1.14 - 2018-12-03 =
+* Fixed quotes in fields values
 
 = 1.1.13 - 2018-11-15 =
 * Fixed display price value 0

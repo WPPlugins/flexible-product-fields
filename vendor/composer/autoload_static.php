@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit08d9f991509831f57427cb7c49c76bf9
+class ComposerStaticInitd882ef0ebf5ce966f9319c76712c2ec9
 {
     public static $prefixLengthsPsr4 = array (
         'W' => 
@@ -46,6 +46,7 @@ class ComposerStaticInit08d9f991509831f57427cb7c49c76bf9
         'Psr\\Log\\NullLogger' => __DIR__ . '/..' . '/psr/log/Psr/Log/NullLogger.php',
         'Psr\\Log\\Test\\DummyTest' => __DIR__ . '/..' . '/psr/log/Psr/Log/Test/LoggerInterfaceTest.php',
         'Psr\\Log\\Test\\LoggerInterfaceTest' => __DIR__ . '/..' . '/psr/log/Psr/Log/Test/LoggerInterfaceTest.php',
+        'Psr\\Log\\Test\\TestLogger' => __DIR__ . '/..' . '/psr/log/Psr/Log/Test/TestLogger.php',
         'WPDesk\\PluginBuilder\\BuildDirector\\LegacyBuildDirector' => __DIR__ . '/..' . '/wpdesk/wp-builder/src/BuildDirector/LegacyBuildDirector.php',
         'WPDesk\\PluginBuilder\\Builder\\AbstractBuilder' => __DIR__ . '/..' . '/wpdesk/wp-builder/src/Builder/AbstractBuilder.php',
         'WPDesk\\PluginBuilder\\Builder\\InfoBuilder' => __DIR__ . '/..' . '/wpdesk/wp-builder/src/Builder/InfoBuilder.php',
@@ -96,9 +97,9 @@ class ComposerStaticInit08d9f991509831f57427cb7c49c76bf9
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit08d9f991509831f57427cb7c49c76bf9::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit08d9f991509831f57427cb7c49c76bf9::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit08d9f991509831f57427cb7c49c76bf9::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitd882ef0ebf5ce966f9319c76712c2ec9::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitd882ef0ebf5ce966f9319c76712c2ec9::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitd882ef0ebf5ce966f9319c76712c2ec9::$classMap;
 
         }, null, ClassLoader::class);
     }

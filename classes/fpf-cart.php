@@ -152,9 +152,11 @@ class FPF_Cart {
     }
 
 	/**
-	 * @param array $field
-	 * @param int $product_id
-	 * @param int $variation_id
+	 * Get field data from posted fields.
+	 *
+	 * @param array $field Field.
+	 * @param int $product_id Product ID.
+	 * @param int $variation_id Variation ID.
 	 *
 	 * @return array|bool|WP_Error
 	 * @throws Exception
@@ -162,8 +164,8 @@ class FPF_Cart {
     private function get_field_data( $field, $product_id, $variation_id ) {
         $ret = false;
         $value = null;
-        if ( isset( $_POST[$field['id']] ) ) {
-            $value = $_POST[$field['id']];
+        if ( isset( $_POST[ $field['id'] ] ) ) {
+            $value = wp_unslash( $_POST[ $field['id'] ] );
         }
         if ( $value == null && $field['required'] == '1' ) {
             return new WP_Error( 'error', sprintf( __( '%s is required.', 'flexible-product-fields' ), $field['title'] ) );

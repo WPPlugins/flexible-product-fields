@@ -113,12 +113,12 @@ class FPF_Product {
         if ( is_array( $fields['fields'] ) ) {
             foreach ( $fields['fields'] as $field ) {
                 $value = null;
-                if (isset($_POST[$field['id']])) {
-                    $value = $_POST[$field['id']];
+                if ( isset( $post_data[ $field['id'] ] ) ) {
+                    $value = wp_unslash( $post_data[ $field['id'] ] );
                 }
-
                 try {
                     $this->validate_field($field, $value);
+
                 } catch (Exception $e) {
                     $this->add_error($e->getMessage());
                     $passed = false;
@@ -473,7 +473,7 @@ class FPF_Product {
         $field_type = $this->get_field_type( $field['type'] );
         $value = '';
         if ( isset( $_POST[$field['id']] ) ) {
-            $value = $_POST[$field['id']];
+            $value = wp_unslash( $_POST[ $field['id'] ] );
         }
         if ( $field_type['has_price'] ) {
             if ( !isset( $field['price_type'] ) ) {
