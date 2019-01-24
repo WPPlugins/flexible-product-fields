@@ -6,6 +6,7 @@ $vendorDir = dirname(dirname(__FILE__));
 $baseDir = dirname($vendorDir);
 
 return array(
+    'FPF_Add_To_Cart_Filters' => $baseDir . '/classes/fpf-add-to-cart-filters.php',
     'FPF_Cart' => $baseDir . '/classes/fpf-cart.php',
     'FPF_Order' => $baseDir . '/classes/fpf-order.php',
     'FPF_Post_Type' => $baseDir . '/classes/fpf-post-type.php',

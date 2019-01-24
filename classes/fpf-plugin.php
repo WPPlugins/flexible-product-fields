@@ -259,6 +259,7 @@ class Flexible_Product_Fields_Plugin extends \WPDesk\PluginBuilder\Plugin\Abstra
 		$this->fpf_product        = new FPF_Product( $this, $this->fpf_product_fields );
 		$this->fpf_cart           = new FPF_Cart( $this, $this->fpf_product_fields, $this->fpf_product );
 		$this->fpf_post_type      = new FPF_Post_Type( $this, $this->fpf_product_fields );
+		$this->add_hookable( new FPF_Add_To_Cart_Filters( $this->fpf_product ) );
 		new FPF_Order( $this );
 	}
 
@@ -279,6 +280,7 @@ class Flexible_Product_Fields_Plugin extends \WPDesk\PluginBuilder\Plugin\Abstra
 		add_filter( 'script_loader_tag', array( $this, 'script_loader_tag' ), 10, 3 );
 		add_action( 'init', array( $this, 'init_polylang' ) );
 		add_action( 'admin_init', array( $this, 'init_wpml' ) );
+		$this->hooks_on_hookable_objects();
 	}
 
 	/**

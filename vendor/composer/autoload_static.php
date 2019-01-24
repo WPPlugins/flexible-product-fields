@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitd882ef0ebf5ce966f9319c76712c2ec9
+class ComposerStaticInita72745530a4729c0ccc042c116e08031
 {
     public static $prefixLengthsPsr4 = array (
         'W' => 
@@ -29,6 +29,7 @@ class ComposerStaticInitd882ef0ebf5ce966f9319c76712c2ec9
     );
 
     public static $classMap = array (
+        'FPF_Add_To_Cart_Filters' => __DIR__ . '/../..' . '/classes/fpf-add-to-cart-filters.php',
         'FPF_Cart' => __DIR__ . '/../..' . '/classes/fpf-cart.php',
         'FPF_Order' => __DIR__ . '/../..' . '/classes/fpf-order.php',
         'FPF_Post_Type' => __DIR__ . '/../..' . '/classes/fpf-post-type.php',
@@ -97,9 +98,9 @@ class ComposerStaticInitd882ef0ebf5ce966f9319c76712c2ec9
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitd882ef0ebf5ce966f9319c76712c2ec9::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitd882ef0ebf5ce966f9319c76712c2ec9::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitd882ef0ebf5ce966f9319c76712c2ec9::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInita72745530a4729c0ccc042c116e08031::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInita72745530a4729c0ccc042c116e08031::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInita72745530a4729c0ccc042c116e08031::$classMap;
 
         }, null, ClassLoader::class);
     }

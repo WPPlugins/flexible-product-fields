@@ -51,9 +51,6 @@ class FPF_Product {
         add_action( 'woocommerce_before_add_to_cart_button', array( $this, 'woocommerce_before_add_to_cart_button' ) );
         add_action( 'woocommerce_after_add_to_cart_button', array( $this, 'woocommerce_after_add_to_cart_button' ) );
 
-        add_filter( 'woocommerce_product_add_to_cart_text', array( $this, 'add_to_cart_text' ), 15 );
-        add_filter( 'woocommerce_add_to_cart_url', array( $this, 'add_to_cart_url' ), 10, 1 );
-        add_filter( 'woocommerce_product_add_to_cart_url', array( $this, 'add_to_cart_url' ), 10, 1 );
         add_filter( 'woocommerce_product_supports', array( $this, 'woocommerce_product_supports' ), 10, 3 );
 
         add_filter( 'woocommerce_add_to_cart_handler', array( $this, 'woocommerce_add_to_cart_handler' ), 10, 2 );
@@ -141,39 +138,6 @@ class FPF_Product {
             $supports = false;
         }
         return $supports;
-    }
-
-	/**
-	 * @param string $url
-	 *
-	 * @return false|string
-	 */
-    public function add_to_cart_url( $url ) {
-        global $product;
-        if ( $product instanceof WC_Product && !is_single() ) {
-            if ( $this->product_has_required_field( $product ) ) {
-                $url = get_permalink( wpdesk_get_product_id( $product ) );
-            }
-        }
-
-        return $url;
-    }
-
-	/**
-	 * @param string $text
-	 *
-	 * @return string
-	 */
-    public function add_to_cart_text( $text ) {
-        global $product;
-        if ( $product instanceof WC_Product &&  !is_single() ) {
-
-	        $product_extended_info = new FPF_Product_Extendend_Info( $product );
-            if ( ! $product_extended_info->is_type_grouped() && $this->product_has_required_field( $product ) ) {
-                $text = __( 'Select options', 'flexible-product-fields' );
-            }
-        }
-        return $text;
     }
 
 	/**
