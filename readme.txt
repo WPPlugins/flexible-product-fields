@@ -5,7 +5,7 @@ Tags: product addons woocommerce, woocommerce product add-ons, woocommerce extra
 Requires at least: 4.5
 Tested up to: 5.0.3
 Requires PHP: 5.6
-Stable tag: 1.1.16
+Stable tag: 1.1.17
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -137,6 +137,9 @@ We provide a limited support for the free version in the [plugin Support Forum](
 
 
 == Changelog ==
+
+= 1.1.17 - 2019-04-23 =
+* Removed Wordpress build in react scripts on FPF settings page
 
 = 1.1.16 - 2019-04-05 =
 * Added support for WooCommerce 3.6

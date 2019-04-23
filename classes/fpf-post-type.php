@@ -187,7 +187,6 @@ class FPF_Post_Type {
     }
 
     public function rate_it_meta_box_output() {
-error_log('rim');
 	    include( 'views/metabox-rate-it.php' );
     }
 
