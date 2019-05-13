@@ -10,7 +10,7 @@ class Flexible_Product_Fields_Plugin extends \WPDesk\PluginBuilder\Plugin\Abstra
 	 *
 	 * @var string
 	 */
-	private $scripts_version = '28';
+	private $scripts_version = '29';
 
 	/**
 	 * FPF product fields.
