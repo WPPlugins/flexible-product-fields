@@ -1,7 +1,8 @@
 <?php
 
-if ( !defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
-
+/**
+ * Handles WooCommerce add to cart.
+ */
 class FPF_Cart {
 
 	/**
@@ -16,12 +17,13 @@ class FPF_Cart {
 
 	/**
 	 * Plugin
-	 * @var Flexible_Product_Fields|null
+	 *
+	 * @var Flexible_Product_Fields_Plugin
 	 */
-    private $_plugin = null;
+	private $_plugin;
 
 	/**
-	 * @var FPF_Product_Fields|null
+	 * @var FPF_Product_Fields
 	 */
     private $_product_fields = null;
 
@@ -29,11 +31,6 @@ class FPF_Cart {
 	 * @var FPF_Product|null
 	 */
     private $_product = null;
-
-	/**
-	 * @var array
-	 */
-    private $_fields_types_by_type = array();
 
 	/**
 	 * FPF_Cart constructor.
@@ -46,10 +43,8 @@ class FPF_Cart {
         $this->_plugin = $plugin;
         $this->_product_fields = $product_fields;
         $this->_product = $product;
-        $this->_fields_types_by_type = $product_fields->get_field_types_by_type();
 
         add_action( 'plugins_loaded', array( $this, 'hooks' ) );
-        //$this->hooks();
     }
 
 	/**
@@ -190,7 +185,8 @@ class FPF_Cart {
 		            $ret['value'] = $field['value'];
 	            }
             }
-            if ( $this->_fields_types_by_type[$field['type']]['has_price'] ) {
+	        $fields_types_by_type = $this->_product_fields->get_field_types_by_type();
+            if ( $fields_types_by_type[$field['type']]['has_price'] ) {
             	if ( !isset( $field['price_type'] ) ) {
 		            $field['price_type'] = 'fixed';
 	            }
@@ -199,11 +195,11 @@ class FPF_Cart {
                     $ret['price'] = $field['price'];
                 }
             }
-            if ( $this->_fields_types_by_type[$field['type']]['has_options'] ) {
+            if ( $fields_types_by_type[$field['type']]['has_options'] ) {
                 foreach ( $field['options'] as $option ) {
                     if ( $option['value'] == $ret['value'] ) {
                         $ret['value'] = $option['label'];
-                        if ( $this->_fields_types_by_type[$field['type']]['has_price_in_options'] ) {
+                        if ( $fields_types_by_type[$field['type']]['has_price_in_options'] ) {
 	                        if ( isset( $option['price_type'] ) && $option['price_type'] != '' && isset( $option['price'] ) && $option['price'] != '' ) {
 		                        $ret['price_type'] = $option['price_type'];
 		                        $ret['price']      = $option['price'];
