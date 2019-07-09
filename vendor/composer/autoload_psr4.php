@@ -7,5 +7,10 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'WPDesk\\PluginBuilder\\' => array($vendorDir . '/wpdesk/wp-builder/src'),
+    'WPDesk\\Notice\\' => array($vendorDir . '/wpdesk/wp-notice/src/WPDesk/Notice'),
+    'WPDesk\\Logger\\' => array($vendorDir . '/wpdesk/wp-logs/src'),
+    'WPDesk\\License\\' => array($vendorDir . '/wpdesk/wp-wpdesk-license/src'),
+    'WPDesk\\Helper\\' => array($vendorDir . '/wpdesk/wp-wpdesk-helper/src'),
     'Psr\\Log\\' => array($vendorDir . '/psr/log/Psr/Log'),
+    'Monolog\\' => array($vendorDir . '/monolog/monolog/src/Monolog'),
 );

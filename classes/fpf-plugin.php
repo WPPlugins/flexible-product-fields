@@ -255,6 +255,9 @@ class Flexible_Product_Fields_Plugin extends \WPDesk\PluginBuilder\Plugin\Abstra
 	 * Load dependencies.
 	 */
 	private function load_dependencies() {
+		require_once $this->plugin_path . '/inc/wpdesk-woo27-functions.php';
+
+		new WPDesk_Flexible_Product_Fields_Tracker();
 		$this->fpf_product_fields = new FPF_Product_Fields( $this );
 		$this->fpf_product        = new FPF_Product( $this, $this->fpf_product_fields );
 		$this->fpf_cart           = new FPF_Cart( $this, $this->fpf_product_fields, $this->fpf_product );

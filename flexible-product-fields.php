@@ -3,15 +3,15 @@
 	Plugin Name: Flexible Product Fields
 	Plugin URI: https://wordpress.org/plugins/flexible-product-fields/
 	Description: Allow customers to customize WooCommerce products before adding them to cart. Add fields text or textarea.
-	Version: 1.1.20
+	Version: 1.2.0
 	Author: WP Desk
 	Author URI: https://www.wpdesk.net/
 	Text Domain: flexible-product-fields
 	Domain Path: /lang/
 	Requires at least: 4.5
-	Tested up to: 5.2
+	Tested up to: 5.2.2
 	WC requires at least: 3.1.0
-	WC tested up to: 3.6.2
+	WC tested up to: 3.6.5
 	Requires PHP: 5.6
 
 	Copyright 2018 WP Desk Ltd.
@@ -32,57 +32,36 @@
 
 */
 
-if ( !defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
-
-require_once( 'inc/wpdesk-woo27-functions.php' );
-
-require_once( 'classes/tracker.php' );
-
-
-// Only PHP 5.2 compatible code
-if ( ! class_exists( 'WPDesk_Basic_Requirement_Checker' ) ) {
-	require_once dirname( __FILE__ ) . '/vendor/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php';
-}
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+} // Exit if accessed directly
 
 
 /* THESE TWO VARIABLES CAN BE CHANGED AUTOMATICALLY */
-$plugin_version           = '1.1.20';
-$plugin_release_timestamp = '2019-05-16 13:49';
+$plugin_version           = '1.2.0';
+$plugin_release_timestamp = '2019-07-09 07:01';
 
 $plugin_name        = 'Flexible Product Fields';
+$product_id         = 'Flexible Product Fields';
 $plugin_class_name  = 'Flexible_Product_Fields_Plugin';
 $plugin_text_domain = 'flexible-product-fields';
+$plugin_file        = __FILE__;
+$plugin_dir         = dirname( __FILE__ );
 
 define( 'FLEXIBLE_PRODUCT_FIELDS_VERSION', $plugin_version );
 define( $plugin_class_name, $plugin_version );
 
-$requirements_checker = new WPDesk_Basic_Requirement_Checker(
-	__FILE__,
-	$plugin_name,
-	$plugin_text_domain,
-	'5.5',
-	'4.5'
-);
-$requirements_checker->add_plugin_require( 'woocommerce/woocommerce.php', 'Woocommerce' );
+$requirements = [
+	'php'     => '5.6',
+	'wp'      => '4.5',
+	'plugins' => [
+		[
+			'name'      => 'woocommerce/woocommerce.php',
+			'nice_name' => 'WooCommerce',
+		],
+	],
+];
+
+require __DIR__ . '/vendor/wpdesk/wp-plugin-flow/src/plugin-init-php52-free.php';
 
 
-if ( $requirements_checker->are_requirements_met() ) {
-	if ( ! class_exists( 'WPDesk_Plugin_Info' ) ) {
-		require_once dirname( __FILE__ ) . '/vendor/wpdesk/wp-basic-requirements/src/Plugin/Plugin_Info.php';
-	}
-
-	$plugin_info = new WPDesk_Plugin_Info();
-	$plugin_info->set_plugin_file_name( plugin_basename( __FILE__ ) );
-	$plugin_info->set_plugin_dir( dirname( __FILE__ ) );
-	$plugin_info->set_class_name( $plugin_class_name );
-	$plugin_info->set_version( $plugin_version );
-	$plugin_info->set_product_id( $plugin_text_domain );
-	$plugin_info->set_text_domain( $plugin_text_domain );
-	$plugin_info->set_release_date( new DateTime( $plugin_release_timestamp ) );
-	$plugin_info->set_plugin_url( plugins_url( dirname( plugin_basename( __FILE__ ) ) ) );
-
-	require_once dirname( __FILE__ ) . '/plugin-load.php';
-
-} else {
-	$requirements_checker->disable_plugin_render_notice();
-}
