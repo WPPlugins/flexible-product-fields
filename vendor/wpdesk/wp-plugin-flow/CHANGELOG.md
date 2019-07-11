@@ -1,3 +1,8 @@
+## [1.9.1] - 2019-07-11
+### Fixed
+- Changed name of WPDesk_Plugin_Compatibility_Guard to WPDesk_Plugin_Compatibility_Guard_V2, 
+  so there is no chance for conflict now. 
+
 ## [1.9.0] - 2019-07-01
 ### Added
 - Translations

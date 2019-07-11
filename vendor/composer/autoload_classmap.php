@@ -179,7 +179,7 @@ return array(
     'WPDesk_Plugin_Build_Flow_Composer' => $vendorDir . '/wpdesk/wp-plugin-flow/src/Build_Flow/Plugin_Build_Flow_Composer.php',
     'WPDesk_Plugin_Build_Flow_Composer_Free' => $vendorDir . '/wpdesk/wp-plugin-flow/src/Build_Flow/Plugin_Build_Flow_Composer_Free.php',
     'WPDesk_Plugin_Compatibility_Checker' => $vendorDir . '/wpdesk/wp-plugin-flow/src/Compatibility/Plugin_Compatibility_Checker.php',
-    'WPDesk_Plugin_Compatibility_Guard' => $vendorDir . '/wpdesk/wp-plugin-flow/src/Compatibility/Plugin_Compatibility_Guard.php',
+    'WPDesk_Plugin_Compatibility_Guard_V2' => $vendorDir . '/wpdesk/wp-plugin-flow/src/Compatibility/Plugin_Compatibility_Guard.php',
     'WPDesk_Plugin_Disabler' => $vendorDir . '/wpdesk/wp-plugin-flow/src/Compatibility/Plugin_Disabler.php',
     'WPDesk_Plugin_Disabler_By_File' => $vendorDir . '/wpdesk/wp-plugin-flow/src/Compatibility/Plugin_Disabler_By_File.php',
     'WPDesk_Plugin_Disabler_Variable' => $vendorDir . '/wpdesk/wp-plugin-flow/src/Compatibility/Plugin_Disabler_Variable.php',

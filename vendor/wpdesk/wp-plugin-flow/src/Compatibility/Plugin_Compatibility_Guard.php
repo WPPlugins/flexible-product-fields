@@ -3,7 +3,7 @@
 /**
  * Class to guard that given plugin is compatible with running plugins
  */
-class WPDesk_Plugin_Compatibility_Guard {
+class WPDesk_Plugin_Compatibility_Guard_V2 {
 	/** @var string */
 	private $plugin_file;
 

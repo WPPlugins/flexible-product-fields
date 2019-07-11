@@ -59,7 +59,7 @@ class WPDesk_Plugin_Build_Flow_Composer implements WPDesk_Plugin_Build_Flow {
 	private function is_plugin_compatible() {
 		$checker = new WPDesk_Plugin_Compatibility_Checker();
 
-		$guard = new WPDesk_Plugin_Compatibility_Guard(
+		$guard = new WPDesk_Plugin_Compatibility_Guard_V2(
 			$this->plugin_info->get_plugin_file_name(),
 			$checker
 		);

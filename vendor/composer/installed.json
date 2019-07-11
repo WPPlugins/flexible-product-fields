@@ -393,17 +393,17 @@
     },
     {
         "name": "wpdesk/wp-plugin-flow",
-        "version": "1.9.0",
-        "version_normalized": "1.9.0.0",
+        "version": "1.9.1",
+        "version_normalized": "1.9.1.0",
         "source": {
             "type": "git",
             "url": "https://gitlab.com/wpdesk/wp-plugin-flow.git",
-            "reference": "17dfb6d537aa9ab04165f1ac02071070bd67a141"
+            "reference": "68db904eb138708a057a3101649b2936154b3eee"
         },
         "dist": {
             "type": "zip",
-            "url": "https://gitlab.com/api/v4/projects/wpdesk%2Fwp-plugin-flow/repository/archive.zip?sha=17dfb6d537aa9ab04165f1ac02071070bd67a141",
-            "reference": "17dfb6d537aa9ab04165f1ac02071070bd67a141",
+            "url": "https://gitlab.com/api/v4/projects/wpdesk%2Fwp-plugin-flow/repository/archive.zip?sha=68db904eb138708a057a3101649b2936154b3eee",
+            "reference": "68db904eb138708a057a3101649b2936154b3eee",
             "shasum": ""
         },
         "require": {
@@ -421,7 +421,7 @@
             "squizlabs/php_codesniffer": "^3.4.2",
             "wp-coding-standards/wpcs": "^0.14.1"
         },
-        "time": "2019-07-03T07:33:40+00:00",
+        "time": "2019-07-11T11:37:26+00:00",
         "type": "library",
         "installation-source": "dist",
         "autoload": {

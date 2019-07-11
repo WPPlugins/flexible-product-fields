@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitb6919e8f7d6b6b6d3dba570b7053aa3c
+class ComposerStaticInit3729d171dae67f78d2c73f42b76a2694
 {
     public static $files = array (
         '0509b34a4bd7aebefeac629c9dc8a978' => __DIR__ . '/..' . '/wpdesk/wp-notice/src/WPDesk/notice-functions.php',
@@ -234,7 +234,7 @@ class ComposerStaticInitb6919e8f7d6b6b6d3dba570b7053aa3c
         'WPDesk_Plugin_Build_Flow_Composer' => __DIR__ . '/..' . '/wpdesk/wp-plugin-flow/src/Build_Flow/Plugin_Build_Flow_Composer.php',
         'WPDesk_Plugin_Build_Flow_Composer_Free' => __DIR__ . '/..' . '/wpdesk/wp-plugin-flow/src/Build_Flow/Plugin_Build_Flow_Composer_Free.php',
         'WPDesk_Plugin_Compatibility_Checker' => __DIR__ . '/..' . '/wpdesk/wp-plugin-flow/src/Compatibility/Plugin_Compatibility_Checker.php',
-        'WPDesk_Plugin_Compatibility_Guard' => __DIR__ . '/..' . '/wpdesk/wp-plugin-flow/src/Compatibility/Plugin_Compatibility_Guard.php',
+        'WPDesk_Plugin_Compatibility_Guard_V2' => __DIR__ . '/..' . '/wpdesk/wp-plugin-flow/src/Compatibility/Plugin_Compatibility_Guard.php',
         'WPDesk_Plugin_Disabler' => __DIR__ . '/..' . '/wpdesk/wp-plugin-flow/src/Compatibility/Plugin_Disabler.php',
         'WPDesk_Plugin_Disabler_By_File' => __DIR__ . '/..' . '/wpdesk/wp-plugin-flow/src/Compatibility/Plugin_Disabler_By_File.php',
         'WPDesk_Plugin_Disabler_Variable' => __DIR__ . '/..' . '/wpdesk/wp-plugin-flow/src/Compatibility/Plugin_Disabler_Variable.php',
@@ -279,9 +279,9 @@ class ComposerStaticInitb6919e8f7d6b6b6d3dba570b7053aa3c
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitb6919e8f7d6b6b6d3dba570b7053aa3c::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitb6919e8f7d6b6b6d3dba570b7053aa3c::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitb6919e8f7d6b6b6d3dba570b7053aa3c::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit3729d171dae67f78d2c73f42b76a2694::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit3729d171dae67f78d2c73f42b76a2694::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit3729d171dae67f78d2c73f42b76a2694::$classMap;
 
         }, null, ClassLoader::class);
     }
