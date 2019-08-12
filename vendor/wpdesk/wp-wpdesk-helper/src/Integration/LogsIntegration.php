@@ -82,7 +82,9 @@ class LogsIntegration implements Hookable {
 		if ( property_exists( $logger_factory, 'shouldLoggerBeActivated' ) ) {
 			$logger_factory::$shouldLoggerBeActivated = $this->is_logger_active();
 			$this->logger                             = $logger_factory->createWPDeskLogger();
-		}
+		} else {
+		    $this->logger = new Logger('fallback');
+        }
 	}
 
 	private function maybe_show_logging_notice() {

@@ -1,3 +1,7 @@
+## [1.0.4] - 2019-07-16
+### Fixed
+- Removed console.log
+
 ## [1.0.2] - 2019-04-23
 ### Fixed
 - Should enable tracker function

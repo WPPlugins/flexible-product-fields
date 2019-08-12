@@ -337,17 +337,17 @@
     },
     {
         "name": "wpdesk/wp-notice",
-        "version": "3.1",
-        "version_normalized": "3.1.0.0",
+        "version": "3.1.1",
+        "version_normalized": "3.1.1.0",
         "source": {
             "type": "git",
             "url": "https://gitlab.com/wpdesk/wp-notice.git",
-            "reference": "9424a1280525a78a6468036dc6bdafc3183245ec"
+            "reference": "fe4d0a5f10613d98483cf28e25d9f8071c442d98"
         },
         "dist": {
             "type": "zip",
-            "url": "https://gitlab.com/api/v4/projects/wpdesk%2Fwp-notice/repository/archive.zip?sha=9424a1280525a78a6468036dc6bdafc3183245ec",
-            "reference": "9424a1280525a78a6468036dc6bdafc3183245ec",
+            "url": "https://gitlab.com/api/v4/projects/wpdesk%2Fwp-notice/repository/archive.zip?sha=fe4d0a5f10613d98483cf28e25d9f8071c442d98",
+            "reference": "fe4d0a5f10613d98483cf28e25d9f8071c442d98",
             "shasum": ""
         },
         "require": {
@@ -362,7 +362,7 @@
             "wimg/php-compatibility": "^8",
             "wp-coding-standards/wpcs": "^0.14.1"
         },
-        "time": "2019-06-25T12:08:40+00:00",
+        "time": "2019-07-30T13:07:37+00:00",
         "type": "library",
         "installation-source": "dist",
         "autoload": {
@@ -439,17 +439,17 @@
     },
     {
         "name": "wpdesk/wp-wpdesk-helper",
-        "version": "1.3.2",
-        "version_normalized": "1.3.2.0",
+        "version": "1.3.3",
+        "version_normalized": "1.3.3.0",
         "source": {
             "type": "git",
             "url": "https://gitlab.com/wpdesk/wp-wpdesk-helper.git",
-            "reference": "8ede5e7fb14c76d6a30f0f76af362360c9e9e386"
+            "reference": "2c5573a3f436c99d14b57c6aab12823aad221101"
         },
         "dist": {
             "type": "zip",
-            "url": "https://gitlab.com/api/v4/projects/wpdesk%2Fwp-wpdesk-helper/repository/archive.zip?sha=8ede5e7fb14c76d6a30f0f76af362360c9e9e386",
-            "reference": "8ede5e7fb14c76d6a30f0f76af362360c9e9e386",
+            "url": "https://gitlab.com/api/v4/projects/wpdesk%2Fwp-wpdesk-helper/repository/archive.zip?sha=2c5573a3f436c99d14b57c6aab12823aad221101",
+            "reference": "2c5573a3f436c99d14b57c6aab12823aad221101",
             "shasum": ""
         },
         "require": {
@@ -468,7 +468,7 @@
             "wimg/php-compatibility": "^8",
             "wp-coding-standards/wpcs": "^0.14.1"
         },
-        "time": "2019-07-04T07:12:18+00:00",
+        "time": "2019-07-17T08:43:27+00:00",
         "type": "library",
         "installation-source": "dist",
         "autoload": {
@@ -486,17 +486,17 @@
     },
     {
         "name": "wpdesk/wp-wpdesk-license",
-        "version": "2.3.0",
-        "version_normalized": "2.3.0.0",
+        "version": "2.3.2",
+        "version_normalized": "2.3.2.0",
         "source": {
             "type": "git",
             "url": "https://gitlab.com/wpdesk/wp-wpdesk-license.git",
-            "reference": "9e5d8c2522fa8b9ca191f9b84acae677c8ae7e5c"
+            "reference": "dc781af426e33a259d9f92f1aaf5dc5b050d0849"
         },
         "dist": {
             "type": "zip",
-            "url": "https://gitlab.com/api/v4/projects/wpdesk%2Fwp-wpdesk-license/repository/archive.zip?sha=9e5d8c2522fa8b9ca191f9b84acae677c8ae7e5c",
-            "reference": "9e5d8c2522fa8b9ca191f9b84acae677c8ae7e5c",
+            "url": "https://gitlab.com/api/v4/projects/wpdesk%2Fwp-wpdesk-license/repository/archive.zip?sha=dc781af426e33a259d9f92f1aaf5dc5b050d0849",
+            "reference": "dc781af426e33a259d9f92f1aaf5dc5b050d0849",
             "shasum": ""
         },
         "require": {
@@ -513,7 +513,7 @@
             "squizlabs/php_codesniffer": "^3.0.2",
             "wp-coding-standards/wpcs": "^0.14.1"
         },
-        "time": "2019-06-28T08:02:26+00:00",
+        "time": "2019-08-09T11:53:04+00:00",
         "type": "library",
         "installation-source": "dist",
         "autoload": {
@@ -534,17 +534,17 @@
     },
     {
         "name": "wpdesk/wp-wpdesk-tracker",
-        "version": "1.0.3",
-        "version_normalized": "1.0.3.0",
+        "version": "1.0.4",
+        "version_normalized": "1.0.4.0",
         "source": {
             "type": "git",
             "url": "https://gitlab.com/wpdesk/wp-wpdesk-tracker.git",
-            "reference": "04e8933a047245b37fc77991e330361613e8dd63"
+            "reference": "172bd87885618a8f4c83a6cdb817580da7275809"
         },
         "dist": {
             "type": "zip",
-            "url": "https://gitlab.com/api/v4/projects/wpdesk%2Fwp-wpdesk-tracker/repository/archive.zip?sha=04e8933a047245b37fc77991e330361613e8dd63",
-            "reference": "04e8933a047245b37fc77991e330361613e8dd63",
+            "url": "https://gitlab.com/api/v4/projects/wpdesk%2Fwp-wpdesk-tracker/repository/archive.zip?sha=172bd87885618a8f4c83a6cdb817580da7275809",
+            "reference": "172bd87885618a8f4c83a6cdb817580da7275809",
             "shasum": ""
         },
         "require": {
@@ -558,7 +558,7 @@
             "wimg/php-compatibility": "^8",
             "wp-coding-standards/wpcs": "^0.14.1"
         },
-        "time": "2019-04-23T13:16:55+00:00",
+        "time": "2019-07-17T08:59:27+00:00",
         "type": "library",
         "installation-source": "dist",
         "autoload": {

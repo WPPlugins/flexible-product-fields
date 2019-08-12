@@ -1,3 +1,7 @@
+## [1.3.3] - 2019-07-16
+### Fixed
+- Support for old FS with old wpdesk/log library - inject null falback logger
+
 ## [1.3.2] - 2019-07-03
 ### Fixed
 - Support for old FS with old wpdesk/log library

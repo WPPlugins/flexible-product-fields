@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit3729d171dae67f78d2c73f42b76a2694
+class ComposerStaticInit9ebf483b5f6c9afa35517cdce17ab122
 {
     public static $files = array (
         '0509b34a4bd7aebefeac629c9dc8a978' => __DIR__ . '/..' . '/wpdesk/wp-notice/src/WPDesk/notice-functions.php',
@@ -279,9 +279,9 @@ class ComposerStaticInit3729d171dae67f78d2c73f42b76a2694
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit3729d171dae67f78d2c73f42b76a2694::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit3729d171dae67f78d2c73f42b76a2694::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit3729d171dae67f78d2c73f42b76a2694::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit9ebf483b5f6c9afa35517cdce17ab122::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit9ebf483b5f6c9afa35517cdce17ab122::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit9ebf483b5f6c9afa35517cdce17ab122::$classMap;
 
         }, null, ClassLoader::class);
     }

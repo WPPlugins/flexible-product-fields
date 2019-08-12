@@ -1,3 +1,11 @@
+## [2.3.2] - 2019-08-09
+### Fixed
+- Notice type
+
+## [2.3.1] - 2019-07-30
+### Fixed
+- Security for templates as side effect is generated there. Also required for prefixer compatibility
+
 ## [2.3.0] - 2019-06-26
 ### Added
 - InfoActivationBuilder with capability to set info if plugin subscription is active

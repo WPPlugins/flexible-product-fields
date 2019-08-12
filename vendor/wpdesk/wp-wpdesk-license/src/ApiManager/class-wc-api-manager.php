@@ -446,7 +446,7 @@ if ( ! class_exists( 'WPDesk_API_Manager_With_Update_Flag' ) ) :
 						'<a href="' . esc_url( admin_url( 'admin.php?page=wpdesk-licenses' ) ) . '">', '</a>'
 					),
 					"notice-{$this->software_product_id}",
-					'notice'
+					PermanentDismissibleNotice::NOTICE_TYPE_WARNING
 				);
             };
 		}

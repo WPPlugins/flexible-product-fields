@@ -1,3 +1,8 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+} // Exit if accessed directly
+?>
 <form method="POST">
     <table class="wpdesk_helper_key_table">
         <tr>
