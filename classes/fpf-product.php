@@ -32,14 +32,22 @@ class FPF_Product {
     private $_product_fields = null;
 
 	/**
+	 * Product price.
+	 *
+	 * @var FPF_Product_Price|null
+	 */
+	private $product_price = null;
+
+	/**
 	 * FPF_Product constructor.
 	 *
 	 * @param Flexible_Product_Fields $plugin
 	 * @param FPF_Product_Fields $product_fields
 	 */
-    public function __construct( Flexible_Product_Fields_Plugin $plugin, FPF_Product_Fields $product_fields ) {
+    public function __construct( Flexible_Product_Fields_Plugin $plugin, FPF_Product_Fields $product_fields, FPF_Product_Price $product_price ) {
         $this->_plugin = $plugin;
         $this->_product_fields = $product_fields;
+        $this->product_price = $product_price;
         $this->hooks();
     }
 
@@ -342,17 +350,6 @@ class FPF_Product {
     }
 
 	/**
-	 * @param float $price
-	 *
-	 * @return string
-	 */
-    public function wc_price( $price ) {
-        $price = wc_price( $price );
-        $price = strip_tags( $price );
-        return $price;
-    }
-
-	/**
 	 * @param string $field
 	 * @param string $key
 	 * @param array $args
@@ -444,9 +441,9 @@ class FPF_Product {
 	            $field['price_type'] = 'fixed';
             }
             if ( isset( $field['price_type'] ) && $field['price_type'] != '' && isset( $field['price'] ) && $field['price'] != '' ) {
-                $price = $this->_product_fields->calculate_price( floatval( $field['price'] ), $field['price_type'], $product );
-                $price = $this->wc_price( $price );
-	            $args['label'] .= ' <span id="' . $key . '_price">(' . $price . ')</span>';
+                $price = $this->product_price->calculate_price( floatval( $field['price'] ), $field['price_type'], $product );
+                $price_to_display = $this->product_price->wc_price( $this->product_price->prepare_price_to_display( $product, $price ) );
+	            $args['label'] .= ' <span id="' . $key . '_price">(' . $price_to_display . ')</span>';
             }
         }
         if ( $field_type['has_options'] ) {
@@ -456,13 +453,13 @@ class FPF_Product {
                     $options[$option['value']] = wpdesk__( $option['label'], 'flexible-product-fields' );
 	                if ( $field_type['has_price_in_options'] ) {
                         if ( isset( $option['price_type'] ) && $option['price_type'] != '' && isset( $option['price'] ) && $option['price'] != '' ) {
-	                        $price                       = $this->_product_fields->calculate_price( floatval( $option['price'] ), $option['price_type'], $product );
-	                        $price                       = $this->wc_price( $price );
+	                        $price                       = $this->product_price->calculate_price( floatval( $option['price'] ), $option['price_type'], $product );
+	                        $price_to_display            = $this->product_price->wc_price( $this->product_price->prepare_price_to_display( $product, $price ) );
 	                        if ( $field['type'] == 'radio' ) {
-		                        $options[ $option['value'] ] .= ' <span id="' . $key . '_' . $option['value'] . '_price">(' . $price . ')</span>';
+		                        $options[ $option['value'] ] .= ' <span id="' . $key . '_' . $option['value'] . '_price">(' . $price_to_display . ')</span>';
 	                        }
 	                        else {
-		                        $options[ $option['value'] ] .= ' (' . $price . ')';
+		                        $options[ $option['value'] ] .= ' (' . $price_to_display . ')';
                             }
                         }
                     }
@@ -562,16 +559,18 @@ class FPF_Product {
 	            $fields['fields'][$key]['price_type'] = 'fixed';
             }
             if ( $field['has_price'] && isset($field['price_type']) && $field['price_type'] != '' && isset($field['price']) && $field['price'] != '' ) {
-                $fields['fields'][$key]['price_value'] = $this->_product_fields->calculate_price( floatval($field['price']), $field['price_type'], $product );
-                $fields['fields'][$key]['price_display'] = $this->wc_price( $fields['fields'][$key]['price_value'] );
+            	$price_value = $this->product_price->calculate_price( floatval($field['price']), $field['price_type'], $product );
+                $fields['fields'][$key]['price_value'] = $price_value;
+	            $fields['fields'][$key]['price_display'] = $this->product_price->prepare_price_to_display( $product, $price_value );
             }
             if ( $field['has_options'] ) {
                 foreach ( $fields['fields'][$key]['options'] as $option_key => $option ) {
                     $fields['fields'][$key]['options'][$option_key]['price_value'] = 0;
 	                if ( $field['has_price_in_options'] ) {
                         if ( isset($option['price_type']) && $option['price_type'] != '' && isset($option['price']) && $option['price'] != '' ) {
-	                        $fields['fields'][ $key ]['options'][ $option_key ]['price_value']   = $this->_product_fields->calculate_price( floatval( $option['price'] ), $option['price_type'], $product );
-	                        $fields['fields'][ $key ]['options'][ $option_key ]['price_display'] = $this->wc_price( $fields['fields'][ $key ]['options'][ $option_key ]['price_value'] );
+                        	$price_value = $this->product_price->calculate_price( floatval( $option['price'] ), $option['price_type'], $product );
+	                        $fields['fields'][ $key ]['options'][ $option_key ]['price_value']   = $price_value;
+	                        $fields['fields'][ $key ]['options'][ $option_key ]['price_display'] = $this->product_price->prepare_price_to_display( $product, $price_value );
                         }
                     }
                 }

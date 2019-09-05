@@ -10,7 +10,7 @@ class Flexible_Product_Fields_Plugin extends \WPDesk\PluginBuilder\Plugin\Abstra
 	 *
 	 * @var string
 	 */
-	private $scripts_version = '29';
+	private $scripts_version = '39';
 
 	/**
 	 * FPF product fields.
@@ -25,6 +25,13 @@ class Flexible_Product_Fields_Plugin extends \WPDesk\PluginBuilder\Plugin\Abstra
 	 * @var FPF_Product
 	 */
 	private $fpf_product;
+
+	/**
+	 * FPF Product Price.
+	 *
+	 * @var FPF_Product_Price
+	 */
+	private $fpf_product_price;
 
 	/**
 	 * FPF Cart.
@@ -258,9 +265,10 @@ class Flexible_Product_Fields_Plugin extends \WPDesk\PluginBuilder\Plugin\Abstra
 		require_once $this->plugin_path . '/inc/wpdesk-woo27-functions.php';
 
 		new WPDesk_Flexible_Product_Fields_Tracker();
+		$this->fpf_product_price  = new FPF_Product_Price();
 		$this->fpf_product_fields = new FPF_Product_Fields( $this );
-		$this->fpf_product        = new FPF_Product( $this, $this->fpf_product_fields );
-		$this->fpf_cart           = new FPF_Cart( $this, $this->fpf_product_fields, $this->fpf_product );
+		$this->fpf_product        = new FPF_Product( $this, $this->fpf_product_fields, $this->fpf_product_price );
+		$this->fpf_cart           = new FPF_Cart( $this, $this->fpf_product_fields, $this->fpf_product, $this->fpf_product_price );
 		$this->fpf_post_type      = new FPF_Post_Type( $this, $this->fpf_product_fields );
 		$this->add_hookable( new FPF_Add_To_Cart_Filters( $this->fpf_product ) );
 		new FPF_Order( $this );

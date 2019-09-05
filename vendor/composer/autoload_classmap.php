@@ -13,6 +13,7 @@ return array(
     'FPF_Product' => $baseDir . '/classes/fpf-product.php',
     'FPF_Product_Extendend_Info' => $baseDir . '/classes/fpf-product-extended-info.php',
     'FPF_Product_Fields' => $baseDir . '/classes/fpf-product-fields.php',
+    'FPF_Product_Price' => $baseDir . '/classes/class-fpf-product-price.php',
     'Flexible_Product_Fields_Plugin' => $baseDir . '/classes/fpf-plugin.php',
     'Monolog\\ErrorHandler' => $vendorDir . '/monolog/monolog/src/Monolog/ErrorHandler.php',
     'Monolog\\Formatter\\ChromePHPFormatter' => $vendorDir . '/monolog/monolog/src/Monolog/Formatter/ChromePHPFormatter.php',

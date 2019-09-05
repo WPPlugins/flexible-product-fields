@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit9ebf483b5f6c9afa35517cdce17ab122
+class ComposerStaticInit45e77584c94a1c94b35c80753fdf6d20
 {
     public static $files = array (
         '0509b34a4bd7aebefeac629c9dc8a978' => __DIR__ . '/..' . '/wpdesk/wp-notice/src/WPDesk/notice-functions.php',
@@ -68,6 +68,7 @@ class ComposerStaticInit9ebf483b5f6c9afa35517cdce17ab122
         'FPF_Product' => __DIR__ . '/../..' . '/classes/fpf-product.php',
         'FPF_Product_Extendend_Info' => __DIR__ . '/../..' . '/classes/fpf-product-extended-info.php',
         'FPF_Product_Fields' => __DIR__ . '/../..' . '/classes/fpf-product-fields.php',
+        'FPF_Product_Price' => __DIR__ . '/../..' . '/classes/class-fpf-product-price.php',
         'Flexible_Product_Fields_Plugin' => __DIR__ . '/../..' . '/classes/fpf-plugin.php',
         'Monolog\\ErrorHandler' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/ErrorHandler.php',
         'Monolog\\Formatter\\ChromePHPFormatter' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/Formatter/ChromePHPFormatter.php',
@@ -279,9 +280,9 @@ class ComposerStaticInit9ebf483b5f6c9afa35517cdce17ab122
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit9ebf483b5f6c9afa35517cdce17ab122::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit9ebf483b5f6c9afa35517cdce17ab122::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit9ebf483b5f6c9afa35517cdce17ab122::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit45e77584c94a1c94b35c80753fdf6d20::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit45e77584c94a1c94b35c80753fdf6d20::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit45e77584c94a1c94b35c80753fdf6d20::$classMap;
 
         }, null, ClassLoader::class);
     }

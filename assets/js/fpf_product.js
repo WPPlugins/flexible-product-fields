@@ -90,7 +90,7 @@ jQuery(document).ready(function() {
                 }
             }
             if ( price_display ) {
-                price_value = price_value * qty;
+                price_value = price_display * qty;
                 price_display = accounting.formatMoney( price_value, {
                     symbol 		: fpf_product.currency_format_symbol,
                     decimal 	: fpf_product.currency_format_decimal_sep,

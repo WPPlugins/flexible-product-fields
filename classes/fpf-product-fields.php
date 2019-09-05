@@ -17,8 +17,6 @@ class FPF_Product_Fields {
         add_action( 'rest_api_init', array( $this, 'rest_api_init' ) );
     }
 
-
-
     public function cache_get( $key ) {
         if ( isset( $this->local_cache[$key] ) ) {
             return $this->local_cache[$key];
@@ -29,7 +27,6 @@ class FPF_Product_Fields {
     public function cache_set( $key, $val ) {
         $this->local_cache[$key] = $val;
     }
-
 
     public function get_sections() {
         $ret = array(
@@ -44,63 +41,6 @@ class FPF_Product_Fields {
         );
         return $ret;
     }
-
-	/**
-	 * Calculate percent to price.
-	 *
-	 * @param float      $percent Percent.
-	 * @param WC_Product $product Product.
-	 *
-	 * @return float
-	 */
-	private function calculate_percent_to_price( $percent, $product ) {
-		$product_extended_info = new FPF_Product_Extendend_Info( $product );
-		if ( ! $product_extended_info->is_type_variable() && ! $product_extended_info->is_type_grouped() ) {
-			$product_price = $product->get_price();
-			$price         = $product_price * $percent / 100;
-		} else {
-			$price = 0;
-		}
-		return $price;
-	}
-
-	/**
-	 * Calculate price.
-	 *
-	 * @param float      $price_or_percent Price or percent (percent, if price type is percent).
-	 * @param string     $price_type Price type.
-	 * @param WC_Product $product Product.
-	 * @param bool       $with_tax Price with tax.
-	 *
-	 * @return float
-	 */
-	public function calculate_price( $price_or_percent, $price_type, WC_Product $product, $with_tax = true ) {
-		$sign = 1;
-		if ( $price_or_percent < 0 ) {
-			$sign             = - 1;
-			$price_or_percent = $price_or_percent * $sign;
-		}
-
-		if ( 'percent' === $price_type ) {
-			$price = $this->calculate_percent_to_price( $price_or_percent, $product );
-		} else {
-			$price = $price_or_percent;
-		}
-
-		if ( $with_tax ) {
-			$tax_display_mode = get_option( 'woocommerce_tax_display_shop' );
-			if ( 'excl' === $tax_display_mode ) {
-				$price = wpdesk_get_price_excluding_tax( $product, 1, $price );
-			} else {
-				$price = wpdesk_get_price_including_tax( $product, 1, $price );
-			}
-		}
-
-		$price = round( $price, wc_get_price_decimals() );
-		$price = $sign * $price;
-
-		return $price;
-	}
 
     public function get_field_types_by_type() {
         $ret = array();

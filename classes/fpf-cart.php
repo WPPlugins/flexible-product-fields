@@ -33,17 +33,24 @@ class FPF_Cart {
     private $_product = null;
 
 	/**
+	 * Product price.
+	 *
+	 * @var FPF_Product_Price|null
+	 */
+	private $product_price = null;
+
+	/**
 	 * FPF_Cart constructor.
 	 *
 	 * @param Flexible_Product_Fields_Plugin $plugin
 	 * @param FPF_Product_Fields $product_fields
 	 * @param FPF_Product $product
 	 */
-    public function __construct( Flexible_Product_Fields_Plugin $plugin, FPF_Product_Fields $product_fields, FPF_Product $product ) {
+    public function __construct( Flexible_Product_Fields_Plugin $plugin, FPF_Product_Fields $product_fields, FPF_Product $product, FPF_Product_Price $product_price ) {
         $this->_plugin = $plugin;
         $this->_product_fields = $product_fields;
         $this->_product = $product;
-
+	    $this->product_price = $product_price;
         add_action( 'plugins_loaded', array( $this, 'hooks' ) );
     }
 
@@ -213,23 +220,17 @@ class FPF_Cart {
                     $product_id = $variation_id;
                 }
                 $product = wc_get_product( $product_id );
-                $price = $this->_product_fields->calculate_price( floatval( $ret['price'] ), $ret['price_type'], $product, false );
+                $price = $this->product_price->calculate_price( floatval( $ret['price'] ), $ret['price_type'], $product );
 	            $sign = 1;
 	            if ( $price < 0 ) {
 		            $sign = -1;
 		            $price = $price * $sign;
 	            }
-	            $tax_display_mode = get_option( 'woocommerce_tax_display_cart' );
-	            if ( $tax_display_mode == 'excl' ) {
-		            $price = wpdesk_get_price_excluding_tax( $product, 1, $price );
-	            } else {
-		            $price = wpdesk_get_price_including_tax( $product, 1, $price );
-	            }
 
 	            $price = $sign * $price;
 	            $ret['price'] = $price ;
 
-                $price = $this->_product->wc_price( $price );
+                $price = $this->product_price->wc_price( $price );
 
                 $ret['value'] .= ' (' . $price . ')';
 
