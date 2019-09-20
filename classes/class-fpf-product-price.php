@@ -79,13 +79,15 @@ class FPF_Product_Price {
 	 * @return float|string
 	 */
 	public function prepare_price_to_display( WC_Product $product, $price_to_display ) {
+		$price_sign       = $price_to_display < 0 ? -1 : 1;
+		$price_to_display = abs( $price_to_display );
 		$tax_display_mode = get_option( 'woocommerce_tax_display_shop' );
 		if ( 'excl' === $tax_display_mode ) {
 			$price_to_display = wpdesk_get_price_excluding_tax( $product, 1, $price_to_display );
 		} else {
 			$price_to_display = wpdesk_get_price_including_tax( $product, 1, $price_to_display );
 		}
-		return $price_to_display;
+		return $price_sign * $price_to_display;
 	}
 
 
