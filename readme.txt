@@ -3,9 +3,9 @@ Contributors: wpdesk,dyszczo,grola,potreb
 Donate link: https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/
 Tags: product addons woocommerce, woocommerce product add-ons, woocommerce extra product options, woocommerce product customizer, product fields woocommerce, woocommerce product fields manager, woocommerce product fields editor, woocommerce product engraving, woocommerce product insurance, woocommerce product add to cart, woocommerce product options, woocommerce product checkboxes
 Requires at least: 4.5
-Tested up to: 5.2.3
+Tested up to: 5.3
 Requires PHP: 5.6
-Stable tag: 1.2.4
+Stable tag: 1.2.8
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -138,6 +138,19 @@ We provide a limited support for the free version in the [plugin Support Forum](
 
 == Changelog ==
 
+1.2.8 - 2019-11-04
+* Added support for WooCommerce 3.8 and Wordpress 5.3
+
+1.2.7 - 2019-10-30
+* Fixed fatal error in fields group settings
+
+1.2.6 - 2019-10-29
+* Fixed fatal error in plugin settings page
+* Fixed Wordpress 5.3 compatibility
+
+1.2.5 - 2019-10-10
+* Added support for WPDesk prefixed libraries
+
 1.2.4 - 2019-09-18
 * Fixed option price display when price is negative number
 
@@ -251,3 +264,4 @@ We provide a limited support for the free version in the [plugin Support Forum](
 
 = 1.0 - 2017-02-28 =
 * First release!
+

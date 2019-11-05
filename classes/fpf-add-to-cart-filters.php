@@ -4,7 +4,7 @@
  * Class FPF_Add_To_Cart_Filters
  * Handles filters for add to cart button.
  */
-class FPF_Add_To_Cart_Filters implements \WPDesk\PluginBuilder\Plugin\Hookable {
+class FPF_Add_To_Cart_Filters implements VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable {
 
 	/**
 	 * FPF Product.

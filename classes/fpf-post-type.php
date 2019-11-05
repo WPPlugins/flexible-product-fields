@@ -167,7 +167,7 @@ class FPF_Post_Type {
 		    'advanced',
 		    'default'
 	    );
-	    $activation_tracker = new \WPDesk\PluginBuilder\Plugin\ActivationTracker( $this->plugin->get_namespace() );
+	    $activation_tracker = new VendorFPF\WPDesk\PluginBuilder\Plugin\ActivationTracker( $this->plugin->get_namespace() );
 	    if ( $activation_tracker->is_activated_more_than_two_weeks() ) {
 		    add_meta_box(
 			    'fpf_rate_it', __( 'Enjoying the free version? Rate it!', 'flexible-product-fields' ),
@@ -311,7 +311,7 @@ class FPF_Post_Type {
 	function admin_head_edit( $hook_suffix ) {
 		global $post_type;
 		if ( 'fpf_fields' === $post_type ) {
-			$activation_tracker = new \WPDesk\PluginBuilder\Plugin\ActivationTracker( $this->plugin->get_namespace() );
+			$activation_tracker = new VendorFPF\WPDesk\PluginBuilder\Plugin\ActivationTracker( $this->plugin->get_namespace() );
 			$show_rate_it_metabox = false;
 			/* Show Rate It metabox 2 weeks after plugin activation and when there are any fields groups. */
 			if ( $activation_tracker->is_activated_more_than_two_weeks() ) {

@@ -1,16 +1,16 @@
 <?php
 
-class Flexible_Product_Fields_Plugin extends \WPDesk\PluginBuilder\Plugin\AbstractPlugin implements \WPDesk\PluginBuilder\Plugin\HookableCollection {
+class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plugin\AbstractPlugin implements VendorFPF\WPDesk\PluginBuilder\Plugin\HookableCollection {
 
-	use \WPDesk\PluginBuilder\Plugin\HookableParent;
-	use \WPDesk\PluginBuilder\Plugin\TemplateLoad;
+	use VendorFPF\WPDesk\PluginBuilder\Plugin\HookableParent;
+	use VendorFPF\WPDesk\PluginBuilder\Plugin\TemplateLoad;
 
 	/**
 	 * Scripts version string.
 	 *
 	 * @var string
 	 */
-	private $scripts_version = '39';
+	private $scripts_version = FLEXIBLE_PRODUCT_FIELDS_VERSION . '.47';
 
 	/**
 	 * FPF product fields.
@@ -51,9 +51,9 @@ class Flexible_Product_Fields_Plugin extends \WPDesk\PluginBuilder\Plugin\Abstra
 	/**
 	 * Flexible_Invoices_Reports_Plugin constructor.
 	 *
-	 * @param WPDesk_Plugin_Info $plugin_info Plugin info.
+	 * @param VendorFPF\WPDesk_Plugin_Info $plugin_info Plugin info.
 	 */
-	public function __construct( WPDesk_Plugin_Info $plugin_info ) {
+	public function __construct( VendorFPF\WPDesk_Plugin_Info $plugin_info ) {
 		$this->plugin_info = $plugin_info;
 		parent::__construct( $this->plugin_info );
 
@@ -137,7 +137,6 @@ class Flexible_Product_Fields_Plugin extends \WPDesk\PluginBuilder\Plugin\Abstra
 
 			wp_register_script( 'fpf_react', 'https://cdnjs.cloudflare.com/ajax/libs/react/15.4.2/react-with-addons' . $suffix . '.js', array(), null, false );
 			wp_enqueue_script( 'fpf_react' );
-
 
 			wp_register_script( 'fpf_react_dom', 'https://cdnjs.cloudflare.com/ajax/libs/react/15.4.2/react-dom' . $suffix . '.js', array(), null, false );
 			wp_enqueue_script( 'fpf_react_dom' );
@@ -343,6 +342,7 @@ class Flexible_Product_Fields_Plugin extends \WPDesk\PluginBuilder\Plugin\Abstra
 	public function script_loader_tag( $tag, $handle, $src ) {
 		if ( 'fpf_admin' === $handle ) {
 			$tag = str_replace( "<script type='text/javascript'", "<script type='text/babel'", $tag );
+			$tag = str_replace( "<script src=", "<script type='text/babel' src=", $tag );
 		}
 
 		return $tag;
