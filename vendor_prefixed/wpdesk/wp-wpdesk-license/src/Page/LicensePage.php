@@ -38,7 +38,7 @@ class LicensePage implements \VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable
      */
     public function handle_add_page_submenu_item()
     {
-        \add_submenu_page('wpdesk-helper', \__('Subscriptions', 'wpdesk-helper'), \__('Subscriptions', 'wpdesk-helper'), 'manage_options', self::PAGE_SLUG, [$this, 'handle_render_wpdesk_licenses_page']);
+        \add_submenu_page('wpdesk-helper', \__('Subscriptions', 'wp-wpdesk-license'), \__('Subscriptions', 'wp-wpdesk-license'), 'manage_options', self::PAGE_SLUG, [$this, 'handle_render_wpdesk_licenses_page']);
     }
     /**
      * Renders license page.
@@ -121,8 +121,8 @@ class LicensePage implements \VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable
     {
         $screen = \get_current_screen();
         if (isset($screen) && \in_array($screen->base, ['toplevel_page_wpdesk-helper', 'wp-desk_page_wpdesk-licenses', 'wp-desk-1_page_wpdesk-licenses'], \true)) {
-            \wp_register_style('wpdesk-helper', \plugins_url('wpdesk-helper/assets/css/admin-settings.css'), [], $this->scripts_version);
-            \wp_enqueue_style('wpdesk-helper');
+            \wp_register_style(self::PAGE_SLUG, \plugins_url('wpdesk-helper/assets/css/admin-settings.css'), [], $this->scripts_version);
+            \wp_enqueue_style(self::PAGE_SLUG);
         }
     }
 }

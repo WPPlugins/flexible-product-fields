@@ -30,6 +30,13 @@
             "tests\/"
         ]
     },
+    "extra": {
+        "text-domain": "wpdesk-tracker",
+        "translations-folder": "lang",
+        "po-files": {
+            "pl_PL": "wpdesk-tracker-pl_PL.po"
+        }
+    },
     "scripts": {
         "test": "echo composer is alive",
         "phpcs": "phpcs",

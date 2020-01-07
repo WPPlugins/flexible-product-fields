@@ -3,6 +3,7 @@
 namespace VendorFPF\WPDesk\License\Page\License\Action;
 
 use VendorFPF\WPDesk\License\Page\Action;
+use VendorFPF\WPDesk\License\ServerAddressRepository;
 use VendorFPF\WPDesk_API_Manager_With_Update_Flag;
 /**
  * Can activate plugin license.
@@ -11,12 +12,6 @@ use VendorFPF\WPDesk_API_Manager_With_Update_Flag;
  */
 class LicenseActivation implements \VendorFPF\WPDesk\License\Page\Action
 {
-    /**
-     * Upgrade URLs.
-     *
-     * @var array
-     */
-    private $upgrade_urls = ['pl' => 'https://www.wpdesk.pl', 'net' => 'https://www.wpdesk.net', 'fs' => 'https://flexibleshipping.com'];
     /**
      * Plugin data.
      *
@@ -32,8 +27,9 @@ class LicenseActivation implements \VendorFPF\WPDesk\License\Page\Action
     {
         $activation_email = \trim($_POST['activation_email']);
         $api_key = \trim($_POST['api_key']);
+        $product_id = $plugin['product_id'];
         $this->plugin_data = $plugin;
-        $this->activate_license($activation_email, $api_key);
+        $this->activate_license($activation_email, $api_key, new \VendorFPF\WPDesk\License\ServerAddressRepository($product_id));
     }
     /**
      * Get api manager from plugin data.
@@ -92,8 +88,8 @@ class LicenseActivation implements \VendorFPF\WPDesk\License\Page\Action
      * Activate and save data.
      *
      * @param WPDesk_API_Manager_With_Update_Flag $plugin_api_manager Api manager.
-     * @param string                              $activation_email   Activation email.
-     * @param string                              $api_key            Api key.
+     * @param string $activation_email Activation email.
+     * @param string $api_key Api key.
      */
     private function activate_and_save_data($plugin_api_manager, $activation_email, $api_key)
     {
@@ -133,7 +129,7 @@ class LicenseActivation implements \VendorFPF\WPDesk\License\Page\Action
      */
     private function show_unknown_error()
     {
-        \add_settings_error('api_key_check_text', 'api_key_check_error', \__('Connection failed to the Subscription Key API server. Try again later.', 'wpdesk-helper'), 'error');
+        \add_settings_error('api_key_check_text', 'api_key_check_error', \__('Connection failed to the Subscription Key API server. Try again later.', 'wp-wpdesk-license'), 'error');
     }
     /**
      * Show activation message.
@@ -142,20 +138,21 @@ class LicenseActivation implements \VendorFPF\WPDesk\License\Page\Action
      */
     private function show_activation_message(array $activate_results)
     {
-        \add_settings_error('activate_text', 'activate_msg', \__('Plugin activated. ', 'wpdesk-helper') . "{$activate_results['message']}.", 'updated');
+        \add_settings_error('activate_text', 'activate_msg', \__('Plugin activated. ', 'wp-wpdesk-license') . "{$activate_results['message']}.", 'updated');
     }
     /**
      * Activate license.
      *
      * @param string $activation_email Activation email.
-     * @param string $api_key          Api key.
+     * @param string $api_key Api key.
+     * @param ServerAddressRepository $address_repository Repository of server addresses to check for activation
      */
-    public function activate_license($activation_email, $api_key)
+    public function activate_license($activation_email, $api_key, \VendorFPF\WPDesk\License\ServerAddressRepository $address_repository)
     {
         $plugin_api_manager = $this->get_api_manager_from_plugin_data();
         $activation_args = ['email' => $activation_email, 'licence_key' => $api_key];
         $activate_results = ['activated' => \false];
-        foreach ($this->upgrade_urls as $upgrade_url) {
+        foreach ($address_repository->get_server_urls() as $upgrade_url) {
             $plugin_api_manager->upgrade_url = $upgrade_url;
             $activate_raw_response = $plugin_api_manager->key()->activate($activation_args);
             $activate_results = \json_decode($activate_raw_response, \true);

@@ -36,9 +36,15 @@ class RunCodeceptionTests extends \VendorFPF\WPDesk\Composer\Codeception\Command
         $singleTest = $input->getArgument(self::SINGLE);
         $fastTest = $input->getArgument(self::FAST);
         $wooVersion = $input->getArgument(self::WOOCOMMERCE_VERSION);
-        $additionalParameters = '';
+        $cache_dir = \sys_get_temp_dir() . '/codeception_cache';
+        if (!\file_exists($cache_dir)) {
+            \mkdir($cache_dir, 0777, \true);
+        }
+        \putenv('TMP_CACHE_DIR=' . $cache_dir);
+        $codecept_param = ' --html --verbose ';
+        $additionalParameters = ' -e CODECEPT_PARAM="' . $codecept_param . '" ';
         if (!empty($singleTest) && 'all' !== $singleTest) {
-            $additionalParameters .= ' -e CODECEPT_PARAM="acceptance ' . $singleTest . '" ';
+            $additionalParameters .= ' -e CODECEPT_PARAM="' . $codecept_param . ' acceptance ' . $singleTest . '" ';
         }
         if (!empty($wooVersion)) {
             $additionalParameters .= ' -e WOOCOMMERCE_VERSION="' . $wooVersion . '" ';

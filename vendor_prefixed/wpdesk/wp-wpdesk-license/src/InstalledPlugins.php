@@ -45,8 +45,9 @@ class InstalledPlugins
             if (isset($wpdesk_helper_plugin['title'])) {
                 $menu_title = $wpdesk_helper_plugin['title'];
             }
+            $addressRepository = new \VendorFPF\WPDesk\License\ServerAddressRepository($wpdesk_helper_plugin['product_id']);
             $plugins[$key] = $wpdesk_helper_plugin;
-            $plugins[$key][self::KEY_API_MANAGER] = new \VendorFPF\WPDesk_API_Manager_With_Update_Flag($upgrade_url = 'https://www.wpdesk.pl', $version = $wpdesk_helper_plugin['version'], $name = $wpdesk_helper_plugin['plugin'], $product_id = $wpdesk_helper_plugin['product_id'], $menu_title, $title = $menu_title, $plugin_file = \basename($wpdesk_helper_plugin['plugin']), $plugin_dir = \dirname($wpdesk_helper_plugin['plugin']), $config_uri, $hook_to_updates);
+            $plugins[$key][self::KEY_API_MANAGER] = new \VendorFPF\WPDesk_API_Manager_With_Update_Flag($upgrade_url = $addressRepository->get_default_update_url(), $version = $wpdesk_helper_plugin['version'], $name = $wpdesk_helper_plugin['plugin'], $product_id = $wpdesk_helper_plugin['product_id'], $menu_title, $title = $menu_title, $plugin_file = \basename($wpdesk_helper_plugin['plugin']), $plugin_dir = \dirname($wpdesk_helper_plugin['plugin']), $config_uri, $hook_to_updates);
             $plugins[$key][self::KEY_ACTIVATION_STATUS] = \get_option($plugins[$key][self::KEY_API_MANAGER]->activated_key, 'Deactivated');
         }
         return $plugins;

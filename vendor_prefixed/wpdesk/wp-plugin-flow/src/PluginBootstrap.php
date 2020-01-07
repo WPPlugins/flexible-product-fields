@@ -69,13 +69,14 @@ final class PluginBootstrap
      */
     public function run()
     {
-        $this->init_translations();
         $plugin_info = $this->get_plugin_info();
+        $this->init_translations($plugin_info);
         $strategy = $this->initialization_factory->create_initialization_strategy($plugin_info);
         $requirements_checker = $this->create_requirements_checker();
         if ($requirements_checker->are_requirements_met()) {
             $strategy->run_before_init($plugin_info);
         }
+        $this->add_activation_hook_for_save_activation_date();
         \add_action('plugins_loaded', static function () use($strategy, $requirements_checker, $plugin_info) {
             if ($requirements_checker->are_requirements_met()) {
                 $strategy->run_init($plugin_info);
@@ -85,21 +86,33 @@ final class PluginBootstrap
         }, self::PRIORITY_BEFORE_SHARED_CLASS_LOADER);
     }
     /**
+     * Initialize activated_plugin action.
+     * Action stores plugin activation date.
+     * Example option name: plugin_activation_flexible-shipping/flexible-shipping.php
+     */
+    private function add_activation_hook_for_save_activation_date()
+    {
+        \add_action('activated_plugin', static function ($plugin_file, $network_wide = \false) {
+            if (!$network_wide) {
+                $option_name = 'plugin_activation_' . $plugin_file;
+                $activation_date = \get_option($option_name, '');
+                if ('' === $activation_date) {
+                    $activation_date = \current_time('mysql');
+                    \update_option($option_name, $activation_date);
+                }
+            }
+        });
+    }
+    /**
      * Adds text domain used in a library
      */
-    private function init_translations()
+    private function init_translations(\VendorFPF\WPDesk_Plugin_Info $plugin_info)
     {
-        if (\function_exists('determine_locale')) {
-            $locale = \determine_locale();
-        } else {
-            // before WP 5.0 compatibility
-            $locale = \get_locale();
+        $lang_dir = 'lang';
+        if (\method_exists($plugin_info, 'get_language_dir')) {
+            $lang_dir = $plugin_info->get_language_dir();
         }
-        $locale = \apply_filters('plugin_locale', $locale, self::LIBRARY_TEXT_DOMAIN);
-        $lang_mo_file = __DIR__ . '/../../lang/' . self::LIBRARY_TEXT_DOMAIN . '-' . $locale . '.mo';
-        if (\file_exists($lang_mo_file)) {
-            \load_textdomain(self::LIBRARY_TEXT_DOMAIN, $lang_mo_file);
-        }
+        \load_plugin_textdomain($plugin_info->get_text_domain(), \false, \basename($plugin_info->get_plugin_dir()) . "/{$lang_dir}/");
     }
     /**
      * Factory method creates requirement checker to run the checks
@@ -110,7 +123,7 @@ final class PluginBootstrap
     {
         /** @var \WPDesk_Requirement_Checker_Factory $requirements_checker_factory */
         $requirements_checker_factory = new \VendorFPF\WPDesk_Basic_Requirement_Checker_Factory();
-        return $requirements_checker_factory->create_from_requirement_array(__FILE__, $this->plugin_name, $this->requirements);
+        return $requirements_checker_factory->create_from_requirement_array(__FILE__, $this->plugin_name, $this->requirements, $this->plugin_text_domain);
     }
     /**
      * Factory method creates \WPDesk_Plugin_Info to bootstrap info about plugin in one place

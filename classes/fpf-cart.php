@@ -181,8 +181,8 @@ class FPF_Cart {
         }
         if ( $value != null ) {
             $ret = array(
-                'name' => wpdesk__( $field['title'], 'flexible-product-fields' ),
-                'value' => wp_kses_post($value),
+                'name' => $field['title'],
+                'value' => sanitize_text_field($value),
             );
             if ( $field['type'] == 'checkbox' ) {
             	if ( !isset( $field['value'] ) ) {
@@ -204,7 +204,7 @@ class FPF_Cart {
             }
             if ( $fields_types_by_type[$field['type']]['has_options'] ) {
                 foreach ( $field['options'] as $option ) {
-                    if ( $option['value'] == $ret['value'] ) {
+                    if ( trim( $option['value'] ) === $ret['value'] ) {
                         $ret['value'] = $option['label'];
                         if ( $fields_types_by_type[$field['type']]['has_price_in_options'] ) {
 	                        if ( isset( $option['price_type'] ) && $option['price_type'] != '' && isset( $option['price'] ) && $option['price'] != '' ) {
@@ -269,9 +269,9 @@ class FPF_Cart {
 	 */
     public function woocommerce_add_cart_item_data( $cart_item_data, $product_id, $variation_id ) {
 	    $product_data = wc_get_product( $product_id );
-        $fields = $this->_product->get_fields_for_product( $product_data );
+        $fields = $this->_product->get_translated_fields_for_product( $product_data );
 
-        $post_data = $_POST;
+        $post_data = wp_unslash( $_POST );
 	    $fields = apply_filters( 'flexible_product_fields_apply_logic_rules', $fields, $post_data );
 
         foreach ( $fields['fields'] as $field ) {

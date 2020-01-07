@@ -10,8 +10,8 @@
         "php": ">=5.6",
         "wpdesk\/wp-basic-requirements": "^3",
         "wpdesk\/wp-builder": "^1.4",
-        "wpdesk\/wp-wpdesk-license": "^2.4",
-        "wpdesk\/wp-wpdesk-helper": "^2.0.3",
+        "wpdesk\/wp-wpdesk-license": "^2.6",
+        "wpdesk\/wp-wpdesk-helper": "^2.1",
         "wpdesk\/wp-wpdesk-tracker": "^2.0.4"
     },
     "require-dev": {
@@ -31,6 +31,13 @@
             "vendor\/wpdesk\/wp-basic-requirements",
             "tests\/Stub"
         ]
+    },
+    "extra": {
+        "text-domain": "wp-plugin-flow",
+        "translations-folder": "lang",
+        "po-files": {
+            "pl_PL": "pl_PL.po"
+        }
     },
     "scripts": {
         "phpunit-unit": "phpunit --configuration phpunit-unit.xml --coverage-text --colors=never",

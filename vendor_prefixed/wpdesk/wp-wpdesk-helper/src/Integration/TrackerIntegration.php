@@ -48,8 +48,8 @@ class TrackerIntegration implements \VendorFPF\WPDesk\PluginBuilder\Plugin\Hooka
      */
     private function handle_page_settings_track_section()
     {
-        \add_settings_section('wpdesk_helper_tracking', \__('Plugin usage tracking', 'wpdesk-helper'), null, $this->settings_page->get_page_name());
-        \add_settings_field('wpdesk_tracker_agree', \__('Allow WP Desk to track plugin usage', 'wpdesk-helper'), function () {
+        \add_settings_section('wpdesk_helper_tracking', \__('Plugin usage tracking', 'wpdesk-helper-textdomain'), null, $this->settings_page->get_page_name());
+        \add_settings_field('wpdesk_tracker_agree', \__('Allow WP Desk to track plugin usage', 'wpdesk-helper-textdomain'), function () {
             $this->handle_render_page_settings_track_section();
         }, $this->settings_page->get_page_name(), 'wpdesk_helper_tracking');
     }
@@ -68,12 +68,12 @@ class TrackerIntegration implements \VendorFPF\WPDesk\PluginBuilder\Plugin\Hooka
         \checked(1, $options['wpdesk_tracker_agree'], \true);
         ?>>
         <label for="wpdesk_helper_options[wpdesk_tracker_agree]"><?php 
-        \_e('Enable', 'wpdesk-helper');
+        \_e('Enable', 'wpdesk-helper-textdomain');
         ?></label>
         <p class="description" id="admin-email-description">
 			<?php 
         $terms_url = \get_locale() === 'pl_PL' ? 'https://www.wpdesk.pl/dane-uzytkowania/' : 'https://www.wpdesk.net/usage-tracking/';
-        \printf(\__('No sensitive data is tracked, %sread more%s.', 'wpdesk-helper'), '<a target="_blank" href="' . $terms_url . '">', '</a>');
+        \printf(\__('No sensitive data is tracked, %sread more%s.', 'wpdesk-helper-textdomain'), '<a target="_blank" href="' . $terms_url . '">', '</a>');
         ?>
         </p>
 		<?php 

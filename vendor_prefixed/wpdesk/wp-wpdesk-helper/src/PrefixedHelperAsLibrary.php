@@ -19,7 +19,7 @@ use VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable;
  */
 class PrefixedHelperAsLibrary implements \VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable
 {
-    const LIBRARY_TEXT_DOMAIN = 'wpdesk-helper';
+    const LIBRARY_TEXT_DOMAIN = 'wpdesk-helper-textdomain';
     const MAIN_WPDESK_MENU_POSITION = 99.99941337;
     const PRIORITY_AFTER_WPDESK_MENU_REMOVAL = 15;
     const PRIORITY_AFTER_ALL = 200;
@@ -47,9 +47,20 @@ class PrefixedHelperAsLibrary implements \VendorFPF\WPDesk\PluginBuilder\Plugin\
         });
         return $is_loaded;
     }
+    /**
+     * Show info about installed helper plugin
+     */
+    private function show_notices_about_old_helper()
+    {
+        $helper_info = new \VendorFPF\WPDesk\Helper\HelperRemoveInfo();
+        if ($helper_info->is_helper_active()) {
+            $helper_info->show_deactivate_helper_notice();
+        } elseif ($helper_info->is_helper_installed()) {
+            $helper_info->show_remove_helper_notice();
+        }
+    }
     private function initialize()
     {
-        $this->init_translations();
         $this->add_wpdesk_menu();
         $subscription_integration = new \VendorFPF\WPDesk\Helper\Integration\LicenseIntegration();
         $subscription_integration->hooks();
@@ -66,28 +77,7 @@ class PrefixedHelperAsLibrary implements \VendorFPF\WPDesk\PluginBuilder\Plugin\
         $library_debug_info = new \VendorFPF\WPDesk\Helper\Debug\LibraryDebug();
         (new \VendorFPF\WPDesk\Helper\Page\LibraryDebugPage($library_debug_info))->hooks();
         self::$logger->pushProcessor(new \VendorFPF\WPDesk\Helper\Logs\LibraryInfoProcessor($library_debug_info));
-    }
-    /**
-     * Adds text domain used in a library
-     */
-    private function init_translations()
-    {
-        if (\function_exists('determine_locale')) {
-            $locale = \determine_locale();
-        } else {
-            // before WP 5.0 compatibility
-            $locale = \get_locale();
-        }
-        $locale = \apply_filters('plugin_locale', $locale, self::LIBRARY_TEXT_DOMAIN);
-        $mo_file_tracker = __DIR__ . '/../lang/' . self::LIBRARY_TEXT_DOMAIN . '-' . $locale . '.mo';
-        if (\file_exists($mo_file_tracker)) {
-            \load_textdomain(self::LIBRARY_TEXT_DOMAIN, $mo_file_tracker);
-        }
-        $tracker_domain = 'wpdesk-tracker';
-        $mo_file_tracker = __DIR__ . '/../lang/' . $tracker_domain . '-' . $locale . '.mo';
-        if (\file_exists($mo_file_tracker)) {
-            \load_textdomain($tracker_domain, $mo_file_tracker);
-        }
+        $this->show_notices_about_old_helper();
     }
     /**
      * Adds WP Desk to main menu

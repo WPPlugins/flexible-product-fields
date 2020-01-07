@@ -13,9 +13,9 @@ class AcceptanceTestGenerator extends \VendorFPF\Codeception\Lib\Generator\Test
     protected $template = <<<EOF
 <?php {{namespace}}
 
-use WPDesk\\Codeception\\Tests\\Acceptance\\ActivationCest as ActivationCestAlias;
+use WPDesk\\Codeception\\Tests\\Acceptance\\Cest\\AbstractCestForPluginActivation;
 
-class {{name}} extends ActivationCestAlias {
+class {{name}} extends AbstractCestForPluginActivation {
 
 \t/**
 \t * Deactivate plugins before tests.

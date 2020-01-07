@@ -28,7 +28,7 @@ class LicenseDeactivation implements \VendorFPF\WPDesk\License\Page\Action
             \update_option($plugin['api_manager']->data_key, $merge_options);
             \update_option($plugin['api_manager']->activated_key, 'Deactivated');
             \delete_option($plugin['api_manager']->upgrade_url_key);
-            \add_settings_error('wc_am_deactivate_text', 'deactivate_msg', \__('Plugin subscription deactivated. ', 'wpdesk-helper') . "{$activate_results['activations_remaining']}.", 'updated');
+            \add_settings_error('wc_am_deactivate_text', 'deactivate_msg', \__('Plugin subscription deactivated. ', 'wp-wpdesk-license') . "{$activate_results['activations_remaining']}.", 'updated');
             $deactivated = \true;
             $plugin_wpdesk_name = $plugin['plugin'];
             $plugin_product_id = $plugin['product_id'];

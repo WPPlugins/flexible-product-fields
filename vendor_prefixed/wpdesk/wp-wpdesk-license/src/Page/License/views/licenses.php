@@ -7,13 +7,24 @@ if (!\defined('ABSPATH')) {
 }
 // Exit if accessed directly
 ?>
+<style>
+    #product_license {
+        width: 500px;
+    }
+
+    .wpdesk_helper_key_table,
+    .wpdesk_helper_input {
+        width: 100%;
+    }
+</style>
+
 <div class="wrap">
 	<?php 
 /* screen_icon(); */
 ?>
 
     <h1><?php 
-\_e('WP Desk Subscriptions', 'wpdesk-helper');
+\_e('WP Desk Subscriptions', 'wp-wpdesk-license');
 ?></h1>
 
     <p class="mb0">
@@ -23,7 +34,7 @@ if (\get_locale() === 'pl_PL') {
 } else {
     $url = 'https://www.wpdesk.net/my-account/';
 }
-$link = \sprintf(\__('Get your subscription keys <a href="%s" target="_blank">here</a>. You can activate/deactivate API keys <strong>unlimited times on different domains</strong> as long as you have an active subscription.', 'wpdesk-helper'), \esc_url($url));
+$link = \sprintf(\__('Get your subscription keys <a href="%s" target="_blank">here</a>. You can activate/deactivate API keys <strong>unlimited times on different domains</strong> as long as you have an active subscription.', 'wp-wpdesk-license'), \esc_url($url));
 echo $link;
 ?>
     </p>

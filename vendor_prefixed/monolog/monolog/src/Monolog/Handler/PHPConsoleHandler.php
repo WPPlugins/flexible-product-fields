@@ -13,6 +13,7 @@ namespace VendorFPF\Monolog\Handler;
 use Exception;
 use VendorFPF\Monolog\Formatter\LineFormatter;
 use VendorFPF\Monolog\Logger;
+use VendorFPF\Monolog\Utils;
 use VendorFPF\PhpConsole\Connector;
 use VendorFPF\PhpConsole\Handler;
 use VendorFPF\PhpConsole\Helper;
@@ -191,7 +192,7 @@ class PHPConsoleHandler extends \VendorFPF\Monolog\Handler\AbstractProcessingHan
         $tags = $this->getRecordTags($record);
         $message = $record['message'];
         if ($record['context']) {
-            $message .= ' ' . \json_encode($this->connector->getDumper()->dump(\array_filter($record['context'])));
+            $message .= ' ' . \VendorFPF\Monolog\Utils::jsonEncode($this->connector->getDumper()->dump(\array_filter($record['context'])), null, \true);
         }
         $this->connector->getDebugDispatcher()->dispatchDebug($message, $tags, $this->options['classesPartialsTraceIgnore']);
     }

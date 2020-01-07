@@ -13,6 +13,15 @@ trait HelperInstanceAsFilterTrait
     /** @var \WPDesk\Helper\PrefixedHelperAsLibrary */
     private static $helper_instance;
     /**
+     * Returns version of the helper. Inc when helper is changed and should be instantiated fist.
+     *
+     * @return int
+     */
+    private function get_helper_version()
+    {
+        return 2;
+    }
+    /**
      * Returns filter action name for helper instance
      *
      * @return string
@@ -52,6 +61,6 @@ trait HelperInstanceAsFilterTrait
                 \do_action('wpdesk_helper_started', self::$helper_instance, $this->plugin_info);
                 return self::$helper_instance;
             }
-        });
+        }, 10 - $this->get_helper_version());
     }
 }

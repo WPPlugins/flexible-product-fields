@@ -12,6 +12,7 @@ namespace VendorFPF\Monolog\Handler;
 
 use VendorFPF\Monolog\Logger;
 use VendorFPF\Monolog\ResettableInterface;
+use VendorFPF\Monolog\Formatter\FormatterInterface;
 /**
  * Buffers all records until closing the handler and then pass them as batch.
  *
@@ -108,5 +109,20 @@ class BufferHandler extends \VendorFPF\Monolog\Handler\AbstractHandler
         if ($this->handler instanceof \VendorFPF\Monolog\ResettableInterface) {
             $this->handler->reset();
         }
+    }
+    /**
+     * {@inheritdoc}
+     */
+    public function setFormatter(\VendorFPF\Monolog\Formatter\FormatterInterface $formatter)
+    {
+        $this->handler->setFormatter($formatter);
+        return $this;
+    }
+    /**
+     * {@inheritdoc}
+     */
+    public function getFormatter()
+    {
+        return $this->handler->getFormatter();
     }
 }

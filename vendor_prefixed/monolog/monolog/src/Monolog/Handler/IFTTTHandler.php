@@ -11,6 +11,7 @@
 namespace VendorFPF\Monolog\Handler;
 
 use VendorFPF\Monolog\Logger;
+use VendorFPF\Monolog\Utils;
 /**
  * IFTTTHandler uses cURL to trigger IFTTT Maker actions
  *
@@ -44,7 +45,7 @@ class IFTTTHandler extends \VendorFPF\Monolog\Handler\AbstractProcessingHandler
     public function write(array $record)
     {
         $postData = array("value1" => $record["channel"], "value2" => $record["level_name"], "value3" => $record["message"]);
-        $postString = \json_encode($postData);
+        $postString = \VendorFPF\Monolog\Utils::jsonEncode($postData);
         $ch = \curl_init();
         \curl_setopt($ch, \CURLOPT_URL, "https://maker.ifttt.com/trigger/" . $this->eventName . "/with/key/" . $this->secretKey);
         \curl_setopt($ch, \CURLOPT_POST, \true);

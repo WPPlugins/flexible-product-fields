@@ -12,6 +12,7 @@ namespace VendorFPF\Monolog\Handler;
 
 use VendorFPF\Monolog\Formatter\FormatterInterface;
 use VendorFPF\Monolog\Logger;
+use VendorFPF\Monolog\Utils;
 use VendorFPF\Monolog\Handler\Slack\SlackRecord;
 /**
  * Sends notifications through Slack Webhooks
@@ -65,7 +66,7 @@ class SlackWebhookHandler extends \VendorFPF\Monolog\Handler\AbstractProcessingH
     protected function write(array $record)
     {
         $postData = $this->slackRecord->getSlackData($record);
-        $postString = \json_encode($postData);
+        $postString = \VendorFPF\Monolog\Utils::jsonEncode($postData);
         $ch = \curl_init();
         $options = array(\CURLOPT_URL => $this->webhookUrl, \CURLOPT_POST => \true, \CURLOPT_RETURNTRANSFER => \true, \CURLOPT_HTTPHEADER => array('Content-type: application/json'), \CURLOPT_POSTFIELDS => $postString);
         if (\defined('CURLOPT_SAFE_UPLOAD')) {

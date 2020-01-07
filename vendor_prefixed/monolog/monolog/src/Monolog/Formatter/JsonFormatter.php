@@ -128,7 +128,7 @@ class JsonFormatter extends \VendorFPF\Monolog\Formatter\NormalizerFormatter
         if ($depth > 9) {
             return 'Over 9 levels deep, aborting normalization';
         }
-        if (\is_array($data) || $data instanceof \Traversable) {
+        if (\is_array($data)) {
             $normalized = array();
             $count = 1;
             foreach ($data as $key => $value) {
@@ -142,6 +142,9 @@ class JsonFormatter extends \VendorFPF\Monolog\Formatter\NormalizerFormatter
         }
         if ($data instanceof \Exception || $data instanceof \Throwable) {
             return $this->normalizeException($data);
+        }
+        if (\is_resource($data)) {
+            return parent::normalize($data);
         }
         return $data;
     }
@@ -159,7 +162,7 @@ class JsonFormatter extends \VendorFPF\Monolog\Formatter\NormalizerFormatter
         if (!$e instanceof \Exception && !$e instanceof \Throwable) {
             throw new \InvalidArgumentException('Exception/Throwable expected, got ' . \gettype($e) . ' / ' . \VendorFPF\Monolog\Utils::getClass($e));
         }
-        $data = array('class' => \VendorFPF\Monolog\Utils::getClass($e), 'message' => $e->getMessage(), 'code' => $e->getCode(), 'file' => $e->getFile() . ':' . $e->getLine());
+        $data = array('class' => \VendorFPF\Monolog\Utils::getClass($e), 'message' => $e->getMessage(), 'code' => (int) $e->getCode(), 'file' => $e->getFile() . ':' . $e->getLine());
         if ($this->includeStacktraces) {
             $trace = $e->getTrace();
             foreach ($trace as $frame) {

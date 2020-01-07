@@ -11,6 +11,7 @@
 namespace VendorFPF\Monolog\Handler\Slack;
 
 use VendorFPF\Monolog\Logger;
+use VendorFPF\Monolog\Utils;
 use VendorFPF\Monolog\Formatter\NormalizerFormatter;
 use VendorFPF\Monolog\Formatter\FormatterInterface;
 /**
@@ -164,9 +165,13 @@ class SlackRecord
     {
         $normalized = $this->normalizerFormatter->format($fields);
         $prettyPrintFlag = \defined('JSON_PRETTY_PRINT') ? \JSON_PRETTY_PRINT : 128;
+        $flags = 0;
+        if (\PHP_VERSION_ID >= 50400) {
+            $flags = \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE;
+        }
         $hasSecondDimension = \count(\array_filter($normalized, 'is_array'));
         $hasNonNumericKeys = !\count(\array_filter(\array_keys($normalized), 'is_numeric'));
-        return $hasSecondDimension || $hasNonNumericKeys ? \json_encode($normalized, $prettyPrintFlag) : \json_encode($normalized);
+        return $hasSecondDimension || $hasNonNumericKeys ? \VendorFPF\Monolog\Utils::jsonEncode($normalized, $prettyPrintFlag | $flags) : \VendorFPF\Monolog\Utils::jsonEncode($normalized, $flags);
     }
     /**
      * Sets the formatter

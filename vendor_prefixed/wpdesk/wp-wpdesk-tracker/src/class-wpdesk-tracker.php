@@ -62,7 +62,6 @@ if (!\class_exists('VendorFPF\\WPDesk_Tracker')) {
          */
         public function init_hooks()
         {
-            \add_action('plugins_loaded', array($this, 'load_plugin_text_domain'));
             \add_action('admin_init', array($this, 'init_schedule'));
             \add_action('admin_enqueue_scripts', array($this, 'admin_enqueue_scripts'), 100);
             \add_action('wpdesk_tracker_send_event', array($this, 'send_tracking_data'));
@@ -120,10 +119,6 @@ if (!\class_exists('VendorFPF\\WPDesk_Tracker')) {
             if ($wpdesk_tracker_agree == '0' && $wp_next_scheduled) {
                 \wp_clear_scheduled_hook('wpdesk_tracker_send_event');
             }
-        }
-        public function load_plugin_text_domain()
-        {
-            $wpdesk_translation = \load_plugin_textdomain('wpdesk-tracker', \false, $this->plugin_basename . '/inc/wpdesk-tracker/lang');
         }
         /**
          * @return bool

@@ -11,6 +11,7 @@
 namespace VendorFPF\Monolog\Handler;
 
 use VendorFPF\Monolog\Logger;
+use VendorFPF\Monolog\Utils;
 /**
  * Logs to Cube.
  *
@@ -98,9 +99,9 @@ class CubeHandler extends \VendorFPF\Monolog\Handler\AbstractProcessingHandler
         $data['data'] = $record['context'];
         $data['data']['level'] = $record['level'];
         if ($this->scheme === 'http') {
-            $this->writeHttp(\json_encode($data));
+            $this->writeHttp(\VendorFPF\Monolog\Utils::jsonEncode($data));
         } else {
-            $this->writeUdp(\json_encode($data));
+            $this->writeUdp(\VendorFPF\Monolog\Utils::jsonEncode($data));
         }
     }
     private function writeUdp($data)

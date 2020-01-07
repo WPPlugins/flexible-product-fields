@@ -23,9 +23,6 @@ function is_flexible_products_fields_pro_active() {
 
 if ( !function_exists( 'wpdesk__' ) ) {
 	function wpdesk__( $text, $domain ) {
-		if ( function_exists( 'icl_sw_filters_gettext' ) ) {
-			return icl_sw_filters_gettext( $text, $text, $domain, $text );
-		}
 		if ( function_exists( 'pll__' ) ) {
 			return pll__( $text );
 		}

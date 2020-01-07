@@ -11,6 +11,7 @@
 namespace VendorFPF\Monolog\Handler;
 
 use VendorFPF\Monolog\Logger;
+use VendorFPF\Monolog\Utils;
 use VendorFPF\Monolog\Formatter\FlowdockFormatter;
 use VendorFPF\Monolog\Formatter\FormatterInterface;
 /**
@@ -93,7 +94,7 @@ class FlowdockHandler extends \VendorFPF\Monolog\Handler\SocketHandler
      */
     private function buildContent($record)
     {
-        return \json_encode($record['formatted']['flowdock']);
+        return \VendorFPF\Monolog\Utils::jsonEncode($record['formatted']['flowdock']);
     }
     /**
      * Builds the header of the API Call

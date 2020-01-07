@@ -11,6 +11,7 @@
 namespace VendorFPF\Monolog\Handler;
 
 use VendorFPF\Monolog\Logger;
+use VendorFPF\Monolog\Utils;
 use VendorFPF\Monolog\Formatter\NormalizerFormatter;
 /**
  * Class to record a log on a NewRelic application.
@@ -165,7 +166,7 @@ class NewRelicHandler extends \VendorFPF\Monolog\Handler\AbstractProcessingHandl
         if (null === $value || \is_scalar($value)) {
             \newrelic_add_custom_parameter($key, $value);
         } else {
-            \newrelic_add_custom_parameter($key, @\json_encode($value));
+            \newrelic_add_custom_parameter($key, \VendorFPF\Monolog\Utils::jsonEncode($value, null, \true));
         }
     }
     /**

@@ -93,7 +93,7 @@ class FPF_Product {
 	 */
     private function validate_field( $field, $value ) {
         if ( isset( $field['required'] ) && $field['required'] == '1' && ( empty( $value ) || $value == '' ) ) {
-            throw new Exception( sprintf( __( '<strong>%s</strong>  is required field.', 'flexible-product-fields' ), wpdesk__( $field['title'], 'flexible-product-fields' ) ) );
+            throw new Exception( sprintf( __( '<strong>%s</strong>  is required field.', 'flexible-product-fields' ), $field['title'] ) );
         }
     }
 
@@ -109,9 +109,10 @@ class FPF_Product {
         if ( is_null( $post_data ) && isset( $_POST ) ) {
             $post_data = $_POST;
         }
+        $post_data = wp_unslash( $post_data );
 
         $product = wc_get_product( $product_id );
-        $fields = $this->get_fields_for_product( $product );
+        $fields = $this->get_translated_fields_for_product( $product );
 
         $fields = apply_filters( 'flexible_product_fields_apply_logic_rules', $fields, $post_data );
 
@@ -170,8 +171,21 @@ class FPF_Product {
 	 * @return bool
 	 */
     public function product_has_required_field( $product ) {
-        $fields = $this->get_fields_for_product( $product );
+        $fields = $this->get_translated_fields_for_product( $product );
         return $fields['has_required'];
+    }
+
+	/**
+     * Get translated fields for product.
+     * Titles and labels will be translated to current language.
+     *
+	 * @param WC_Product $product
+	 * @param bool|string $hook
+	 *
+	 * @return array
+	 */
+    public function get_translated_fields_for_product( $product, $hook = false ) {
+        return $this->translate_fields_titles_and_labels( $this->get_fields_for_product( $product, $hook ) );
     }
 
 	/**
@@ -180,142 +194,142 @@ class FPF_Product {
 	 *
 	 * @return array
 	 */
-    public function get_fields_for_product( $product, $hook = false ) {
-        $cache_key = 'product_' . wpdesk_get_product_id( $product );
-        if ( $hook ) {
-            $cache_key .= '_h_' . $hook;
-        }
-        $ret = $this->_product_fields->cache_get( $cache_key );
-        if ( $ret === false ) {
-            $ret = array(
-                'posts' => array(),
-                'fields' => array(),
-                'display_fields' => array(),
-                'has_required' => false
-            );
-            $fields_posts = array();
-            $args = array(
-                'post_type' => 'fpf_fields',
-                'posts_per_page' => -1,
-                'meta_query' => array(
-                    array(
-                        'key' => '_assign_to',
-                        'value' => 'product',
-                        'compare' => '='
-                    ),
-                    array(
-                        'key' => '_product_id',
-                        'value' => wpdesk_get_product_id( $product ),
-                        'compare' => '='
-                    ),
-                ),
-            );
-            if ( $hook ) {
-                $args['meta_query'][] = array(
-                    'key' => '_section',
-                    'value' => $hook,
-                    'compare' => '='
-                );
-            }
-            $posts = get_posts($args);
-            foreach ($posts as $post) {
-                $ret['posts'][$post->ID] = $post;
-            }
+	public function get_fields_for_product( $product, $hook = false ) {
+		$cache_key = 'product_' . wpdesk_get_product_id( $product );
+		if ( $hook ) {
+			$cache_key .= '_h_' . $hook;
+		}
+		$ret = $this->_product_fields->cache_get( $cache_key );
+		if ( $ret === false ) {
+			$ret = array(
+				'posts' => array(),
+				'fields' => array(),
+				'display_fields' => array(),
+				'has_required' => false
+			);
+			$fields_posts = array();
+			$args = array(
+				'post_type' => 'fpf_fields',
+				'posts_per_page' => -1,
+				'meta_query' => array(
+					array(
+						'key' => '_assign_to',
+						'value' => 'product',
+						'compare' => '='
+					),
+					array(
+						'key' => '_product_id',
+						'value' => wpdesk_get_product_id( $product ),
+						'compare' => '='
+					),
+				),
+			);
+			if ( $hook ) {
+				$args['meta_query'][] = array(
+					'key' => '_section',
+					'value' => $hook,
+					'compare' => '='
+				);
+			}
+			$posts = get_posts($args);
+			foreach ($posts as $post) {
+				$ret['posts'][$post->ID] = $post;
+			}
 
-            $categories = wp_get_post_terms( wpdesk_get_product_id( $product ), 'product_cat', array( 'fields' => 'ids' ) );
-            foreach ( $categories as $category ) {
-                $cat_cache_key = 'category_' . $category;
-                if ( $hook ) {
-                    $cat_cache_key .= '_h_' . $hook;
-                }
-                $posts = $this->_product_fields->cache_get( $cat_cache_key );
-                if ( $posts === false ) {
-                    $args = array(
-                        'post_type' => 'fpf_fields',
-                        'posts_per_page' => -1,
-                        'meta_query' => array(
-                            array(
-                                'key' => '_assign_to',
-                                'value' => 'category',
-                                'compare' => '='
-                            ),
-                            array(
-                                'key' => '_category_id',
-                                'value' => $category,
-                                'compare' => 'in'
-                            ),
-                        ),
-                    );
-                    if ($hook) {
-                        $args['meta_query'][] = array(
-                            'key' => '_section',
-                            'value' => $hook,
-                            'compare' => '='
-                        );
-                    }
-                    $posts = get_posts($args);
-                    $this->_product_fields->cache_set( $cat_cache_key, $posts );
-                }
-                foreach ($posts as $post) {
-                    $ret['posts'][$post->ID] = $post;
-                }
-            }
+			$categories = wp_get_post_terms( wpdesk_get_product_id( $product ), 'product_cat', array( 'fields' => 'ids' ) );
+			foreach ( $categories as $category ) {
+				$cat_cache_key = 'category_' . $category;
+				if ( $hook ) {
+					$cat_cache_key .= '_h_' . $hook;
+				}
+				$posts = $this->_product_fields->cache_get( $cat_cache_key );
+				if ( $posts === false ) {
+					$args = array(
+						'post_type' => 'fpf_fields',
+						'posts_per_page' => -1,
+						'meta_query' => array(
+							array(
+								'key' => '_assign_to',
+								'value' => 'category',
+								'compare' => '='
+							),
+							array(
+								'key' => '_category_id',
+								'value' => $category,
+								'compare' => 'in'
+							),
+						),
+					);
+					if ($hook) {
+						$args['meta_query'][] = array(
+							'key' => '_section',
+							'value' => $hook,
+							'compare' => '='
+						);
+					}
+					$posts = get_posts($args);
+					$this->_product_fields->cache_set( $cat_cache_key, $posts );
+				}
+				foreach ($posts as $post) {
+					$ret['posts'][$post->ID] = $post;
+				}
+			}
 
-            $cat_cache_key = 'all';
-            if ( $hook ) {
-                $cat_cache_key .= '_h_' . $hook;
-            }
-            $posts = $this->_product_fields->cache_get( $cat_cache_key );
-            if ( $posts === false ) {
-                $args = array(
-                    'post_type' => 'fpf_fields',
-                    'posts_per_page' => -1,
-                    'meta_query' => array(
-                        array(
-                            'key' => '_assign_to',
-                            'value' => 'all',
-                            'compare' => '='
-                        ),
-                    ),
-                );
-                if ($hook) {
-                    $args['meta_query'][] = array(
-                        'key' => '_section',
-                        'value' => $hook,
-                        'compare' => '='
-                    );
-                }
-                $posts = get_posts($args);
-                $this->_product_fields->cache_set( $cat_cache_key, $posts );
-            }
-            foreach ($posts as $post) {
-                $ret['posts'][$post->ID] = $post;
-            }
-	        $ret['posts'] = apply_filters( 'flexible_product_fields_sort_groups_posts', $ret['posts'] );
-            foreach ( $ret['posts'] as $key => $post ) {
-                $ret['posts'][$key]->fields_meta = get_post_meta( $post->ID, '_fields', true );
-                if ( is_array( $ret['posts'][$key]->fields_meta ) ) {
-                    $ret['fields'] = array_merge($ret['fields'], $ret['posts'][$key]->fields_meta);
-                }
-            }
-            foreach ( $ret['fields'] as $key => $field ) {
-                $field_type = $this->get_field_type( $field['type'] );
-                $ret['fields'][$key]['has_price'] = isset( $field_type['has_price'] ) ? $field_type['has_price'] : false;
-	            $ret['fields'][$key]['has_price_in_options'] = isset( $field_type['has_price_in_options'] ) ? $field_type['has_price_in_options'] : false;
-                $ret['fields'][$key]['has_options'] = $field_type['has_options'];
-                if ( empty( $field_type['is_available'] ) && !$field_type['is_available'] ) {
-                    unset( $ret['fields'][$key] );
-                }
-                else {
-	                if ( $field['required'] == 1 ) {
-		                $ret['has_required'] = true;
-	                }
-                }
-            }
-            $this->_product_fields->cache_set( $cache_key, $ret );
-        }
-        return $ret;
-    }
+			$cat_cache_key = 'all';
+			if ( $hook ) {
+				$cat_cache_key .= '_h_' . $hook;
+			}
+			$posts = $this->_product_fields->cache_get( $cat_cache_key );
+			if ( $posts === false ) {
+				$args = array(
+					'post_type' => 'fpf_fields',
+					'posts_per_page' => -1,
+					'meta_query' => array(
+						array(
+							'key' => '_assign_to',
+							'value' => 'all',
+							'compare' => '='
+						),
+					),
+				);
+				if ($hook) {
+					$args['meta_query'][] = array(
+						'key' => '_section',
+						'value' => $hook,
+						'compare' => '='
+					);
+				}
+				$posts = get_posts($args);
+				$this->_product_fields->cache_set( $cat_cache_key, $posts );
+			}
+			foreach ($posts as $post) {
+				$ret['posts'][$post->ID] = $post;
+			}
+			$ret['posts'] = apply_filters( 'flexible_product_fields_sort_groups_posts', $ret['posts'] );
+			foreach ( $ret['posts'] as $key => $post ) {
+				$ret['posts'][$key]->fields_meta = get_post_meta( $post->ID, '_fields', true );
+				if ( is_array( $ret['posts'][$key]->fields_meta ) ) {
+					$ret['fields'] = array_merge($ret['fields'], $ret['posts'][$key]->fields_meta);
+				}
+			}
+			foreach ( $ret['fields'] as $key => $field ) {
+				$field_type = $this->get_field_type( $field['type'] );
+				$ret['fields'][$key]['has_price'] = isset( $field_type['has_price'] ) ? $field_type['has_price'] : false;
+				$ret['fields'][$key]['has_price_in_options'] = isset( $field_type['has_price_in_options'] ) ? $field_type['has_price_in_options'] : false;
+				$ret['fields'][$key]['has_options'] = $field_type['has_options'];
+				if ( empty( $field_type['is_available'] ) && !$field_type['is_available'] ) {
+					unset( $ret['fields'][$key] );
+				}
+				else {
+					if ( $field['required'] == 1 ) {
+						$ret['has_required'] = true;
+					}
+				}
+			}
+			$this->_product_fields->cache_set( $cache_key, $ret );
+		}
+		return $ret;
+	}
 
 	/**
 	 * @param WC_Product $product
@@ -323,7 +337,7 @@ class FPF_Product {
 	 * @return array
 	 */
     public function get_logic_rules_for_product( $product ) {
-        $fields = $this->get_fields_for_product( $product );
+        $fields = $this->get_translated_fields_for_product( $product );
 	    $rules = array();
         foreach ( $fields['fields'] as $field ) {
             if ( isset( $field['logic'] ) && $field['logic'] == '1' && isset( $field['logic_operator'] ) && isset( $field['logic_rules'] ) ) {
@@ -342,7 +356,7 @@ class FPF_Product {
 	 * @return array
 	 */
     public function create_fields_for_product( $product, $hook ) {
-        $fields = $this->get_fields_for_product( $product, $hook );
+        $fields = $this->get_translated_fields_for_product( $product, $hook );
         foreach ( $fields['fields'] as $field ) {
             $fields['display_fields'][] = $this->create_field( $field, $product );
         }
@@ -426,8 +440,8 @@ class FPF_Product {
     public function create_field( array $field, WC_Product $product ) {
         $args = array(
             'type'          => $field['type'],
-            'label'         => wpdesk__( $field['title'], 'flexible-product-fields' ),
-            'placeholder'   => isset( $field['placeholder'] ) && $field['placeholder'] != '' ? wpdesk__( $field['placeholder'], 'flexible-product-fields' ) : '',
+            'label'         => $field['title'],
+            'placeholder'   => isset( $field['placeholder'] ) && $field['placeholder'] != '' ? $field['placeholder'] : '',
             'class'         => isset( $field['css_class'] ) ? array( $field['css_class'] ) : array( '' ),
         );
         $key = $field['id'];
@@ -450,7 +464,7 @@ class FPF_Product {
             $options = array();
             if ( is_array( $field['options'] ) ) {
                 foreach ( $field['options'] as $option ) {
-                    $options[$option['value']] = wpdesk__( $option['label'], 'flexible-product-fields' );
+                    $options[$option['value']] = $option['label'];
 	                if ( $field_type['has_price_in_options'] ) {
                         if ( isset( $option['price_type'] ) && $option['price_type'] != '' && isset( $option['price'] ) && $option['price'] != '' ) {
 	                        $price                       = $this->product_price->calculate_price( floatval( $option['price'] ), $option['price_type'], $product );
@@ -501,8 +515,7 @@ class FPF_Product {
             	'heading',
 	            'fields',
 	            array(
-	            	'title' => wpdesk__( $field['title'],
-			            'flexible-product-fields' ),
+	            	'title' => $field['title'],
 		            'type' => $field['type'],
 		            'args' => $args,
 		            'key' => $key,
@@ -536,6 +549,29 @@ class FPF_Product {
     }
 
 	/**
+     * Translate fields titles and labels.
+     *
+	 * @param array $fields
+	 *
+	 * @return array
+	 */
+    private function translate_fields_titles_and_labels( array $fields ) {
+	    foreach ( $fields['fields'] as $key => $field ) {
+	        $field['title'] = wpdesk__( $field['title'], 'flexible-product-fields' );
+	        if ( isset( $field['placeholder'] ) ) {
+		        $field['placeholder'] = wpdesk__( $field['placeholder'], 'flexible-product-fields' );
+	        }
+		    if ( $field['has_options'] ) {
+			    foreach ( $field['options'] as $option_key => $option ) {
+				    $field['options'][ $option_key ]['label'] = wpdesk__( $option['label'], 'flexible-product-fields' );
+			    }
+		    }
+		    $fields['fields'][ $key ] = $field;
+        }
+        return $fields;
+    }
+
+	/**
 	 * Fired by woocommerce_before_add_to_cart_button hook.
 	 */
     public function woocommerce_before_add_to_cart_button() {
@@ -551,7 +587,7 @@ class FPF_Product {
         }
         $this->show_fields( 'woocommerce_before_add_to_cart_button' );
         echo $this->_plugin->load_template( 'display', 'totals', array() );
-        $fields = $this->get_fields_for_product( $product );
+        $fields = $this->translate_fields_titles_and_labels( $this->get_translated_fields_for_product( $product ) );
         foreach ( $fields['fields'] as $key => $field ) {
             $fields['fields'][$key]['price_value'] = 0;
             if ( !isset( $field['price_type'] ) ) {

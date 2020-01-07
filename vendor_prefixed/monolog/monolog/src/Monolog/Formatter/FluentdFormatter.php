@@ -10,6 +10,7 @@
  */
 namespace VendorFPF\Monolog\Formatter;
 
+use VendorFPF\Monolog\Utils;
 /**
  * Class FluentdFormatter
  *
@@ -59,7 +60,7 @@ class FluentdFormatter implements \VendorFPF\Monolog\Formatter\FormatterInterfac
             $message['level'] = $record['level'];
             $message['level_name'] = $record['level_name'];
         }
-        return \json_encode(array($tag, $record['datetime']->getTimestamp(), $message));
+        return \VendorFPF\Monolog\Utils::jsonEncode(array($tag, $record['datetime']->getTimestamp(), $message));
     }
     public function formatBatch(array $records)
     {

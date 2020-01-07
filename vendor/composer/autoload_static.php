@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit759a3a588df3a8d7896e8ac8d27173d6
+class ComposerStaticInitfc42667588c1d79a0225ebefc4720468
 {
     public static $prefixLengthsPsr4 = array (
         'P' => 
@@ -149,6 +149,7 @@ class ComposerStaticInit759a3a588df3a8d7896e8ac8d27173d6
         'VendorFPF\\WPDesk\\Composer\\Codeception\\Commands\\SedTrait' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-codeception/src/WPDesk/Composer/Commands/SedTrait.php',
         'VendorFPF\\WPDesk\\Composer\\Codeception\\Plugin' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-codeception/src/WPDesk/Composer/Plugin.php',
         'VendorFPF\\WPDesk\\Helper\\Debug\\LibraryDebug' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/Debug/LibraryDebug.php',
+        'VendorFPF\\WPDesk\\Helper\\HelperRemoveInfo' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/HelperRemoveNotice.php',
         'VendorFPF\\WPDesk\\Helper\\HelperRemover' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/HelperRemover.php',
         'VendorFPF\\WPDesk\\Helper\\Integration\\LicenseIntegration' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/Integration/LicenseIntegration.php',
         'VendorFPF\\WPDesk\\Helper\\Integration\\LogsIntegration' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/Integration/LogsIntegration.php',
@@ -166,6 +167,7 @@ class ComposerStaticInit759a3a588df3a8d7896e8ac8d27173d6
         'VendorFPF\\WPDesk\\License\\Page\\License\\Action\\LicenseDeactivation' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/License/Action/LicenseDeactivation.php',
         'VendorFPF\\WPDesk\\License\\Page\\License\\Action\\Nothing' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/License/Action/Nothing.php',
         'VendorFPF\\WPDesk\\License\\PluginRegistrator' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-license/src/PluginRegistrator.php',
+        'VendorFPF\\WPDesk\\License\\ServerAddressRepository' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ServerAddressRepository.php',
         'VendorFPF\\WPDesk\\Logger\\BasicLoggerFactory' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-logs/src/BasicLoggerFactory.php',
         'VendorFPF\\WPDesk\\Logger\\LoggerFacade' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-logs/src/LoggerFacade.php',
         'VendorFPF\\WPDesk\\Logger\\LoggerFactory' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-logs/src/LoggerFactory.php',
@@ -202,7 +204,6 @@ class ComposerStaticInit759a3a588df3a8d7896e8ac8d27173d6
         'VendorFPF\\WPDesk\\PluginBuilder\\Storage\\StaticStorage' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-builder/src/Storage/StaticStorage.php',
         'VendorFPF\\WPDesk\\PluginBuilder\\Storage\\StorageFactory' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-builder/src/Storage/StorageFactory.php',
         'VendorFPF\\WPDesk\\PluginBuilder\\Storage\\WordpressFilterStorage' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-builder/src/Storage/WordpressFilterStorage.php',
-        'VendorFPF\\WPDesk\\Plugin\\Flow\\Initialization\\ActivationTrait' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-plugin-flow/src/Initialization/ActivationTrait.php',
         'VendorFPF\\WPDesk\\Plugin\\Flow\\Initialization\\BuilderTrait' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-plugin-flow/src/Initialization/BuilderTrait.php',
         'VendorFPF\\WPDesk\\Plugin\\Flow\\Initialization\\InitializationFactory' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-plugin-flow/src/Initialization/InitializationFactory.php',
         'VendorFPF\\WPDesk\\Plugin\\Flow\\Initialization\\InitializationStrategy' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-plugin-flow/src/Initialization/InitializationStrategy.php',
@@ -271,9 +272,9 @@ class ComposerStaticInit759a3a588df3a8d7896e8ac8d27173d6
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit759a3a588df3a8d7896e8ac8d27173d6::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit759a3a588df3a8d7896e8ac8d27173d6::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit759a3a588df3a8d7896e8ac8d27173d6::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitfc42667588c1d79a0225ebefc4720468::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitfc42667588c1d79a0225ebefc4720468::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitfc42667588c1d79a0225ebefc4720468::$classMap;
 
         }, null, ClassLoader::class);
     }

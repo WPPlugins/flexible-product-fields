@@ -12,6 +12,7 @@ namespace VendorFPF\Monolog\Handler;
 
 use VendorFPF\Monolog\Formatter\FormatterInterface;
 use VendorFPF\Monolog\Logger;
+use VendorFPF\Monolog\Utils;
 use VendorFPF\Monolog\Handler\Slack\SlackRecord;
 /**
  * Sends notifications through Slack API
@@ -94,7 +95,7 @@ class SlackHandler extends \VendorFPF\Monolog\Handler\SocketHandler
         $dataArray = $this->slackRecord->getSlackData($record);
         $dataArray['token'] = $this->token;
         if (!empty($dataArray['attachments'])) {
-            $dataArray['attachments'] = \json_encode($dataArray['attachments']);
+            $dataArray['attachments'] = \VendorFPF\Monolog\Utils::jsonEncode($dataArray['attachments']);
         }
         return $dataArray;
     }

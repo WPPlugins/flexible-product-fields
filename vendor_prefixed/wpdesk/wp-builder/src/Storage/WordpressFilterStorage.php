@@ -17,7 +17,7 @@ class WordpressFilterStorage implements \VendorFPF\WPDesk\PluginBuilder\Storage\
      */
     public function add_to_storage($class, $object)
     {
-        \add_filter(self::STORAGE_FILTER_NAME, function ($plugins) use($class, $object) {
+        \add_filter(self::STORAGE_FILTER_NAME, static function ($plugins) use($class, $object) {
             if (isset($plugins[$class])) {
                 throw new \VendorFPF\WPDesk\PluginBuilder\Storage\Exception\ClassAlreadyExists("Class {$class} already exists");
             }

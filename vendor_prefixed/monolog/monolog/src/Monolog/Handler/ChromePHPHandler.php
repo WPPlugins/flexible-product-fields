@@ -12,6 +12,7 @@ namespace VendorFPF\Monolog\Handler;
 
 use VendorFPF\Monolog\Formatter\ChromePHPFormatter;
 use VendorFPF\Monolog\Logger;
+use VendorFPF\Monolog\Utils;
 /**
  * Handler sending logs to the ChromePHP extension (http://www.chromephp.com/)
  *
@@ -110,13 +111,13 @@ class ChromePHPHandler extends \VendorFPF\Monolog\Handler\AbstractProcessingHand
             }
             self::$json['request_uri'] = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
         }
-        $json = @\json_encode(self::$json);
+        $json = \VendorFPF\Monolog\Utils::jsonEncode(self::$json, null, \true);
         $data = \base64_encode(\utf8_encode($json));
         if (\strlen($data) > 3 * 1024) {
             self::$overflowed = \true;
             $record = array('message' => 'Incomplete logs, chrome header size limit reached', 'context' => array(), 'level' => \VendorFPF\Monolog\Logger::WARNING, 'level_name' => \VendorFPF\Monolog\Logger::getLevelName(\VendorFPF\Monolog\Logger::WARNING), 'channel' => 'monolog', 'datetime' => new \DateTime(), 'extra' => array());
             self::$json['rows'][\count(self::$json['rows']) - 1] = $this->getFormatter()->format($record);
-            $json = @\json_encode(self::$json);
+            $json = \VendorFPF\Monolog\Utils::jsonEncode(self::$json, null, \true);
             $data = \base64_encode(\utf8_encode($json));
         }
         if (\trim($data) !== '') {

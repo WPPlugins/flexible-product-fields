@@ -25,7 +25,7 @@ class WPDesk_Basic_Requirement_Checker_Factory
      */
     public function create_requirement_checker($plugin_file, $plugin_name, $text_domain = null)
     {
-        return new \VendorFPF\WPDesk_Basic_Requirement_Checker($plugin_file, $plugin_name, $this->initialize_translations($text_domain), null, null);
+        return new \VendorFPF\WPDesk_Basic_Requirement_Checker($plugin_file, $plugin_name, $text_domain, null, null);
     }
     /**
      * Creates a requirement checker according to given requirements array info.
@@ -39,11 +39,13 @@ class WPDesk_Basic_Requirement_Checker_Factory
      */
     public function create_from_requirement_array($plugin_file, $plugin_name, $requirements, $text_domain = null)
     {
-        $requirements_checker = new \VendorFPF\WPDesk_Basic_Requirement_Checker_With_Update_Disable($plugin_file, $plugin_name, $this->initialize_translations($text_domain), $requirements['php'], $requirements['wp']);
+        $requirements_checker = new \VendorFPF\WPDesk_Basic_Requirement_Checker_With_Update_Disable($plugin_file, $plugin_name, $text_domain, $requirements['php'], $requirements['wp']);
         if (isset($requirements['plugins'])) {
             foreach ($requirements['plugins'] as $requirement) {
-                $requirements_checker->add_plugin_require($requirement['name'], $requirement['nice_name']);
+                $version = isset($requirement['version']) ? $requirement['version'] : null;
+                $requirements_checker->add_plugin_require($requirement['name'], $requirement['nice_name'], $version);
             }
+            $requirements_checker->transient_delete_on_plugin_version_changed();
         }
         if (isset($requirements['repo_plugins'])) {
             foreach ($requirements['repo_plugins'] as $requirement) {
@@ -56,30 +58,5 @@ class WPDesk_Basic_Requirement_Checker_Factory
             }
         }
         return $requirements_checker;
-    }
-    /**
-     * Tries to initialize translations for requirement checker. If not given then default library translation is used.
-     *
-     * @param string|null $text_domain
-     *
-     * @return string
-     */
-    private function initialize_translations($text_domain = null)
-    {
-        if ($text_domain === null) {
-            $text_domain = self::LIBRARY_TEXT_DOMAIN;
-            if (\function_exists('determine_locale')) {
-                $locale = \determine_locale();
-            } else {
-                // before WP 5.0 compatibility
-                $locale = \get_locale();
-            }
-            $locale = \apply_filters('plugin_locale', $locale, self::LIBRARY_TEXT_DOMAIN);
-            $lang_mo_file = __DIR__ . '/../lang/' . self::LIBRARY_TEXT_DOMAIN . '-' . $locale . '.mo';
-            if (\file_exists($lang_mo_file)) {
-                \load_textdomain(self::LIBRARY_TEXT_DOMAIN, $lang_mo_file);
-            }
-        }
-        return $text_domain;
     }
 }

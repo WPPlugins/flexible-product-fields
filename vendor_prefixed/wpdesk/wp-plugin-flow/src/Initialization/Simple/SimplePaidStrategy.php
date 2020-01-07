@@ -22,7 +22,6 @@ class SimplePaidStrategy implements \VendorFPF\WPDesk\Plugin\Flow\Initialization
     use HelperInstanceAsFilterTrait;
     use TrackerInstanceAsFilterTrait;
     use BuilderTrait;
-    use ActivationTrait;
     /** @var \WPDesk_Plugin_Info */
     private $plugin_info;
     /** @var SlimPlugin */
@@ -42,7 +41,6 @@ class SimplePaidStrategy implements \VendorFPF\WPDesk\Plugin\Flow\Initialization
     {
         $this->plugin = $this->build_plugin($plugin_info);
         $this->init_register_hooks($plugin_info, $this->plugin);
-        $this->add_activation_hook($plugin_info->get_plugin_file_name());
     }
     /**
      * Run task that integrates plugin with other dependencies. Can be run in plugins_loaded.

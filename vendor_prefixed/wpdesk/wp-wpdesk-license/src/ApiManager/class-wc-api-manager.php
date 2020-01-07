@@ -42,7 +42,7 @@ if (!\class_exists('VendorFPF\\WPDesk_API_Manager_With_Update_Flag')) {
          * http://markjaquith.wordpress.com/2011/10/06/translating-wordpress-plugins-and-themes-dont-get-clever/
          * http://ottopress.com/2012/internationalization-youre-probably-doing-it-wrong/
          */
-        public $text_domain = 'wpdesk-helper';
+        public $text_domain = 'wp-wpdesk-license';
         /**
          * @var string
          */
@@ -206,7 +206,7 @@ if (!\class_exists('VendorFPF\\WPDesk_API_Manager_With_Update_Flag')) {
         {
             \add_action('in_plugin_update_message-' . $this->plugin_name, function (array $plugin_data, \stdClass $response) {
                 if (isset($response, $response->package) && empty($response->package)) {
-                    echo \sprintf(\__(" <a target='_blank' href='%s'>Enter a valid subscription key for automatic updates.</a>,", 'wpdesk-helper'), \admin_url('admin.php?page=wpdesk-licenses'));
+                    echo \sprintf(\__(" <a target='_blank' href='%s'>Enter a valid subscription key for automatic updates.</a>", 'wp-wpdesk-license'), \admin_url('admin.php?page=wpdesk-licenses'));
                 }
             }, 10, 2);
         }

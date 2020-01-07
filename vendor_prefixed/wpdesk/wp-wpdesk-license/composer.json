@@ -29,6 +29,13 @@
         }
     },
     "autoload-dev": {},
+    "extra": {
+        "text-domain": "wp-wpdesk-license",
+        "translations-folder": "lang",
+        "po-files": {
+            "pl_PL": "wp-wpdesk-license-pl_PL.po"
+        }
+    },
     "scripts": {
         "phpunit-unit": "phpunit --configuration phpunit-unit.xml --coverage-text --colors=never",
         "phpunit-unit-fast": "phpunit --configuration phpunit-unit.xml --no-coverage",
