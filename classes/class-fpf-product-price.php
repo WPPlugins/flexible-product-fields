@@ -65,9 +65,36 @@ class FPF_Product_Price {
 		}
 
 		$price = round( $price, wc_get_price_decimals() );
+
+		$price = $this->multicurrency_calculate_price( $price );
+
+		/**
+		 * Can modify calculated price.
+		 *
+		 * @param float      $price Calculated price.
+		 * @param WC_Product $product Processed product.
+		 *
+		 * @return float
+		 */
+		$price = apply_filters( 'flexible_product_fields_calculate_price', $price, $product );
+
 		$price = $sign * $price;
 
 		return $price;
+	}
+
+	/**
+	 * Pass calculated price to multi currency plugins.
+	 * Returns converted value for changed currency (if changed).
+	 * Currently supported multi currency plugins:
+	 *   - WPML
+	 *
+	 * @param float $price .
+	 *
+	 * @return float
+	 */
+	private function multicurrency_calculate_price( $price ) {
+		return apply_filters( 'wcml_raw_price_amount', $price );
 	}
 
 	/**
