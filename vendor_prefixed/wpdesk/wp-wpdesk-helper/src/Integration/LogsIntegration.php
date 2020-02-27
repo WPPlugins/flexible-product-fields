@@ -33,8 +33,8 @@ class LogsIntegration implements \VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable
     }
     private function handle_page_settings_logs_section()
     {
-        \add_settings_section('wpdesk_helper_debug', \__('Debug', 'wpdesk-helper-textdomain'), null, $this->settings_page->get_page_name());
-        \add_settings_field(self::DEBUG_LOG_SETTING_KEY, \__('WP Desk Debug Log', 'wpdesk-helper-textdomain'), function () {
+        \add_settings_section('wpdesk_helper_debug', \__('Debug', 'flexible-product-fields'), null, $this->settings_page->get_page_name());
+        \add_settings_field(self::DEBUG_LOG_SETTING_KEY, \__('WP Desk Debug Log', 'flexible-product-fields'), function () {
             $this->handle_render_page_settings_log_section();
         }, $this->settings_page->get_page_name(), 'wpdesk_helper_debug');
     }
@@ -57,11 +57,11 @@ class LogsIntegration implements \VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable
         <label for="wpdesk_helper_options[<?php 
         echo self::DEBUG_LOG_SETTING_KEY;
         ?>]"><?php 
-        \_e('Enable', 'wpdesk-helper-textdomain');
+        \_e('Enable', 'flexible-product-fields');
         ?></label>
         <p class="description" id="admin-email-description">
 			<?php 
-        echo \sprintf(\__('Writes error log to %s.', 'wpdesk-helper-textdomain'), '<a target="_blank" href="' . \content_url('uploads/wpdesk-logs/wpdesk_debug.log') . '">' . \content_url('uploads/wpdesk-logs/wpdesk_debug.log') . '</a>');
+        echo \sprintf(\__('Writes error log to %s.', 'flexible-product-fields'), '<a target="_blank" href="' . \content_url('uploads/wpdesk-logs/wpdesk_debug.log') . '">' . \content_url('uploads/wpdesk-logs/wpdesk_debug.log') . '</a>');
         ?>
         </p>
 		<?php 
@@ -89,7 +89,7 @@ class LogsIntegration implements \VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable
             if (\apply_filters('wpdesk_helper_show_log_notices_library', \true)) {
                 new \VendorFPF\WPDesk\Notice\Notice(\sprintf(
                     // Translators: link.
-                    \__('WP Desk Debug Log is enabled. %1$sPlease disable it after testing%2$s.', 'wpdesk-helper-textdomain'),
+                    \__('WP Desk Debug Log is enabled. %1$sPlease disable it after testing%2$s.', 'flexible-product-fields'),
                     '<a href="' . \admin_url('admin.php?page=wpdesk-helper-settings') . '">',
                     '</a>'
                 ), \VendorFPF\WPDesk\Notice\Notice::NOTICE_TYPE_INFO);

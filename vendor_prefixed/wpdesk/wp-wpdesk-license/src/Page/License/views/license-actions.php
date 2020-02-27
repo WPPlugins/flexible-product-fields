@@ -11,7 +11,7 @@ if (!\defined('ABSPATH')) {
     <table class="wpdesk_helper_key_table">
         <tr>
             <td><?php 
-\_e('Key:', 'wp-wpdesk-license');
+\_e('Key:', 'flexible-product-fields');
 ?></td>
             <td><input class="wpdesk_helper_input" name="api_key" type="text"
                        value="<?php 
@@ -22,7 +22,7 @@ echo $disabled;
         </tr>
         <tr>
             <td><?php 
-\_e('Email:', 'wp-wpdesk-license');
+\_e('Email:', 'flexible-product-fields');
 ?></td>
             <td><input class="wpdesk_helper_input" name="activation_email" type="email"
                        value="<?php 
@@ -38,13 +38,13 @@ echo $disabled;
 if ($activation_status == 'Deactivated') {
     ?>
                     <button class="wpdesk_helper_button button button-primary"><?php 
-    \_e('Activate', 'wp-wpdesk-license');
+    \_e('Activate', 'flexible-product-fields');
     ?></button>
 				<?php 
 } else {
     ?>
                     <button class="wpdesk_helper_button button"><?php 
-    \_e('Deactivate', 'wp-wpdesk-license');
+    \_e('Deactivate', 'flexible-product-fields');
     ?></button>
 				<?php 
 }

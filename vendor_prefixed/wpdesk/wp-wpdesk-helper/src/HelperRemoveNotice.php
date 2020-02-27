@@ -40,7 +40,7 @@ class HelperRemoveInfo
         if (\function_exists('wp_nonce_url') && \function_exists('wp_create_nonce')) {
             $remove_url = \wp_nonce_url($remove_url, 'deactivate-plugin_' . $this->plugin_file);
         }
-        new \VendorFPF\WPDesk\Notice\Notice(\sprintf(\__('We recommend to <a href="%s">deactivate and remove</a> the "WP Desk Helper" plugin as it is no longer required by WP Desk plugins', 'wpdesk-helper-textdomain'), $remove_url));
+        new \VendorFPF\WPDesk\Notice\Notice(\sprintf(\__('We recommend to <a href="%s">deactivate and remove</a> the "WP Desk Helper" plugin as it is no longer required by WP Desk plugins', 'flexible-product-fields'), $remove_url));
     }
     /**
      * Show notice with remove helper info and url
@@ -53,6 +53,6 @@ class HelperRemoveInfo
         if (\function_exists('wp_nonce_url') && \function_exists('wp_create_nonce')) {
             $remove_url = \wp_nonce_url($remove_url, 'bulk-plugins');
         }
-        new \VendorFPF\WPDesk\Notice\Notice(\sprintf(\__('We recommend to <a href="%s">remove</a> the "WP Desk Helper" plugin as it is no longer required by WP Desk plugins', 'wpdesk-helper-textdomain'), $remove_url));
+        new \VendorFPF\WPDesk\Notice\Notice(\sprintf(\__('We recommend to <a href="%s">remove</a> the "WP Desk Helper" plugin as it is no longer required by WP Desk plugins', 'flexible-product-fields'), $remove_url));
     }
 }

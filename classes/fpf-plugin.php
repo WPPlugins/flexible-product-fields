@@ -1,5 +1,13 @@
 <?php
+/**
+ * Plugin.
+ *
+ * @package Flexible Product Fields
+ */
 
+/**
+ * Plugin.
+ */
 class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plugin\AbstractPlugin implements VendorFPF\WPDesk\PluginBuilder\Plugin\HookableCollection {
 
 	use VendorFPF\WPDesk\PluginBuilder\Plugin\HookableParent;
@@ -10,7 +18,7 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 	 *
 	 * @var string
 	 */
-	private $scripts_version = FLEXIBLE_PRODUCT_FIELDS_VERSION . '.47';
+	private $scripts_version = FLEXIBLE_PRODUCT_FIELDS_VERSION . '.50';
 
 	/**
 	 * FPF product fields.
@@ -342,7 +350,7 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 	public function script_loader_tag( $tag, $handle, $src ) {
 		if ( 'fpf_admin' === $handle ) {
 			$tag = str_replace( "<script type='text/javascript'", "<script type='text/babel'", $tag );
-			$tag = str_replace( "<script src=", "<script type='text/babel' src=", $tag );
+			$tag = str_replace( "<script src=", "<script type='text/babel' src=", $tag ); // phpcs:ignore
 		}
 
 		return $tag;
@@ -369,7 +377,7 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 		);
 
 		if ( ! wpdesk_is_plugin_active( 'flexible-product-fields-pro/flexible-product-fields-pro.php' ) ) {
-			$plugin_links[] = '<a href="' . $pro_link . '?utm_source=' . $utm_source . '&utm_medium=' . $utm_medium . '&utm_campaign=upgrade-quick-link" target="_blank" style="color:#d64e07;font-weight:bold;">' . __( 'Upgrade', 'flexible-shipping' ) . '</a>';
+			$plugin_links[] = '<a href="' . $pro_link . '?utm_source=' . $utm_source . '&utm_medium=' . $utm_medium . '&utm_campaign=upgrade-quick-link" target="_blank" style="color:#d64e07;font-weight:bold;">' . __( 'Upgrade', 'flexible-product-fields' ) . '</a>';
 		}
 
 		return array_merge( $plugin_links, $links );

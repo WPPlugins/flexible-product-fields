@@ -13,7 +13,7 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker_With_Update_Disa
  */
 class WPDesk_Basic_Requirement_Checker_Factory
 {
-    const LIBRARY_TEXT_DOMAIN = 'wp-basic-requirements';
+    const LIBRARY_TEXT_DOMAIN = 'flexible-product-fields';
     /**
      * Creates a simplest possible version of requirement checker.
      *

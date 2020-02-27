@@ -30,7 +30,7 @@ if (!\class_exists('VendorFPF\\WPDesk_API_MENU')) {
         public function add_menu()
         {
             /*
-            			add_submenu_page( 	'wp-wpdesk-license',
+            			add_submenu_page( 	'flexible-product-fields',
             								__( $this->api_manager->settings_menu_title, $this->api_manager->text_domain ),
             								__( $this->api_manager->settings_menu_title, $this->api_manager->text_domain ),
             								'manage_options',

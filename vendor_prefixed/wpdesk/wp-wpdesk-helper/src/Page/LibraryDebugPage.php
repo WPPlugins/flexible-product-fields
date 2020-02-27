@@ -26,7 +26,7 @@ class LibraryDebugPage implements \VendorFPF\WPDesk\PluginBuilder\Plugin\Hookabl
             if ($menu_visible) {
                 $parent_slug = 'wpdesk-helper';
             }
-            \add_submenu_page($parent_slug, \__('Library report', 'wpdesk-helper-textdomain'), \__('Library report', 'wpdesk-helper-textdomain'), 'manage_options', 'wpdesk-helper-library-report', function () {
+            \add_submenu_page($parent_slug, \__('Library report', 'flexible-product-fields'), \__('Library report', 'flexible-product-fields'), 'manage_options', 'wpdesk-helper-library-report', function () {
                 $this->handle_render_library_report_page();
             });
         }, self::PRIOTITY_LONG_AFTER_ALL_IS_LOADED);

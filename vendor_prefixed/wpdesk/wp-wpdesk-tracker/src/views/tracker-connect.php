@@ -12,10 +12,10 @@ if (!\defined('ABSPATH')) {
 
 		<p>
 			<?php 
-\printf(\__('Hey %s,', 'wpdesk-tracker'), $username);
+\printf(\__('Hey %s,', 'flexible-product-fields'), $username);
 ?><br/>
 			<?php 
-\_e('Please help us improve our plugins! If you opt-in, we will collect some non-sensitive data and usage information anonymously. If you skip this, that\'s okay! All plugins will work just fine.', 'wpdesk-tracker');
+\_e('Please help us improve our plugins! If you opt-in, we will collect some non-sensitive data and usage information anonymously. If you skip this, that\'s okay! All plugins will work just fine.', 'flexible-product-fields');
 ?>
 		</p>
 	</div>
@@ -24,19 +24,19 @@ if (!\defined('ABSPATH')) {
 		<a id="wpdesk_tracker_allow_button" href="<?php 
 echo $allow_url;
 ?>" class="button button-primary button-allow button-large"><?php 
-\_e('Allow & Continue &rarr;', 'wpdesk-tracker');
+\_e('Allow & Continue &rarr;', 'flexible-product-fields');
 ?></a>
 		<a href="<?php 
 echo $skip_url;
 ?>" class="button button-secondary"><?php 
-\_e('Skip', 'wpdesk-tracker');
+\_e('Skip', 'flexible-product-fields');
 ?></a>
 		<div class="clear"></div>
 	</div>
 
 	<div class="permissions">
 		<a class="trigger" href="#"><?php 
-\_e('What permissions are being granted?', 'wpdesk-tracker');
+\_e('What permissions are being granted?', 'flexible-product-fields');
 ?></a>
 
 		<div class="permissions-details">
@@ -45,10 +45,10 @@ echo $skip_url;
 		    		<i class="dashicons dashicons-admin-settings"></i>
 		    		<div>
 		    			<span><?php 
-\_e('Your Site Overview', 'wpdesk-tracker');
+\_e('Your Site Overview', 'flexible-product-fields');
 ?></span>
 		    			<p><?php 
-\_e('WP version, PHP info', 'wpdesk-tracker');
+\_e('WP version, PHP info', 'flexible-product-fields');
 ?></p>
 		    		</div>
 		    	</li>
@@ -56,10 +56,10 @@ echo $skip_url;
 		    		<i class="dashicons dashicons-admin-plugins"></i>
 		    		<div>
 		    			<span><?php 
-\_e('Plugin Usage', 'wpdesk-tracker');
+\_e('Plugin Usage', 'flexible-product-fields');
 ?></span>
 		    			<p><?php 
-\_e('Current settings and usage information of WP Desk plugins', 'wpdesk-tracker');
+\_e('Current settings and usage information of WP Desk plugins', 'flexible-product-fields');
 ?></p>
 		    		</div>
 		    	</li>
@@ -67,10 +67,10 @@ echo $skip_url;
 		    		<i class="dashicons dashicons-store"></i>
 		    		<div>
 		    			<span><?php 
-\_e('Your Store Overview', 'wpdesk-tracker');
+\_e('Your Store Overview', 'flexible-product-fields');
 ?></span>
 		    			<p><?php 
-\_e('Anonymized and non-sensitive store usage information', 'wpdesk-tracker');
+\_e('Anonymized and non-sensitive store usage information', 'flexible-product-fields');
 ?></p>
 		    		</div>
 		    	</li>
@@ -80,7 +80,7 @@ echo $skip_url;
                 <a href="<?php 
 echo $terms_url;
 ?>" target="_blank"><?php 
-\_e('Find out more &raquo;', 'wpdesk-tracker');
+\_e('Find out more &raquo;', 'flexible-product-fields');
 ?></a>
             </div>
 		</div>

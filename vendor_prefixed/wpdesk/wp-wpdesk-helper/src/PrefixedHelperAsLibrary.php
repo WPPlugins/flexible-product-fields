@@ -19,7 +19,7 @@ use VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable;
  */
 class PrefixedHelperAsLibrary implements \VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable
 {
-    const LIBRARY_TEXT_DOMAIN = 'wpdesk-helper-textdomain';
+    const LIBRARY_TEXT_DOMAIN = 'flexible-product-fields';
     const MAIN_WPDESK_MENU_POSITION = 99.99941337;
     const PRIORITY_AFTER_WPDESK_MENU_REMOVAL = 15;
     const PRIORITY_AFTER_ALL = 200;

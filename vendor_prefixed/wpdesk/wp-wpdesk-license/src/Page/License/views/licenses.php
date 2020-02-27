@@ -24,7 +24,7 @@ if (!\defined('ABSPATH')) {
 ?>
 
     <h1><?php 
-\_e('WP Desk Subscriptions', 'wp-wpdesk-license');
+\_e('WP Desk Subscriptions', 'flexible-product-fields');
 ?></h1>
 
     <p class="mb0">
@@ -34,7 +34,7 @@ if (\get_locale() === 'pl_PL') {
 } else {
     $url = 'https://www.wpdesk.net/my-account/';
 }
-$link = \sprintf(\__('Get your subscription keys <a href="%s" target="_blank">here</a>. You can activate/deactivate API keys <strong>unlimited times on different domains</strong> as long as you have an active subscription.', 'wp-wpdesk-license'), \esc_url($url));
+$link = \sprintf(\__('Get your subscription keys <a href="%s" target="_blank">here</a>. You can activate/deactivate API keys <strong>unlimited times on different domains</strong> as long as you have an active subscription.', 'flexible-product-fields'), \esc_url($url));
 echo $link;
 ?>
     </p>

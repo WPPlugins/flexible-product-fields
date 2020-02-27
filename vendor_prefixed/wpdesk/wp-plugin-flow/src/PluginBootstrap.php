@@ -11,7 +11,7 @@ use VendorFPF\WPDesk\Plugin\Flow\Initialization\InitializationFactory;
  */
 final class PluginBootstrap
 {
-    const LIBRARY_TEXT_DOMAIN = 'wp-plugin-flow';
+    const LIBRARY_TEXT_DOMAIN = 'flexible-product-fields';
     const PRIORITY_BEFORE_SHARED_CLASS_LOADER = -40;
     /** @var string */
     private $plugin_version;

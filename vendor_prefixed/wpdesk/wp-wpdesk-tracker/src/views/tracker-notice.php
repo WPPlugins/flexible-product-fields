@@ -10,20 +10,20 @@ if (!\defined('ABSPATH')) {
 <div id="wpdesk_tracker_notice" class="updated notice wpdesk_tracker_notice is-dismissible">
     <p>
         <?php 
-\printf(\__('Hey %s,', 'wpdesk-tracker'), $username);
+\printf(\__('Hey %s,', 'flexible-product-fields'), $username);
 ?><br/>
         <?php 
-\_e('We need your help to improve <strong>WP Desk plugins</strong>, so they are more useful for you and the rest of <strong>30,000+ users</strong>. By collecting data on how you use our plugins, you will help us a lot. We will not collect any sensitive data, so you can feel safe.', 'wpdesk-tracker');
+\_e('We need your help to improve <strong>WP Desk plugins</strong>, so they are more useful for you and the rest of <strong>30,000+ users</strong>. By collecting data on how you use our plugins, you will help us a lot. We will not collect any sensitive data, so you can feel safe.', 'flexible-product-fields');
 ?>
         <a href="<?php 
 echo $terms_url;
 ?>" target="_blank"><?php 
-\_e('Find out more &raquo;', 'wpdesk-tracker');
+\_e('Find out more &raquo;', 'flexible-product-fields');
 ?></a>
     </p>
     <p>
         <button id="wpdesk_tracker_allow_button_notice" class="button button-primary"><?php 
-\_e('Allow', 'wpdesk-tracker');
+\_e('Allow', 'flexible-product-fields');
 ?></button>
     </p>
 </div>

@@ -11,6 +11,7 @@ jQuery(document).ready(function() {
                     precision 	: fpf_product.currency_format_num_decimals,
                     format		: fpf_product.currency_format
                 } );
+                val.price_display = val.price_value;
                 var selector = '#'+val.id+'_price';
                 jQuery(selector).html('(' + price_display + ')');
             }
@@ -25,6 +26,7 @@ jQuery(document).ready(function() {
                             precision 	: fpf_product.currency_format_num_decimals,
                             format		: fpf_product.currency_format
                         } );
+                        val_option.price_display = val_option.price_value;
                         if ( val.type == 'select' ) {
                             var option_selector = '#' + val.id + ' option[value="'+val_option.value+'"]';
                             jQuery(option_selector).text( val_option.label + ' (' + price_display + ')' );

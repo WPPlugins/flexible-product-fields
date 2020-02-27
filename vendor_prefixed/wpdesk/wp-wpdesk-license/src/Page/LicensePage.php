@@ -38,7 +38,7 @@ class LicensePage implements \VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable
      */
     public function handle_add_page_submenu_item()
     {
-        \add_submenu_page('wpdesk-helper', \__('Subscriptions', 'wp-wpdesk-license'), \__('Subscriptions', 'wp-wpdesk-license'), 'manage_options', self::PAGE_SLUG, [$this, 'handle_render_wpdesk_licenses_page']);
+        \add_submenu_page('wpdesk-helper', \__('Subscriptions', 'flexible-product-fields'), \__('Subscriptions', 'flexible-product-fields'), 'manage_options', self::PAGE_SLUG, [$this, 'handle_render_wpdesk_licenses_page']);
     }
     /**
      * Renders license page.

@@ -43,7 +43,7 @@ class SettingsPage implements \VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable
      */
     private function handle_add_settings_menu()
     {
-        \add_submenu_page('wpdesk-helper', \__('Settings', 'wpdesk-helper-textdomain'), \__('Settings', 'wpdesk-helper-textdomain'), 'manage_options', 'wpdesk-helper-settings', function () {
+        \add_submenu_page('wpdesk-helper', \__('Settings', 'flexible-product-fields'), \__('Settings', 'flexible-product-fields'), 'manage_options', 'wpdesk-helper-settings', function () {
             $this->handle_render_wpdesk_helper_settings();
         });
     }
@@ -55,7 +55,7 @@ class SettingsPage implements \VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable
         ?>
         <div class="wrap">
             <h1><?php 
-        \_e('WP Desk Helper Settings', 'wpdesk-helper-textdomain');
+        \_e('WP Desk Helper Settings', 'flexible-product-fields');
         ?></h1>
             <form method="post" action="options.php">
 				<?php 

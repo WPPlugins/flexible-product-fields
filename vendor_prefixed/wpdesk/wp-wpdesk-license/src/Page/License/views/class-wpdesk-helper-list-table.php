@@ -24,7 +24,7 @@ class WPDesk_Helper_List_Table extends \WP_List_Table
     }
     public function no_items()
     {
-        echo \wpautop(\__('No WP Desk plugins found.', 'wp-wpdesk-license'));
+        echo \wpautop(\__('No WP Desk plugins found.', 'flexible-product-fields'));
     }
     public function column_default($item, $column_name)
     {
@@ -36,7 +36,7 @@ class WPDesk_Helper_List_Table extends \WP_List_Table
     }
     public function get_columns()
     {
-        $columns = ['product_name' => \__('Plugin', 'wp-wpdesk-license'), 'product_status' => \__('Subscription Status', 'wp-wpdesk-license'), 'product_license' => \__('Subscription Data', 'wp-wpdesk-license')];
+        $columns = ['product_name' => \__('Plugin', 'flexible-product-fields'), 'product_status' => \__('Subscription Status', 'flexible-product-fields'), 'product_license' => \__('Subscription Data', 'flexible-product-fields')];
         return $columns;
     }
     public function column_plugin_data($item)
@@ -53,9 +53,9 @@ class WPDesk_Helper_List_Table extends \WP_List_Table
     }
     public function column_product_status($item)
     {
-        $status = \__('Deactivated', 'wp-wpdesk-license');
+        $status = \__('Deactivated', 'flexible-product-fields');
         if ($item['activation_status'] == 'Activated') {
-            $status = \__('Activated', 'wp-wpdesk-license');
+            $status = \__('Activated', 'flexible-product-fields');
         }
         return $status;
     }

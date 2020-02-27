@@ -8,7 +8,7 @@ if (!\defined('ABSPATH')) {
 ?>
 
 <h2><?php 
-echo \sprintf(\__('You are deactivating %s plugin.', 'wpdesk-tracker'), $plugin_name);
+echo \sprintf(\__('You are deactivating %s plugin.', 'flexible-product-fields'), $plugin_name);
 ?></h2>
 
 <div class="wpdesk_tracker_deactivate">
@@ -16,7 +16,7 @@ echo \sprintf(\__('You are deactivating %s plugin.', 'wpdesk-tracker'), $plugin_
 		<div class="panel" data-panel-id="confirm"><p></p></div>
 		<div class="panel active" data-panel-id="reasons">
 			<h4><strong><?php 
-\_e(' If you have a moment, please let us know why you are deactivating plugin (anonymous feedback):', 'wpdesk-tracker');
+\_e(' If you have a moment, please let us know why you are deactivating plugin (anonymous feedback):', 'flexible-product-fields');
 ?></strong></h4>
 			<ul id="reasons-list">
                 <li class="reason">
@@ -25,7 +25,7 @@ echo \sprintf(\__('You are deactivating %s plugin.', 'wpdesk-tracker'), $plugin_
 	            		<input type="radio" name="selected-reason" value="plugin_stopped_working">
                     </span>
                         <span><?php 
-\_e('The plugin suddenly stopped working', 'wpdesk-tracker');
+\_e('The plugin suddenly stopped working', 'flexible-product-fields');
 ?></span>
                     </label>
                 </li>
@@ -35,7 +35,7 @@ echo \sprintf(\__('You are deactivating %s plugin.', 'wpdesk-tracker'), $plugin_
 	            		<input type="radio" name="selected-reason" value="broke_my_site">
                     </span>
                         <span><?php 
-\_e('The plugin broke my site', 'wpdesk-tracker');
+\_e('The plugin broke my site', 'flexible-product-fields');
 ?></span>
                     </label>
                 </li>
@@ -45,12 +45,12 @@ echo \sprintf(\__('You are deactivating %s plugin.', 'wpdesk-tracker'), $plugin_
 		                    <input type="radio" name="selected-reason" value="found_better_plugin">
 	                    </span>
 						<span><?php 
-\_e('I found a better plugin', 'wpdesk-tracker');
+\_e('I found a better plugin', 'flexible-product-fields');
 ?></span>
 					</label>
 					<div id="found_better_plugin" class="reason-input">
 						<input type="text" name="better_plugin_name" placeholder="<?php 
-\_e('What\'s the plugin\'s name?', 'wpdesk-tracker');
+\_e('What\'s the plugin\'s name?', 'flexible-product-fields');
 ?>">
 					</div>
 				</li>
@@ -60,7 +60,7 @@ echo \sprintf(\__('You are deactivating %s plugin.', 'wpdesk-tracker'), $plugin_
 	            		<input type="radio" name="selected-reason" value="plugin_for_short_period">
                     </span>
 						<span><?php 
-\_e('I only needed the plugin for a short period', 'wpdesk-tracker');
+\_e('I only needed the plugin for a short period', 'flexible-product-fields');
 ?></span>
 					</label>
 				</li>
@@ -70,7 +70,7 @@ echo \sprintf(\__('You are deactivating %s plugin.', 'wpdesk-tracker'), $plugin_
 	            		<input type="radio" name="selected-reason" value="no_longer_need">
                     </span>
 						<span><?php 
-\_e('I no longer need the plugin', 'wpdesk-tracker');
+\_e('I no longer need the plugin', 'flexible-product-fields');
 ?></span>
 					</label>
 				</li>
@@ -80,7 +80,7 @@ echo \sprintf(\__('You are deactivating %s plugin.', 'wpdesk-tracker'), $plugin_
 	            		<input type="radio" name="selected-reason" value="temporary_deactivation">
                     </span>
 						<span><?php 
-\_e('It\'s a temporary deactivation. I\'m just debugging an issue.', 'wpdesk-tracker');
+\_e('It\'s a temporary deactivation. I\'m just debugging an issue.', 'flexible-product-fields');
 ?></span>
 					</label>
 				</li>
@@ -90,12 +90,12 @@ echo \sprintf(\__('You are deactivating %s plugin.', 'wpdesk-tracker'), $plugin_
 	            		<input type="radio" name="selected-reason" value="other">
                     </span>
 						<span><?php 
-\_e('Other', 'wpdesk-tracker');
+\_e('Other', 'flexible-product-fields');
 ?></span>
 					</label>
 					<div id="other" class="reason-input">
 						<input type="text" name="other" placeholder="<?php 
-\_e('Kindly tell us the reason so we can improve', 'wpdesk-tracker');
+\_e('Kindly tell us the reason so we can improve', 'flexible-product-fields');
 ?>">
 					</div>
 				</li>
@@ -104,10 +104,10 @@ echo \sprintf(\__('You are deactivating %s plugin.', 'wpdesk-tracker'), $plugin_
 	</div>
 	<div class="footer">
         <a href="#" class="button button-secondary button-close"><?php 
-\_e('Cancel', 'wpdesk-tracker');
+\_e('Cancel', 'flexible-product-fields');
 ?></a>
         <a href="#" class="button button-primary button-deactivate allow-deactivate"><?php 
-\_e('Skip &amp; Deactivate', 'wpdesk-tracker');
+\_e('Skip &amp; Deactivate', 'flexible-product-fields');
 ?></a>
 	</div>
 </div>
@@ -123,7 +123,7 @@ echo \sprintf(\__('You are deactivating %s plugin.', 'wpdesk-tracker'), $plugin_
             jQuery('#other').show();
         }
         jQuery('.wpdesk_tracker_deactivate .button-deactivate').html( '<?php 
-\_e('Submit &amp; Deactivate', 'wpdesk-tracker');
+\_e('Submit &amp; Deactivate', 'flexible-product-fields');
 ?>' );
 	})
 	jQuery('.button-deactivate').click(function(e){

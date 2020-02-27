@@ -129,7 +129,7 @@ class LicenseActivation implements \VendorFPF\WPDesk\License\Page\Action
      */
     private function show_unknown_error()
     {
-        \add_settings_error('api_key_check_text', 'api_key_check_error', \__('Connection failed to the Subscription Key API server. Try again later.', 'wp-wpdesk-license'), 'error');
+        \add_settings_error('api_key_check_text', 'api_key_check_error', \__('Connection failed to the Subscription Key API server. Try again later.', 'flexible-product-fields'), 'error');
     }
     /**
      * Show activation message.
@@ -138,7 +138,7 @@ class LicenseActivation implements \VendorFPF\WPDesk\License\Page\Action
      */
     private function show_activation_message(array $activate_results)
     {
-        \add_settings_error('activate_text', 'activate_msg', \__('Plugin activated. ', 'wp-wpdesk-license') . "{$activate_results['message']}.", 'updated');
+        \add_settings_error('activate_text', 'activate_msg', \__('Plugin activated. ', 'flexible-product-fields') . "{$activate_results['message']}.", 'updated');
     }
     /**
      * Activate license.
