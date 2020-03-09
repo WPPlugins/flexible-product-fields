@@ -23,28 +23,13 @@ if (!\class_exists('VendorFPF\\WPDesk_API_MENU')) {
         public function __construct($api_manager)
         {
             $this->api_manager = $api_manager;
-            \add_action('admin_menu', [$this, 'add_menu'], 100);
-            //			add_action( 'admin_init', array( $this, 'load_settings' ) );
-        }
-        // Add option page menu
-        public function add_menu()
-        {
-            /*
-            			add_submenu_page( 	'flexible-product-fields',
-            								__( $this->api_manager->settings_menu_title, $this->api_manager->text_domain ),
-            								__( $this->api_manager->settings_menu_title, $this->api_manager->text_domain ),
-            								'manage_options',
-            								$this->api_manager->activation_tab_key,
-            								array( $this, 'config_page')
-            							);
-            */
         }
         // Draw option page
         public function config_page()
         {
             $settings_tabs = [$this->api_manager->activation_tab_key => \__($this->api_manager->menu_tab_activation_title, $this->api_manager->text_domain), $this->api_manager->deactivation_tab_key => \__($this->api_manager->menu_tab_deactivation_title, $this->api_manager->text_domain)];
-            $current_tab = isset($_GET['tab']) ? $_GET['tab'] : $this->api_manager->activation_tab_key;
-            $tab = isset($_GET['tab']) ? $_GET['tab'] : $this->api_manager->activation_tab_key;
+            $current_tab = isset($_GET['tab']) ? \sanitize_key($_GET['tab']) : $this->api_manager->activation_tab_key;
+            $tab = isset($_GET['tab']) ? \sanitize_key($_GET['tab']) : $this->api_manager->activation_tab_key;
             ?>
             <div class='wrap'>
 				<?php 

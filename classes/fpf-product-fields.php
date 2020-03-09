@@ -4,7 +4,9 @@ if ( !defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 class FPF_Product_Fields {
 
-    private $plugin = null;
+	const TYPE_TEXTAREA = 'textarea';
+
+	private $plugin = null;
 
     private $local_cache = array();
 
@@ -53,7 +55,7 @@ class FPF_Product_Fields {
 
     public function get_field_types() {
         $ret = array(
-            'text' => array(
+	        'text'         => array(
                 'value'                 => 'text',
                 'label'                 => __( 'Text', 'flexible-product-fields' ),
                 'has_max_length'        => true,
@@ -67,8 +69,8 @@ class FPF_Product_Fields {
 	            'has_logic'             => false,
 	            'logic_not_available'   => true,
             ),
-	        'textarea' => array(
-                'value'                 => 'textarea',
+	        self::TYPE_TEXTAREA => array(
+                'value'                 => self::TYPE_TEXTAREA,
                 'label'                 => __( 'Textarea', 'flexible-product-fields' ),
                 'has_max_length'        => true,
                 'has_required'          => true,
@@ -81,7 +83,7 @@ class FPF_Product_Fields {
                 'has_logic'             => false,
                 'logic_not_available'   => true,
             ),
-            'select' => array(
+	        'select' => array(
 	            'value'                 => 'select',
 	            'label'                 => __( 'Select', 'flexible-product-fields' ),
 	            'has_max_length'        => false,
@@ -97,7 +99,7 @@ class FPF_Product_Fields {
 	            'has_logic'             => false,
 	            'logic_not_available'   => true,
             ),
-            'radio' => array(
+	        'radio' => array(
 	            'value'                 => 'radio',
 	            'label'                 => __( 'Radio', 'flexible-product-fields' ),
 	            'has_max_length'        => false,
@@ -113,7 +115,7 @@ class FPF_Product_Fields {
 	            'has_logic'             => false,
 	            'logic_not_available'   => true,
             ),
-            'checkbox' => array(
+	        'checkbox' => array(
 	            'value'                 => 'checkbox',
 	            'label'                 => __( 'Checkbox', 'flexible-product-fields' ),
 	            'has_max_length'        => false,
@@ -127,7 +129,7 @@ class FPF_Product_Fields {
 	            'has_logic'             => false,
 	            'logic_not_available'   => true,
             ),
-            'heading' => array(
+	        'heading' => array(
 	            'value'                 => 'heading',
 	            'label'                 => __( 'Heading', 'flexible-product-fields' ),
 	            'has_max_length'        => false,

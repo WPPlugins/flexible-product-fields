@@ -167,7 +167,11 @@ class FPF_Cart {
         $ret = false;
         $value = null;
         if ( isset( $_POST[ $field['id'] ] ) ) {
-            $value = wp_unslash( $_POST[ $field['id'] ] );
+	        if ( isset( $field['type'] ) && FPF_Product_Fields::TYPE_TEXTAREA === $field['type'] ) {
+		        $value = sanitize_textarea_field( wp_unslash( $_POST[ $field['id'] ] ) );
+	        } else {
+		        $value = sanitize_text_field( wp_unslash( $_POST[ $field['id'] ] ) );
+	        }
         }
         if ( $value == null && $field['required'] == '1' ) {
             return new WP_Error( 'error', sprintf( __( '%s is required.', 'flexible-product-fields' ), $field['title'] ) );
@@ -182,7 +186,7 @@ class FPF_Cart {
         if ( $value != null ) {
             $ret = array(
                 'name' => $field['title'],
-                'value' => sanitize_text_field($value),
+                'value' => $value,
             );
             if ( $field['type'] == 'checkbox' ) {
             	if ( !isset( $field['value'] ) ) {

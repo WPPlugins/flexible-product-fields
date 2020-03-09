@@ -120,7 +120,11 @@ class FPF_Product {
             foreach ( $fields['fields'] as $field ) {
                 $value = null;
                 if ( isset( $post_data[ $field['id'] ] ) ) {
-                    $value = wp_unslash( $post_data[ $field['id'] ] );
+                	if ( isset( $field['type'] ) && FPF_Product_Fields::TYPE_TEXTAREA === $field['type'] ) {
+		                $value = sanitize_textarea_field( $post_data[ $field['id'] ] );
+	                } else {
+		                $value = sanitize_text_field( $post_data[ $field['id'] ] );
+	                }
                 }
                 try {
                     $this->validate_field($field, $value);
@@ -448,7 +452,11 @@ class FPF_Product {
         $field_type = $this->get_field_type( $field['type'] );
         $value = '';
         if ( isset( $_POST[$field['id']] ) ) {
-            $value = wp_unslash( $_POST[ $field['id'] ] );
+	        if ( isset( $field['type'] ) && FPF_Product_Fields::TYPE_TEXTAREA === $field['type'] ) {
+		        $value = sanitize_textarea_field( wp_unslash( $_POST[ $field['id'] ] ) );
+	        } else {
+		        $value = sanitize_text_field( wp_unslash( $_POST[ $field['id'] ] ) );
+	        }
         }
         if ( $field_type['has_price'] ) {
             if ( !isset( $field['price_type'] ) ) {

@@ -160,9 +160,9 @@ if (!\class_exists('VendorFPF\\WPDesk_Tracker')) {
             }
             $type = '';
             if (isset($_REQUEST['type'])) {
-                $type = $_REQUEST['type'];
+                $type = \sanitize_key($_REQUEST['type']);
             }
-            if ($type == 'allow') {
+            if ($type === 'allow') {
                 $options = \get_option('wpdesk_helper_options', array());
                 if (!\is_array($options)) {
                     $options = array();
@@ -172,7 +172,7 @@ if (!\class_exists('VendorFPF\\WPDesk_Tracker')) {
                 $options['wpdesk_tracker_agree'] = '1';
                 \update_option('wpdesk_helper_options', $options);
             }
-            if ($type == 'dismiss') {
+            if ($type === 'dismiss') {
                 $options = \get_option('wpdesk_helper_options', array());
                 if (!\is_array($options)) {
                     $options = array();
@@ -251,7 +251,7 @@ if (!\class_exists('VendorFPF\\WPDesk_Tracker')) {
                     }
                 }
             }
-            if ($screen->id == 'plugins') {
+            if ($screen->id === 'plugins') {
                 if (isset($_GET['wpdesk_tracker_opt_out'])) {
                     $options = \get_option('wpdesk_helper_options', array());
                     if (!\is_array($options)) {
@@ -269,7 +269,7 @@ if (!\class_exists('VendorFPF\\WPDesk_Tracker')) {
             $user = \wp_get_current_user();
             $username = $user->first_name ? $user->first_name : $user->user_login;
             $allow_url = \admin_url('admin.php?page=wpdesk_tracker');
-            $allow_url = \add_query_arg('plugin', $_GET['plugin'], $allow_url);
+            $allow_url = \add_query_arg('plugin', \sanitize_text_field($_GET['plugin']), $allow_url);
             $skip_url = $allow_url;
             $allow_url = \add_query_arg('allow', '1', $allow_url);
             $skip_url = \add_query_arg('allow', '0', $skip_url);
@@ -280,14 +280,14 @@ if (!\class_exists('VendorFPF\\WPDesk_Tracker')) {
         {
             $user = \wp_get_current_user();
             $username = $user->first_name;
-            $plugin = $_GET['plugin'];
+            $plugin = \sanitize_text_field($_GET['plugin']);
             $active_plugins = \get_plugins();
             $plugin_name = $active_plugins[$plugin]['Name'];
             include 'views/tracker-deactivate.php';
         }
         public function admin_init()
         {
-            if (isset($_GET['page']) && $_GET['page'] == 'wpdesk_tracker') {
+            if (isset($_GET['page']) && $_GET['page'] === 'wpdesk_tracker') {
                 if (isset($_GET['plugin']) && isset($_GET['allow'])) {
                     $options = \get_option('wpdesk_helper_options', array());
                     if (!\is_array($options)) {
@@ -325,11 +325,11 @@ if (!\class_exists('VendorFPF\\WPDesk_Tracker')) {
         {
             $params = array();
             $params['click_action'] = 'plugin_deactivation';
-            $params['plugin'] = $_REQUEST['plugin'];
-            $params['plugin_name'] = $_REQUEST['plugin_name'];
-            $params['reason'] = $_REQUEST['reason'];
+            $params['plugin'] = \sanitize_text_field($_REQUEST['plugin']);
+            $params['plugin_name'] = \sanitize_text_field($_REQUEST['plugin_name']);
+            $params['reason'] = \sanitize_text_field($_REQUEST['reason']);
             if (!empty($_REQUEST['additional_info'])) {
-                $params['additional_info'] = $_REQUEST['additional_info'];
+                $params['additional_info'] = \sanitize_text_field($_REQUEST['additional_info']);
             }
             $this->send_payload_to_wpdesk(\apply_filters('wpdesk_tracker_deactivation_data', $params));
         }

@@ -206,14 +206,8 @@ if (!\class_exists('VendorFPF\\WPDesk_Update_API_Check')) {
                 }
                 return \false;
             }
-            $response = \unserialize(\wp_remote_retrieve_body($request));
-            /**
-             * For debugging errors from the API
-             * For errors like: unserialize(): Error at offset 0 of 170 bytes
-             * Comment out $response above first
-             */
-            // $response = wp_remote_retrieve_body( $request );
-            // print_r($response); exit;
+            $raw_response = \wp_remote_retrieve_body($request);
+            $response = @\unserialize($raw_response);
             if (\is_object($response)) {
                 if (isset($response->sections)) {
                     $response->sections['description'] = \apply_filters('the_content', isset($response->sections['description_base64']) ? \base64_decode($response->sections['description_base64']) : '');
@@ -241,6 +235,8 @@ if (!\class_exists('VendorFPF\\WPDesk_Update_API_Check')) {
             } else {
                 if (\class_exists('VendorFPF\\WPDesk_Logger_Factory')) {
                     \VendorFPF\WPDesk_Logger_Factory::log_message_backtrace('Response is not an object', \VendorFPF\WPDesk_Logger::DEBUG, \debug_backtrace());
+                } else {
+                    \error_log("Unserialize error. Please send this report to support@wpdesk.net. Request: {$request}. Raw Response: {$raw_response}");
                 }
                 return \false;
             }

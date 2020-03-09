@@ -25,8 +25,8 @@ class LicenseActivation implements \VendorFPF\WPDesk\License\Page\Action
      */
     public function execute(array $plugin)
     {
-        $activation_email = \trim($_POST['activation_email']);
-        $api_key = \trim($_POST['api_key']);
+        $activation_email = \sanitize_email(\trim($_POST['activation_email']));
+        $api_key = \sanitize_text_field(\trim($_POST['api_key']));
         $product_id = $plugin['product_id'];
         $this->plugin_data = $plugin;
         $this->activate_license($activation_email, $api_key, new \VendorFPF\WPDesk\License\ServerAddressRepository($product_id));

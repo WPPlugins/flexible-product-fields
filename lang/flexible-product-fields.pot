@@ -7,8 +7,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2020-02-27T11:24:49+00:00\n"
-"PO-Revision-Date: 2020-02-27T11:24:49+00:00\n"
+"POT-Creation-Date: 2020-03-09T15:43:11+00:00\n"
+"PO-Revision-Date: 2020-03-09T15:43:11+00:00\n"
 "Language: \n"
 "X-Poedit-Basepath: ..\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
@@ -26,15 +26,15 @@ msgstr ""
 msgid "Select options"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-cart.php:173
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-cart.php:177
 msgid "%s is required."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-cart.php:178
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-cart.php:182
 msgid "Exceeded maximum number of characters for the %s field. (max: %s)"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-cart.php:189
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-cart.php:193
 msgid "yes"
 msgstr ""
 
@@ -348,46 +348,46 @@ msgstr ""
 msgid "Percent"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:35
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:37
 msgid "Before add to cart button"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:39
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:41
 msgid "After add to cart button"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:58
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:60
 msgid "Text"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:72
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:74
 msgid "Textarea"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:86
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:88
 msgid "Select"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:102
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:104
 msgid "Radio"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:118
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:120
 msgid "Checkbox"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:132
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:134
 msgid "Heading"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:146
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:148
 msgid "Date"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:306
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:309
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:314
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:317
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:308
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:311
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:316
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:319
 msgid "Flexible Product Fields"
 msgstr ""
 
@@ -395,7 +395,7 @@ msgstr ""
 msgid "<strong>%s</strong>  is required field."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product.php:488
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product.php:496
 msgid "Required field"
 msgstr ""
 
@@ -536,49 +536,49 @@ msgstr ""
 msgid "We recommend to <a href=\"%s\">remove</a> the \"WP Desk Helper\" plugin as it is no longer required by WP Desk plugins"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:74
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:79
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:59
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:64
 msgid "Save Changes"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:92
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:77
 msgid "API Key Activation"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:93
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:78
 msgid "API Key Status"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:94
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:79
 msgid "API Subscription Key"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:95
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:80
 msgid "API Subscription email"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:98
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:83
 msgid "API Key Deactivation"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:99
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:84
 msgid "Deactivate API Key"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:164
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:149
 #: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/License/Action/LicenseActivation.php:141
 msgid "Plugin activated. "
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:169
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:154
 msgid "Connection failed to the API Key server. Try again later."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:241
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:226
 msgid "The subscription could not be deactivated. Use the Subscription Deactivation tab to manually deactivate the subscription before activating a new subscription."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:262
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:247
 #: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/License/Action/LicenseDeactivation.php:31
 msgid "Plugin subscription deactivated. "
 msgstr ""
@@ -603,51 +603,51 @@ msgstr ""
 msgid "<b>Warning!</b> You're blocking external requests which means you won't be able to get %s updates. Please add %s to %s."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:337
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:333
 msgid "The API key for %s has expired. You can reactivate or purchase a API key from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:348
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:344
 msgid "The subscription for %s is on-hold. You can reactivate the subscription from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:359
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:355
 msgid "The subscription for %s has been cancelled. You can renew the subscription from your account <a href=\"%s\" target=\"_blank\">dashboard</a>. A new API key will be emailed to you after your order has been completed."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:370
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:366
 msgid "The subscription for %s has expired. You can reactivate the subscription from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:381
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:377
 msgid "The subscription for %s has been suspended. You can reactivate the subscription from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:392
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:388
 msgid "The subscription for %s is still pending. You can check on the status of the subscription from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:403
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:399
 msgid "The subscription for %s has been placed in the trash and will be deleted soon. You can purchase a new subscription from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:414
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:410
 msgid "A subscription for %s could not be found. You can purchase a subscription from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:425
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:421
 msgid "A API key for %s could not be found. Maybe you forgot to enter a API key when setting up %s, or the key was deactivated in your account. You can reactivate or purchase a subscription key from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:436
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:432
 msgid "Download permission for %s has been revoked possibly due to a API key or subscription expiring. You can reactivate or purchase a API key from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:447
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:443
 msgid "%s has not been activated. Go to the settings page and enter the API key and subscription email to activate %s."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:458
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:454
 msgid "You changed the subscription for %s, so you will need to enter your new API Key in the settings page. The API Key should have arrived in your email inbox, if not you can get it by logging into your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
 msgstr ""
 

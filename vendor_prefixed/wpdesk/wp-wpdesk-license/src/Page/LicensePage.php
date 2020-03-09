@@ -52,7 +52,7 @@ class LicensePage implements \VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable
             $wpdesk_helper_plugins = [];
         }
         if (isset($_POST['plugin']) && $_POST['action']) {
-            $this->execute_plugin_action($_POST['plugin'], $_POST['action']);
+            $this->execute_plugin_action(\sanitize_text_field($_POST['plugin']), \sanitize_key($_POST['action']));
         }
         $plugins = $this->plugin_database->get_plugins_activation_info();
         /** @noinspection PhpUnusedLocalVariableInspection */
@@ -106,7 +106,7 @@ class LicensePage implements \VendorFPF\WPDesk\PluginBuilder\Plugin\Hookable
     public function handle_api_hide_message()
     {
         if (\wp_verify_nonce($_REQUEST['nonce'], 'wpdesk-api-ajax-notification-nonce')) {
-            if (\update_option('wpdesk_api_message_close', $_REQUEST['value'])) {
+            if (\update_option('wpdesk_api_message_close', \sanitize_key($_REQUEST['value']))) {
                 die('1');
             }
             die('0');
