@@ -91,11 +91,30 @@ class FPF_Product {
 	 *
 	 * @throws Exception
 	 */
-    private function validate_field( $field, $value ) {
+    private function validate_field_requirement( $field, $value ) {
         if ( isset( $field['required'] ) && $field['required'] == '1' && ( empty( $value ) || $value == '' ) ) {
             throw new Exception( sprintf( __( '<strong>%s</strong>  is required field.', 'flexible-product-fields' ), $field['title'] ) );
         }
     }
+
+	/**
+	 * @param array $field
+	 * @param mixed $value
+	 *
+	 * @throws Exception
+	 */
+	private function validate_field_value( $field, $value ) {
+	    if ( isset( $field['has_options'] ) && $field['has_options'] ) {
+		    $valid_values = array_map( function( $options ) {
+			        return $options['value'];
+			    },
+                $field['options']
+            );
+	        if ( ! in_array( $value, $valid_values, true ) ) {
+		        throw new Exception( sprintf( __( '%1$s has invalid value.', 'flexible-product-fields' ), sprintf( '<strong>%1$s</strong>', $field['title'] ) ) );
+            }
+        }
+	}
 
 	/**
 	 * @param bool $passed
@@ -127,8 +146,8 @@ class FPF_Product {
 	                }
                 }
                 try {
-                    $this->validate_field($field, $value);
-
+                    $this->validate_field_requirement($field, $value);
+                    $this->validate_field_value($field, $value);
                 } catch (Exception $e) {
                     $this->add_error($e->getMessage());
                     $passed = false;
