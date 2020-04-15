@@ -3,13 +3,13 @@
 	Plugin Name: Flexible Product Fields
 	Plugin URI: https://wordpress.org/plugins/flexible-product-fields/
 	Description: Allow customers to customize WooCommerce products before adding them to cart. Add fields text or textarea.
-	Version: 1.2.14
+	Version: 1.2.15
 	Author: WP Desk
 	Author URI: https://www.wpdesk.net/
 	Text Domain: flexible-product-fields
 	Domain Path: /lang/
 	Requires at least: 4.5
-	Tested up to: 5.3.2
+	Tested up to: 5.4
 	WC requires at least: 3.1.0
 	WC tested up to: 4.0.1
 	Requires PHP: 5.6
@@ -39,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 /* THESE TWO VARIABLES CAN BE CHANGED AUTOMATICALLY */
-$plugin_version           = '1.2.14';
+$plugin_version           = '1.2.15';
 $plugin_release_timestamp = '2020-03-23 12:19';
 
 

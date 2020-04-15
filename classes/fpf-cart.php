@@ -174,7 +174,7 @@ class FPF_Cart {
 	        }
         }
         if ( $value == null && $field['required'] == '1' ) {
-            return new WP_Error( 'error', sprintf( __( '%s is required.', 'flexible-product-fields' ), $field['title'] ) );
+	        throw new Exception( sprintf( __( '<strong>%s</strong>  is required field.', 'flexible-product-fields' ), $field['title'] ) );
         }
         if ( $field['type'] == 'text' || $field['type'] == 'textarea' ) {
         	if ( !empty( $field['max_length'] ) ) {

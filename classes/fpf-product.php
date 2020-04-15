@@ -86,13 +86,24 @@ class FPF_Product {
     }
 
 	/**
+     * Is field required?
+     *
+     * @param array $field .
+     *
+	 * @return bool
+	 */
+    private function is_field_required( $field ) {
+	    return isset( $field['required'] ) && is_numeric( $field['required'] ) && intval( $field['required'] ) === 1;
+    }
+
+	/**
 	 * @param array $field
 	 * @param mixed $value
 	 *
 	 * @throws Exception
 	 */
     private function validate_field_requirement( $field, $value ) {
-        if ( isset( $field['required'] ) && $field['required'] == '1' && ( empty( $value ) || $value == '' ) ) {
+        if ( $this->is_field_required( $field ) && ( empty( $value ) || $value == '' ) ) {
             throw new Exception( sprintf( __( '<strong>%s</strong>  is required field.', 'flexible-product-fields' ), $field['title'] ) );
         }
     }
@@ -104,7 +115,7 @@ class FPF_Product {
 	 * @throws Exception
 	 */
 	private function validate_field_value( $field, $value ) {
-	    if ( isset( $field['has_options'] ) && $field['has_options'] ) {
+	    if ( isset( $field['has_options'] ) && $field['has_options'] && ( $this->is_field_required( $field ) || ! empty( $value ) ) ) {
 		    $valid_values = array_map( function( $options ) {
 			        return $options['value'];
 			    },
@@ -147,7 +158,7 @@ class FPF_Product {
                 }
                 try {
                     $this->validate_field_requirement($field, $value);
-                    $this->validate_field_value($field, $value);
+                    $this->validate_field_value( $field, $value );
                 } catch (Exception $e) {
                     $this->add_error($e->getMessage());
                     $passed = false;
