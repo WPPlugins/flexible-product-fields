@@ -85,7 +85,7 @@ class CreateCodeceptionTests extends \VendorFPF\WPDesk\Composer\Codeception\Comm
     {
         $file_pattern = $testsDir . '/_support/AcceptanceTester.php';
         $pattern = "/use _generated\\\\AcceptanceTesterActions;/";
-        $replace = "use _generated\\AcceptanceTesterActions;\n" . "\n\tuse \\WPDesk\\Codeception\\Tests\\Acceptance\\Tester\\TesterWordpressActions;" . "\n\tuse \\WPDesk\\Codeception\\Tests\\Acceptance\\Tester\\WooCommerce\\TesterWooCommerceAdminSettingsGeneralTrait;" . "\n\tuse \\WPDesk\\Codeception\\Tests\\Acceptance\\Tester\\WooCommerce\\TesterWooCommerceAdminNavigationTrait;" . "\n\tuse \\WPDesk\\Codeception\\Tests\\Acceptance\\Tester\\WooCommerce\\TesterWooCommerceCheckoutTrait;";
+        $replace = "use _generated\\AcceptanceTesterActions;\n" . "\n\tuse \\WPDesk\\Codeception\\Tests\\Acceptance\\Tester\\TesterWordpressActions;" . "\n\tuse \\WPDesk\\Codeception\\Tests\\Acceptance\\Tester\\TesterWooCommerceActions;" . "\n\tuse \\WPDesk\\Codeception\\Tests\\Acceptance\\Tester\\TesterWPDeskActions;";
         $this->wpdeskSed($file_pattern, $pattern, $replace);
     }
     /**

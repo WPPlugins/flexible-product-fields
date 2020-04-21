@@ -12,7 +12,7 @@ use VendorFPF\WPDesk\Plugin\Flow\Initialization\InitializationFactory;
 final class PluginBootstrap
 {
     const LIBRARY_TEXT_DOMAIN = 'flexible-product-fields';
-    const PRIORITY_BEFORE_SHARED_CLASS_LOADER = -40;
+    const PRIORITY_BEFORE_FLOW_2_5 = -50;
     /** @var string */
     private $plugin_version;
     /** @var string */
@@ -83,7 +83,7 @@ final class PluginBootstrap
             } else {
                 $requirements_checker->render_notices();
             }
-        }, self::PRIORITY_BEFORE_SHARED_CLASS_LOADER);
+        }, self::PRIORITY_BEFORE_FLOW_2_5);
     }
     /**
      * Initialize activated_plugin action.

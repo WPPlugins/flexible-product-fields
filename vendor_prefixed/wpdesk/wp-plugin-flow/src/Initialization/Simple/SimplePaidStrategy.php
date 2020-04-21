@@ -56,13 +56,15 @@ class SimplePaidStrategy implements \VendorFPF\WPDesk\Plugin\Flow\Initialization
         }
         $this->prepare_tracker_action();
         $registrator = $this->register_plugin();
-        $this->init_helper();
-        $is_plugin_subscription_active = $registrator instanceof \VendorFPF\WPDesk\License\PluginRegistrator && $registrator->is_active();
-        if ($this->plugin instanceof \VendorFPF\WPDesk\PluginBuilder\Plugin\ActivationAware && $is_plugin_subscription_active) {
-            $this->plugin->set_active();
-        }
-        $this->store_plugin($this->plugin);
-        $this->init_plugin($this->plugin);
+        \add_action('plugins_loaded', function () use($registrator) {
+            $this->init_helper();
+            $is_plugin_subscription_active = $registrator instanceof \VendorFPF\WPDesk\License\PluginRegistrator && $registrator->is_active();
+            if ($this->plugin instanceof \VendorFPF\WPDesk\PluginBuilder\Plugin\ActivationAware && $is_plugin_subscription_active) {
+                $this->plugin->set_active();
+            }
+            $this->store_plugin($this->plugin);
+            $this->init_plugin($this->plugin);
+        }, $priority_before_flow_2_5_after_2_6 = -45);
         return $this->plugin;
     }
     /**

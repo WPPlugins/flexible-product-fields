@@ -207,7 +207,9 @@ class FPF_Post_Type {
     }
 
     public function settings_meta_box_output( $post ) {
-    	$fpf_settings = array();
+    	$fpf_settings = array(
+            'nonce' => wp_create_nonce( FPF_REST_Api_Fields::NONCE_NAME ),
+        );
 		$fpf_settings['post_title'] = array( 'value' => $post->post_title );
 		$fpf_settings['post_id'] = array( 'value' => $post->ID );
 		$fpf_settings['assign_to'] = array( 'value' => get_post_meta( $post->ID, '_assign_to', true ) );

@@ -25,7 +25,7 @@ class {{name}} extends AbstractCestForPluginActivation {
 \t * @throws \\Codeception\\Exception\\ModuleException .
 \t */
 \tpublic function _before( \$i ) {
-\t\t\$i->loginAsAdmin();
+\t\t\$i->loginAsAdministrator();
 \t\t\$i->amOnPluginsPage();
 \t\t\$i->deactivatePlugin( \$this->getPluginSlug() );
 \t\t\$i->amOnPluginsPage();
@@ -45,7 +45,7 @@ class {{name}} extends AbstractCestForPluginActivation {
 \t */
 \tpublic function pluginActivation( \$i ) {
 
-\t\t\$i->loginAsAdmin();
+\t\t\$i->loginAsAdministrator();
 
 \t\t\$i->amOnPluginsPage();
 \t\t\$i->seePluginDeactivated( \$this->getPluginSlug() );

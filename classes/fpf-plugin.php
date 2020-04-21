@@ -278,6 +278,9 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 		$this->fpf_cart           = new FPF_Cart( $this, $this->fpf_product_fields, $this->fpf_product, $this->fpf_product_price );
 		$this->fpf_post_type      = new FPF_Post_Type( $this, $this->fpf_product_fields );
 		$this->add_hookable( new FPF_Add_To_Cart_Filters( $this->fpf_product ) );
+
+		$this->add_hookable( new FPF_REST_Api_Fields() );
+
 		new FPF_Order( $this );
 	}
 

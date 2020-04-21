@@ -19,7 +19,7 @@ trait HelperInstanceAsFilterTrait
      */
     private function get_helper_version()
     {
-        return 2;
+        return 3;
     }
     /**
      * Returns filter action name for helper instance

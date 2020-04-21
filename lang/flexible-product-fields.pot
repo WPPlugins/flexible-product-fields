@@ -7,8 +7,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2020-04-15T09:19:31+00:00\n"
-"PO-Revision-Date: 2020-04-15T09:19:31+00:00\n"
+"POT-Creation-Date: 2020-04-21T09:03:20+00:00\n"
+"PO-Revision-Date: 2020-04-21T09:03:20+00:00\n"
 "Language: \n"
 "X-Poedit-Basepath: ..\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
@@ -244,24 +244,24 @@ msgstr ""
 msgid "unchecked"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:374
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:377
 #: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:157
 #: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:198
 #: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/Page/SettingsPage.php:46
 msgid "Settings"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:375
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:378
 #: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:181
 msgid "Documentation"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:376
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:379
 #: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:191
 msgid "Support"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:380
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:383
 msgid "Upgrade"
 msgstr ""
 
@@ -272,8 +272,8 @@ msgstr ""
 #: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:50
 #: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:51
 #: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:53
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:286
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:287
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:288
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:289
 msgid "Product Fields"
 msgstr ""
 
@@ -341,11 +341,11 @@ msgstr ""
 msgid "Enjoying the free version? Rate it!"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:258
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:260
 msgid "Fixed"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:259
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:261
 msgid "Percent"
 msgstr ""
 
@@ -385,10 +385,10 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:308
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:311
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:316
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:319
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:254
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:257
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:262
+#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:265
 msgid "Flexible Product Fields"
 msgstr ""
 
@@ -689,7 +689,7 @@ msgid "Subscriptions"
 msgstr ""
 
 #: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:15
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:13
+#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:19
 msgid "Hey %s,"
 msgstr ""
 

@@ -21,6 +21,15 @@ trait TrackerInstanceAsFilterTrait
         return 'wpdesk_tracker_instance';
     }
     /**
+     * Returns version of the tracker. Inc when trackker is changed and should be instantiated fist.
+     *
+     * @return int
+     */
+    private function get_tracker_version()
+    {
+        return 2;
+    }
+    /**
      * @return \WPDesk_Tracker_Interface
      */
     private function get_tracker_instance()
@@ -49,6 +58,6 @@ trait TrackerInstanceAsFilterTrait
                 \do_action('wpdesk_tracker_started', self::$tracker_instance, $this->plugin_info);
                 return self::$tracker_instance;
             }
-        });
+        }, 10 - $this->get_tracker_version());
     }
 }

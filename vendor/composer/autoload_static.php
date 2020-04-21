@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit24c6c38c168be1820801ef648de7314a
+class ComposerStaticInit6de179b41e5deb2b6008a977b855c7f1
 {
     public static $prefixLengthsPsr4 = array (
         'P' => 
@@ -29,6 +29,7 @@ class ComposerStaticInit24c6c38c168be1820801ef648de7314a
         'FPF_Product_Extendend_Info' => __DIR__ . '/../..' . '/classes/fpf-product-extended-info.php',
         'FPF_Product_Fields' => __DIR__ . '/../..' . '/classes/fpf-product-fields.php',
         'FPF_Product_Price' => __DIR__ . '/../..' . '/classes/class-fpf-product-price.php',
+        'FPF_REST_Api_Fields' => __DIR__ . '/../..' . '/classes/fpf-rest-api-fields.php',
         'Flexible_Product_Fields_Plugin' => __DIR__ . '/../..' . '/classes/fpf-plugin.php',
         'Psr\\Log\\AbstractLogger' => __DIR__ . '/..' . '/psr/log/Psr/Log/AbstractLogger.php',
         'Psr\\Log\\InvalidArgumentException' => __DIR__ . '/..' . '/psr/log/Psr/Log/InvalidArgumentException.php',
@@ -38,7 +39,7 @@ class ComposerStaticInit24c6c38c168be1820801ef648de7314a
         'Psr\\Log\\LoggerInterface' => __DIR__ . '/..' . '/psr/log/Psr/Log/LoggerInterface.php',
         'Psr\\Log\\LoggerTrait' => __DIR__ . '/..' . '/psr/log/Psr/Log/LoggerTrait.php',
         'Psr\\Log\\NullLogger' => __DIR__ . '/..' . '/psr/log/Psr/Log/NullLogger.php',
-        'Psr\\Log\\Test\\DummyTest' => __DIR__ . '/..' . '/psr/log/Psr/Log/Test/LoggerInterfaceTest.php',
+        'Psr\\Log\\Test\\DummyTest' => __DIR__ . '/..' . '/psr/log/Psr/Log/Test/DummyTest.php',
         'Psr\\Log\\Test\\LoggerInterfaceTest' => __DIR__ . '/..' . '/psr/log/Psr/Log/Test/LoggerInterfaceTest.php',
         'Psr\\Log\\Test\\TestLogger' => __DIR__ . '/..' . '/psr/log/Psr/Log/Test/TestLogger.php',
         'VendorFPF\\Monolog\\ErrorHandler' => __DIR__ . '/../..' . '/vendor_prefixed/monolog/monolog/src/Monolog/ErrorHandler.php',
@@ -272,9 +273,9 @@ class ComposerStaticInit24c6c38c168be1820801ef648de7314a
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit24c6c38c168be1820801ef648de7314a::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit24c6c38c168be1820801ef648de7314a::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit24c6c38c168be1820801ef648de7314a::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit6de179b41e5deb2b6008a977b855c7f1::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit6de179b41e5deb2b6008a977b855c7f1::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit6de179b41e5deb2b6008a977b855c7f1::$classMap;
 
         }, null, ClassLoader::class);
     }

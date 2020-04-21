@@ -166,60 +166,6 @@ class FPF_Product_Fields {
         return $field_types;
     }
 
-
-    public function handle_rest_api(  WP_REST_Request $request ) {
-        $ret = new stdClass();
-        $ret->code = 'error';
-        $ret->message = 'Invalid method.';
-        if ( $request->get_method() == 'POST' ) {
-            if ( current_user_can( 'manage_options' ) ) {
-                wp_cache_flush();
-                $json = $request->get_json_params();
-                $post_id = $json['post_id']['value'];
-                $post = get_post( $post_id );
-                if ( $post ) {
-                    $assign_to = $json['assign_to']['value'];
-                    update_post_meta( $post_id, '_assign_to', $assign_to );
-                    update_post_meta( $post_id, '_section', $json['section']['value'] );
-                    update_post_meta( $post_id, '_fields', $json['fields'] );
-                    if ( $assign_to == 'product' ) {
-                        $products = $json['products']['value'];
-                        update_post_meta($post_id, '_products', $products);
-                        delete_post_meta($post_id, '_product_id');
-                        foreach ($products as $product) {
-                            add_post_meta($post_id, '_product_id', $product['value']);
-                        }
-                    }
-                    else {
-                        delete_post_meta($post_id, '_product_id');
-                    }
-                    if ( $assign_to == 'category' ) {
-                        $categories = $json['categories']['value'];
-                        update_post_meta($post_id, '_categories', $categories);
-                        delete_post_meta($post_id, '_category_id');
-                        foreach ($categories as $category) {
-                            add_post_meta($post_id, '_category_id', $category['value']);
-                        }
-                    }
-                    else {
-                        delete_post_meta($post_id, '_category_id');
-                    }
-                }
-                else {
-                    $ret->code = 'error';
-                    $ret->message = 'Fields not found.';
-                }
-                $ret->code = 'ok';
-                $ret->message = 'updated';
-            }
-            else {
-                $ret->code = 'error';
-                $ret->message = 'Insufficient privileges.';
-            }
-        }
-        return $ret;
-    }
-
     public function handle_rest_api_products(  WP_REST_Request $request ) {
         $ret = new stdClass();
         $ret->code = 'error';
@@ -323,12 +269,7 @@ class FPF_Product_Fields {
 		}
 	}
 
-
 	public function rest_api_init( WP_REST_Server  $wp_rest_server ) {
-        register_rest_route( 'flexible_product_fields/v1', '/fields/(?P<id>\d+)', array(
-            'methods' => WP_REST_Server::ALLMETHODS,
-            'callback' => array( $this, 'handle_rest_api' )
-        ) );
         register_rest_route( 'flexible_product_fields/v1', '/products/', array(
             'methods' => WP_REST_Server::READABLE,
             'callback' => array( $this, 'handle_rest_api_products' )
