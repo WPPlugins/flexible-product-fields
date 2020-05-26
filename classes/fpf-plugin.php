@@ -18,7 +18,7 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 	 *
 	 * @var string
 	 */
-	private $scripts_version = FLEXIBLE_PRODUCT_FIELDS_VERSION . '.50';
+	private $scripts_version = FLEXIBLE_PRODUCT_FIELDS_VERSION . '.69';
 
 	/**
 	 * FPF product fields.

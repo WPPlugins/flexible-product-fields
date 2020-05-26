@@ -688,7 +688,7 @@ class FPF_Field extends React.Component {
                                 </td>
 
                                 <td className="fpf-input">
-                                    <input type="text" className="fpf-field-title" id={"field_title_" + this.state.id} name="field_title" value={this.state.data.title} onChange={this.onChangeTitle}/>
+                                    <input type="text" className="fpf-field-title" id={"field_title_" + this.state.id} name="field_title" value={this.state.data.title} onChange={this.onChangeTitle} required={true}/>
                                 </td>
                             </tr>
 
@@ -1541,35 +1541,33 @@ jQuery(document).ready(function () {
 
         var fpf_saved = false;
 
-        jQuery('#publish').click(function (e) {
-            if (fpf_saved) {
-                return;
-            }
-            jQuery(this).focus();
-            document.getElementById('publish').disabled = true;
-            document.getElementById('publish').className += ' disabled';
-            e.preventDefault();
-            //jQuery(this).parent().find('.spinner').addClass('is-active');
+        /**
+         * Save Flexible Product Fields fields configuration.
+         *
+         * @param action_button
+         */
+        function save_fpf_fields( action_button ) {
+            var action_button_id = jQuery(action_button).attr('id');
+
+            jQuery(action_button).parent().find('.spinner').addClass('is-active');
+            jQuery(action_button).addClass('disabled');
 
             fpf_settings.post_title.value = document.getElementById('title').value;
             var xmlhttp = new XMLHttpRequest();
-            var _this = this;
             xmlhttp.onreadystatechange = function () {
-                document.getElementById('publish').disabled = false;
-                document.getElementById('publish').classList.remove("disabled");
                 if (xmlhttp.readyState === 4) {
+                    jQuery(action_button).removeClass('disabled');
+                    jQuery(action_button).parent().find('.spinner').removeClass('is-active');
                     var response = JSON.parse(xmlhttp.responseText);
                     if (xmlhttp.status === 200) {
                         if (response.code === 'ok') {
                             fpf_saved = true;
-                            document.getElementById('publish').click();
+                            document.getElementById(action_button_id).click();
+                        } else {
+                            alert(response.message);
                         }
-                        else {
-                            alert( response.message );
-                        }
-                    }
-                    else {
-                        alert( fpf_admin.save_error + xmlhttp.status );
+                    } else {
+                        alert(fpf_admin.save_error + xmlhttp.status);
                     }
                 }
             };
@@ -1577,38 +1575,19 @@ jQuery(document).ready(function () {
             xmlhttp.setRequestHeader('Content-type', 'application/json');
             xmlhttp.setRequestHeader('x-wp-nonce', fpf_admin.rest_nonce);
             xmlhttp.send(JSON.stringify(fpf_settings));
-        })
+        }
 
-        jQuery('#save-post').click(function (e) {
+        jQuery('#publish,#save_post').click(function (e) {
             if (fpf_saved) {
                 return;
             }
             e.preventDefault();
 
-            fpf_settings.post_title.value = document.getElementById('title').value;
-            var xmlhttp = new XMLHttpRequest();
-            var _this = this;
-            xmlhttp.onreadystatechange = function () {
-                if (xmlhttp.readyState === 4) {
-                    var response = JSON.parse(xmlhttp.responseText);
-                    if (xmlhttp.status === 200) {
-                        if (response.code === 'ok') {
-                            fpf_saved = true;
-                            document.getElementById('save').click();
-                        }
-                        else {
-                            alert( response.message );
-                        }
-                    }
-                    else {
-                        alert( fpf_admin.save_error + xmlhttp.status );
-                    }
-                }
-            };
-            xmlhttp.open('POST', fpf_admin.rest_url + 'flexible_product_fields/v1/fields/' + fpf_settings.post_id.value, true);
-            xmlhttp.setRequestHeader('Content-type', 'application/json');
-            xmlhttp.setRequestHeader('x-wp-nonce', fpf_admin.rest_nonce);
-            xmlhttp.send(JSON.stringify(fpf_settings));
+            jQuery('div.fpf-field-object.closed div.fpf-field-title-row').trigger('click');
+
+            if ( document.getElementById('post').reportValidity() ) {
+                save_fpf_fields( this );
+            }
         })
 
     }

@@ -11,6 +11,7 @@
 namespace VendorFPF\Monolog\Handler;
 
 use VendorFPF\Monolog\Logger;
+use VendorFPF\Monolog\Utils;
 /**
  * Stores to any stream resource
  *
@@ -42,7 +43,7 @@ class StreamHandler extends \VendorFPF\Monolog\Handler\AbstractProcessingHandler
         if (\is_resource($stream)) {
             $this->stream = $stream;
         } elseif (\is_string($stream)) {
-            $this->url = $stream;
+            $this->url = \VendorFPF\Monolog\Utils::canonicalizePath($stream);
         } else {
             throw new \InvalidArgumentException('A stream must either be a resource or a string.');
         }

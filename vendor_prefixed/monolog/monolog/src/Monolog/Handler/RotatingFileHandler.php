@@ -11,6 +11,7 @@
 namespace VendorFPF\Monolog\Handler;
 
 use VendorFPF\Monolog\Logger;
+use VendorFPF\Monolog\Utils;
 /**
  * Stores logs to files that are rotated every day and a limited number of files are kept.
  *
@@ -41,7 +42,7 @@ class RotatingFileHandler extends \VendorFPF\Monolog\Handler\StreamHandler
      */
     public function __construct($filename, $maxFiles = 0, $level = \VendorFPF\Monolog\Logger::DEBUG, $bubble = \true, $filePermission = null, $useLocking = \false)
     {
-        $this->filename = $filename;
+        $this->filename = \VendorFPF\Monolog\Utils::canonicalizePath($filename);
         $this->maxFiles = (int) $maxFiles;
         $this->nextRotation = new \DateTime('tomorrow');
         $this->filenameFormat = '{filename}-{date}';

@@ -13,7 +13,6 @@ namespace VendorFPF\Monolog;
 use Psr\Log\LoggerInterface;
 use Psr\Log\LogLevel;
 use VendorFPF\Monolog\Handler\AbstractHandler;
-use VendorFPF\Monolog\Registry;
 /**
  * Monolog error handler
  *
