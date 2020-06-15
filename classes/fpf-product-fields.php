@@ -16,7 +16,7 @@ class FPF_Product_Fields {
     }
 
     public function hooks() {
-        add_action( 'rest_api_init', array( $this, 'rest_api_init' ) );
+        add_action( 'rest_api_init', array( $this, 'register_rest_api_routes' ) );
     }
 
     public function cache_get( $key ) {
@@ -269,15 +269,26 @@ class FPF_Product_Fields {
 		}
 	}
 
-	public function rest_api_init( WP_REST_Server  $wp_rest_server ) {
-        register_rest_route( 'flexible_product_fields/v1', '/products/', array(
-            'methods' => WP_REST_Server::READABLE,
-            'callback' => array( $this, 'handle_rest_api_products' )
-        ) );
-        register_rest_route( 'flexible_product_fields/v1', '/categories/', array(
-            'methods' => WP_REST_Server::READABLE,
-            'callback' => array( $this, 'handle_rest_api_categories' )
-        ) );
-    }
+	/**
+	 * Register REST API routes.
+	 */
+	public function register_rest_api_routes() {
+		register_rest_route(
+			'flexible_product_fields/v1',
+			'/products/',
+			array(
+				'methods'  => WP_REST_Server::READABLE,
+				'callback' => array( $this, 'handle_rest_api_products' ),
+			)
+		);
+		register_rest_route(
+			'flexible_product_fields/v1',
+			'/categories/',
+			array(
+				'methods'  => WP_REST_Server::READABLE,
+				'callback' => array( $this, 'handle_rest_api_categories' ),
+			)
+		);
+	}
 
 }

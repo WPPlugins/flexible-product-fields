@@ -5,7 +5,7 @@ Tags: product addons woocommerce, woocommerce product add-ons, woocommerce extra
 Requires at least: 4.5
 Tested up to: 5.4.1
 Requires PHP: 5.6
-Stable tag: 1.2.18
+Stable tag: 1.2.19
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -133,6 +133,10 @@ We provide a limited support for the free version in the [plugin Support Forum](
 
 
 == Changelog ==
+
+1.2.19 - 2020-06-10
+* Fixed warning on empty products or categories
+* Fatal error on rest_api_init action with third party plugins
 
 1.2.18 - 2020-05-26
 * Fixed field label requirement

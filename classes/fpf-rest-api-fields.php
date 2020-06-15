@@ -67,7 +67,7 @@ class FPF_REST_Api_Fields implements Hookable {
 			update_post_meta( $post_id, '_section', $json['section']['value'] );
 			update_post_meta( $post_id, '_fields', $this->trim_options_values_on_fields( $json['fields'] ) );
 			if ( 'product' === $assign_to ) {
-				$products = $json['products']['value'];
+				$products = isset( $json['products'], $json['products']['value'] ) && is_array( $json['products']['value'] ) ? $json['products']['value'] : array();
 				update_post_meta( $post_id, '_products', $products );
 				delete_post_meta( $post_id, '_product_id' );
 				foreach ( $products as $product ) {
@@ -77,7 +77,7 @@ class FPF_REST_Api_Fields implements Hookable {
 				delete_post_meta( $post_id, '_product_id' );
 			}
 			if ( 'category' === $assign_to ) {
-				$categories = $json['categories']['value'];
+				$categories = isset( $json['categories'], $json['categories']['value'] ) && is_array( $json['categories']['value'] ) ? $json['categories']['value'] : array();
 				update_post_meta( $post_id, '_categories', $categories );
 				delete_post_meta( $post_id, '_category_id' );
 				foreach ( $categories as $category ) {
