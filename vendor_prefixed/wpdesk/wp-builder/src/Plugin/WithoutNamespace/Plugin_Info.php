@@ -5,10 +5,10 @@ namespace VendorFPF;
 if (!\interface_exists('VendorFPF\\WPDesk_Translatable')) {
     require_once __DIR__ . '/Translatable.php';
 }
-if (!\class_exists('VendorFPF\\WPDesk_Buildable')) {
+if (!\interface_exists('VendorFPF\\WPDesk_Buildable')) {
     require_once __DIR__ . '/Buildable.php';
 }
-if (!\class_exists('VendorFPF\\WPDesk_Has_Plugin_Info')) {
+if (!\interface_exists('VendorFPF\\WPDesk_Has_Plugin_Info')) {
     require_once __DIR__ . '/Has_Plugin_Info.php';
 }
 /**

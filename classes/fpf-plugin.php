@@ -143,28 +143,7 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 		$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 		if ( isset( $screen ) && ( 'edit-fpf_fields' === $screen->id || 'fpf_fields' === $screen->id ) ) {
 
-			wp_register_script( 'fpf_react', 'https://cdnjs.cloudflare.com/ajax/libs/react/15.4.2/react-with-addons' . $suffix . '.js', array(), null, false );
-			wp_enqueue_script( 'fpf_react' );
-
-			wp_register_script( 'fpf_react_dom', 'https://cdnjs.cloudflare.com/ajax/libs/react/15.4.2/react-dom' . $suffix . '.js', array(), null, false );
-			wp_enqueue_script( 'fpf_react_dom' );
-
-			wp_register_script( 'fpf_react_babel', trailingslashit( $this->get_plugin_assets_url() ) . 'js/babel' . $suffix . '.js', array(), $this->scripts_version, false );
-			wp_enqueue_script( 'fpf_react_babel' );
-
-			wp_register_script( 'fpf_react_index', trailingslashit( $this->get_plugin_assets_url() ) . 'js/classnames' . $suffix . '.js', array(), $this->scripts_version, false );
-			wp_enqueue_script( 'fpf_react_index' );
-
-			wp_register_script( 'fpf_react_autosize', trailingslashit( $this->get_plugin_assets_url() ) . 'js/react-input-autosize' . $suffix . '.js', array(), $this->scripts_version, false );
-			wp_enqueue_script( 'fpf_react_autosize' );
-
-			wp_register_script( 'fpf_react_select', trailingslashit( $this->get_plugin_assets_url() ) . 'js/react-select' . $suffix . '.js', array(), $this->scripts_version, false );
-			wp_enqueue_script( 'fpf_react_select' );
-
-			wp_register_script( 'fpf_react_sortable', trailingslashit( $this->get_plugin_assets_url() ) . 'js/react-sortable-hoc' . $suffix . '.js', array(), $this->scripts_version, false );
-			wp_enqueue_script( 'fpf_react_sortable' );
-
-			wp_enqueue_script( 'fpf_admin', trailingslashit( $this->get_plugin_assets_url() ) . 'js/fpf_admin.jsx', array(), $this->scripts_version, false );
+			wp_register_script( 'fpf_admin', trailingslashit( $this->get_plugin_assets_url() ) . 'js/fpf_admin' . $suffix . '.js', array(), $this->scripts_version, false );
 
 			$number_step = '1';
 
@@ -257,6 +236,8 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 				)
 			);
 
+			wp_enqueue_script( 'fpf_admin' );
+
 			wp_register_style( 'fpf_react_select', trailingslashit( $this->get_plugin_assets_url() ) . 'css/react-select' . $suffix . '.css', array(), $this->scripts_version );
 			wp_enqueue_style( 'fpf_react_select' );
 
@@ -298,7 +279,6 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 	 */
 	public function hooks() {
 		parent::hooks();
-		add_filter( 'script_loader_tag', array( $this, 'script_loader_tag' ), 10, 3 );
 		add_action( 'init', array( $this, 'init_polylang' ) );
 		add_action( 'admin_init', array( $this, 'init_wpml' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'dequeue_react' ), 9999 );
@@ -339,24 +319,6 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 		if ( function_exists( 'icl_register_string' ) ) {
 			$this->fpf_product_fields->init_wpml();
 		}
-	}
-
-	/**
-	 * Script loader tag filter.
-	 *
-	 * @param string $tag Tag.
-	 * @param string $handle Handel.
-	 * @param string $src Source.
-	 *
-	 * @return mixed
-	 */
-	public function script_loader_tag( $tag, $handle, $src ) {
-		if ( 'fpf_admin' === $handle ) {
-			$tag = str_replace( "<script type='text/javascript'", "<script type='text/babel'", $tag );
-			$tag = str_replace( "<script src=", "<script type='text/babel' src=", $tag ); // phpcs:ignore
-		}
-
-		return $tag;
 	}
 
 	/**

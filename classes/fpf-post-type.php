@@ -271,6 +271,7 @@ class FPF_Post_Type {
             var fpf_field_types = <?php echo json_encode( $fpf_field_types ); ?>;
             var fpf_price_type_options = <?php echo json_encode( $fpf_price_type_options ); ?>;
             var fpf_field_group_menu_order_is_available = <?php echo json_encode( is_flexible_products_fields_pro_active() ); ?>;
+			var Fields = null;
         </script>
 		<?php
 	}
