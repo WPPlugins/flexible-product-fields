@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitf329052c30e79caa5cdfd925a6d65bbb
+class ComposerStaticInit294de73c3328cc44401ad2129c615fc7
 {
     public static $prefixLengthsPsr4 = array (
         'P' => 
@@ -255,6 +255,7 @@ class ComposerStaticInitf329052c30e79caa5cdfd925a6d65bbb
         'VendorFPF\\WPDesk_Tracker_Data_Provider_Wordpress' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/data_provider/class-wpdesk-tracker-data-provider-wordpress.php',
         'VendorFPF\\WPDesk_Tracker_Factory_Prefixed' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/class-wpdesk-tracker-factory-prefixed.php',
         'VendorFPF\\WPDesk_Tracker_Interface' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/class-wpdesk-tracker-interface.php',
+        'VendorFPF\\WPDesk_Tracker_Persistence_Consent' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/persistence/class-wpdesk-tracker-persistence-consent.php',
         'VendorFPF\\WPDesk_Tracker_Sender' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/sender/class-wpdesk-tracker-sender.php',
         'VendorFPF\\WPDesk_Tracker_Sender_Exception_WpError' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/sender/Exception/class-wpdesk-tracker-sender-exception-wperror.php',
         'VendorFPF\\WPDesk_Tracker_Sender_Logged' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/sender/class-wpdesk-tracker-sender-logged.php',
@@ -273,9 +274,9 @@ class ComposerStaticInitf329052c30e79caa5cdfd925a6d65bbb
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitf329052c30e79caa5cdfd925a6d65bbb::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitf329052c30e79caa5cdfd925a6d65bbb::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitf329052c30e79caa5cdfd925a6d65bbb::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit294de73c3328cc44401ad2129c615fc7::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit294de73c3328cc44401ad2129c615fc7::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit294de73c3328cc44401ad2129c615fc7::$classMap;
 
         }, null, ClassLoader::class);
     }
