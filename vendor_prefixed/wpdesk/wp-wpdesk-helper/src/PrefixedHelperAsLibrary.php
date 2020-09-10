@@ -73,6 +73,7 @@ class PrefixedHelperAsLibrary implements \VendorFPF\WPDesk\PluginBuilder\Plugin\
         $settings_integration->hooks();
         self::$tracker = $tracker_integration->get_tracker();
         self::$logger = $logger_integration->get_logger();
+        (new \VendorFPF\WPDesk\Helper\UpgradeSoonNotice())->show_info_about_upgrade_if_old_env();
         $this->clean_wpdesk_menu();
         $library_debug_info = new \VendorFPF\WPDesk\Helper\Debug\LibraryDebug();
         (new \VendorFPF\WPDesk\Helper\Page\LibraryDebugPage($library_debug_info))->hooks();

@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit294de73c3328cc44401ad2129c615fc7
+class ComposerStaticInit5ebce6c445f2b9b963678d9b96519676
 {
     public static $prefixLengthsPsr4 = array (
         'P' => 
@@ -160,6 +160,7 @@ class ComposerStaticInit294de73c3328cc44401ad2129c615fc7
         'VendorFPF\\WPDesk\\Helper\\Page\\LibraryDebugPage' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/Page/LibraryDebugPage.php',
         'VendorFPF\\WPDesk\\Helper\\Page\\SettingsPage' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/Page/SettingsPage.php',
         'VendorFPF\\WPDesk\\Helper\\PrefixedHelperAsLibrary' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/PrefixedHelperAsLibrary.php',
+        'VendorFPF\\WPDesk\\Helper\\UpgradeSoonNotice' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/UpgradeSoonNotice.php',
         'VendorFPF\\WPDesk\\License\\InstalledPlugins' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-license/src/InstalledPlugins.php',
         'VendorFPF\\WPDesk\\License\\Page\\Action' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/Action.php',
         'VendorFPF\\WPDesk\\License\\Page\\LicensePage' => __DIR__ . '/../..' . '/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/LicensePage.php',
@@ -274,9 +275,9 @@ class ComposerStaticInit294de73c3328cc44401ad2129c615fc7
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit294de73c3328cc44401ad2129c615fc7::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit294de73c3328cc44401ad2129c615fc7::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit294de73c3328cc44401ad2129c615fc7::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit5ebce6c445f2b9b963678d9b96519676::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit5ebce6c445f2b9b963678d9b96519676::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit5ebce6c445f2b9b963678d9b96519676::$classMap;
 
         }, null, ClassLoader::class);
     }

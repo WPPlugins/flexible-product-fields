@@ -166,45 +166,53 @@ class FPF_Product_Fields {
         return $field_types;
     }
 
+	/**
+	 * Returns list of products for REST API.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 *
+	 * @return WP_REST_Response REST response.
+	 */
     public function handle_rest_api_products(  WP_REST_Request $request ) {
-        $ret = new stdClass();
-        $ret->code = 'error';
-        $ret->message = 'Invalid method.';
         $options = array();
-        if ( $request->get_method() == 'GET' ) {
-            $search = $request->get_param('search');
-            $posts = get_posts( array(
-                    'post_type'         => array( 'product' ),
-                    'posts_per_page'    =>  -1,
-                    's'                 => $search
-                )
-            );
-            foreach ( $posts as $post ) {
-                $options[] = array( 'value' => $post->ID, 'label' => $post->post_title );
-            }
-            return $options;
-        }
-        return $ret;
+		$search  = $request->get_param('search');
+		$posts   = get_posts( array(
+			'post_type'         => array( 'product' ),
+			'posts_per_page'    => -1,
+			's'                 => $search,
+		) );
+		foreach ( $posts as $post ) {
+			$options[] = array(
+				'value' => $post->ID,
+				'label' => $post->post_title,
+			);
+		}
+
+		return new WP_REST_Response($options, 200);
     }
 
+	/**
+	 * Returns list of categories for REST API.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 *
+	 * @return WP_REST_Response REST response.
+	 */
     public function handle_rest_api_categories(  WP_REST_Request $request ) {
-        $ret = new stdClass();
-        $ret->code = 'error';
-        $ret->message = 'Invalid method.';
-        $options = array();
-        if ( $request->get_method() == 'GET' ) {
-            $search = $request->get_param('search');
-            $categories = get_terms( 'product_cat', array(
-                    'hide_empty'        => false,
-                    'search'            => $search
-                )
-            );
-            foreach ( $categories as $category ) {
-                $options[] = array( 'value' => $category->term_id, 'label' => $category->name );
-            }
-            return $options;
-        }
-        return $ret;
+        $options    = array();
+		$search     = $request->get_param('search');
+		$categories = get_terms( 'product_cat', array(
+			'hide_empty' => false,
+			'search'     => $search,
+		) );
+		foreach ( $categories as $category ) {
+			$options[] = array(
+				'value' => $category->term_id,
+				'label' => $category->name,
+			);
+		}
+
+		return new WP_REST_Response($options, 200);
     }
 
 	public function get_all_fields() {
@@ -270,23 +278,31 @@ class FPF_Product_Fields {
 	}
 
 	/**
-	 * Register REST API routes.
+	 * Registers REST API routes.
+	 *
+	 * @internal
 	 */
 	public function register_rest_api_routes() {
 		register_rest_route(
 			'flexible_product_fields/v1',
 			'/products/',
 			array(
-				'methods'  => WP_REST_Server::READABLE,
-				'callback' => array( $this, 'handle_rest_api_products' ),
+				'methods'             => 'GET',
+				'callback'            => array( $this, 'handle_rest_api_products' ),
+				'permission_callback' => function() {
+					return current_user_can( 'manage_options' );
+				},
 			)
 		);
 		register_rest_route(
 			'flexible_product_fields/v1',
 			'/categories/',
 			array(
-				'methods'  => WP_REST_Server::READABLE,
-				'callback' => array( $this, 'handle_rest_api_categories' ),
+				'methods'             => 'GET',
+				'callback'            => array( $this, 'handle_rest_api_categories' ),
+				'permission_callback' => function() {
+					return current_user_can( 'manage_options' );
+				},
 			)
 		);
 	}

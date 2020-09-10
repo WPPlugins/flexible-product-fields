@@ -12222,14 +12222,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (xmlhttp.readyState === 4) {
                     jQuery(action_button).removeClass('disabled');
                     jQuery(action_button).parent().find('.spinner').removeClass('is-active');
-                    var response = JSON.parse(xmlhttp.responseText);
                     if (xmlhttp.status === 200) {
-                        if (response.code === 'ok') {
-                            fpf_saved = true;
-                            document.getElementById(action_button_id).click();
-                        } else {
-                            alert(response.message);
-                        }
+                        fpf_saved = true;
+                        document.getElementById(action_button_id).click();
                     } else {
                         alert(fpf_admin.save_error + xmlhttp.status);
                     }
@@ -12237,7 +12232,7 @@ document.addEventListener('DOMContentLoaded', function () {
             };
             xmlhttp.open('POST', fpf_admin.rest_url + 'flexible_product_fields/v1/fields/' + fpf_settings.post_id.value, true);
             xmlhttp.setRequestHeader('Content-type', 'application/json');
-            xmlhttp.setRequestHeader('x-wp-nonce', fpf_admin.rest_nonce);
+            xmlhttp.setRequestHeader('X-WP-Nonce', fpf_admin.rest_nonce);
             xmlhttp.send(JSON.stringify(fpf_settings));
         };
 
@@ -24580,16 +24575,28 @@ function _possibleConstructorReturn(self, call) { if (!self) { throw new Referen
 function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; }
 
 var getProductsOptions = function getProductsOptions(input) {
-	return fetch(fpf_admin.rest_url + 'flexible_product_fields/v1/products/' + fpf_admin.rest_param + 'search=' + input + '&_wp_rest_nonce=' + fpf_admin.rest_nonce).then(function (response) {
-		return response.json();
+	return fetch(fpf_admin.rest_url + 'flexible_product_fields/v1/products/' + fpf_admin.rest_param + 'search=' + input, {
+		headers: {
+			'X-WP-Nonce': fpf_admin.rest_nonce
+		}
+	}).then(function (response) {
+		if (response.status === 200) {
+			return response.json();
+		}
 	}).then(function (json) {
 		return { options: json };
 	});
 };
 
 var getCategoriesOptions = function getCategoriesOptions(input) {
-	return fetch(fpf_admin.rest_url + 'flexible_product_fields/v1/categories/' + fpf_admin.rest_param + 'search=' + input + '&_wp_rest_nonce=' + fpf_admin.rest_nonce).then(function (response) {
-		return response.json();
+	return fetch(fpf_admin.rest_url + 'flexible_product_fields/v1/categories/' + fpf_admin.rest_param + 'search=' + input, {
+		headers: {
+			'X-WP-Nonce': fpf_admin.rest_nonce
+		}
+	}).then(function (response) {
+		if (response.status === 200) {
+			return response.json();
+		}
 	}).then(function (json) {
 		return { options: json };
 	});
