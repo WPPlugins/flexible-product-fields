@@ -6,6 +6,7 @@ namespace VendorFPF\WPDesk\Notice;
  * Class Factory
  *
  * Factory for notices.
+ *
  * @package WPDesk\Notice
  */
 class Factory
@@ -22,7 +23,7 @@ class Factory
      */
     public static function notice($noticeContent = '', $noticeType = 'info', $isDismissible = \false, $priority = 10)
     {
-        return new \VendorFPF\WPDesk\Notice\Notice($noticeContent, $noticeType, $isDismissible, $priority);
+        return new Notice($noticeContent, $noticeType, $isDismissible, $priority);
     }
     /**
      * Creates PermanentDismissibleNotice object.
@@ -36,6 +37,6 @@ class Factory
      */
     public static function permanentDismissibleNotice($noticeContent = '', $noticeName = '', $noticeType = '', $priority = 10)
     {
-        return new \VendorFPF\WPDesk\Notice\PermanentDismissibleNotice($noticeContent, $noticeName, $noticeType, $priority);
+        return new PermanentDismissibleNotice($noticeContent, $noticeName, $noticeType, $priority);
     }
 }

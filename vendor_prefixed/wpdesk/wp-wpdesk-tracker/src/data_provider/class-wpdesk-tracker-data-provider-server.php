@@ -14,7 +14,7 @@ namespace VendorFPF;
 if (!\defined('ABSPATH')) {
     exit;
 }
-if (!\class_exists('VendorFPF\\WPDesk_Tracker_Data_Provider_Server')) {
+if (!\class_exists('VendorFPF\WPDesk_Tracker_Data_Provider_Server')) {
     /**
      * Class WPDesk_Tracker_Data_Provider_Server
      */
@@ -27,9 +27,10 @@ if (!\class_exists('VendorFPF\\WPDesk_Tracker_Data_Provider_Server')) {
          */
         public function get_data()
         {
-            $server_data = array();
-            if (isset($_SERVER['SERVER_SOFTWARE']) && !empty($_SERVER['SERVER_SOFTWARE'])) {
-                $server_data['software'] = $_SERVER['SERVER_SOFTWARE'];
+            $server_data = [];
+            $server_software = \sanitize_text_field(\wp_unslash($_SERVER['SERVER_SOFTWARE'] ?? ''));
+            if (!empty($server_software)) {
+                $server_data['software'] = $server_software;
             }
             if (\function_exists('phpversion')) {
                 $server_data['php_version'] = \phpversion();
@@ -38,7 +39,6 @@ if (!\class_exists('VendorFPF\\WPDesk_Tracker_Data_Provider_Server')) {
                 $server_data['php_post_max_size'] = \size_format(\wc_let_to_num(\ini_get('post_max_size')));
                 $server_data['php_time_limt'] = \ini_get('max_execution_time');
                 $server_data['php_max_input_vars'] = \ini_get('max_input_vars');
-                $server_data['php_suhosin'] = \extension_loaded('suhosin') ? 'Yes' : 'No';
             }
             global $wpdb;
             $server_data['mysql_version'] = $wpdb->db_version();

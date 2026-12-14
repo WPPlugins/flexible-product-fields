@@ -1,6 +1,17 @@
 <?php
 
-if ( !defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+use WPDesk\FPF\Free\Field\TemplateArgs;
+use WPDesk\FPF\Free\Field\Type\FileType;
+use WPDesk\FPF\Free\Service\TemplateFinder\TemplateFinder;
+use WPDesk\FPF\Free\Service\TemplateFinder\Collections\TemplateCollection;
+use WPDesk\FPF\Free\Block\Settings\BlockTemplateSettings;
+use WPDesk\FPF\Free\Service\FieldsDisplayerInterface;
+use VendorFPF\WPDesk\View\Renderer\Renderer;
+
 
 class FPF_Product {
 
@@ -15,21 +26,21 @@ class FPF_Product {
 	const HOOK_AFTER_DEFAULT = 20;
 
 	/**
-     * Is hook woocommerce_before_add_to_cart_button already fired?
-     *
+	 * Is hook woocommerce_before_add_to_cart_button already fired?
+	 *
 	 * @var bool
 	 */
 	private $is_woocommerce_before_add_to_cart_button_fired = false;
 
 	/**
-	 * @var null|Flexible_Product_Fields
+	 * @var null|Flexible_Product_Fields_Plugin
 	 */
-    private $_plugin = null;
+	private $_plugin = null;
 
 	/**
 	 * @var FPF_Product_Fields|null
 	 */
-    private $_product_fields = null;
+	private $_product_fields = null;
 
 	/**
 	 * Product price.
@@ -38,136 +49,46 @@ class FPF_Product {
 	 */
 	private $product_price = null;
 
-	/**
-	 * FPF_Product constructor.
-	 *
-	 * @param Flexible_Product_Fields $plugin
-	 * @param FPF_Product_Fields $product_fields
-	 */
-    public function __construct( Flexible_Product_Fields_Plugin $plugin, FPF_Product_Fields $product_fields, FPF_Product_Price $product_price ) {
-        $this->_plugin = $plugin;
-        $this->_product_fields = $product_fields;
-        $this->product_price = $product_price;
-        $this->hooks();
-    }
+	private TemplateFinder $template_finder;
 
-	/**
-	 *
-	 */
-    public function hooks() {
+	private $has_fpf_block = false;
 
-        add_action( 'woocommerce_before_add_to_cart_button', array( $this, 'woocommerce_before_add_to_cart_button' ) );
-        add_action( 'woocommerce_after_add_to_cart_button', array( $this, 'woocommerce_after_add_to_cart_button' ) );
+	private FieldsDisplayerInterface $displayer;
 
-        add_filter( 'woocommerce_product_supports', array( $this, 'woocommerce_product_supports' ), 10, 3 );
+	private Renderer $renderer;
 
-        add_filter( 'woocommerce_add_to_cart_handler', array( $this, 'woocommerce_add_to_cart_handler' ), 10, 2 );
-
-    }
-
-	/**
-	 * @param string $type
-	 * @param int $product_id
-	 *
-	 * @return string
-	 */
-    public function woocommerce_add_to_cart_handler( $type, $product_id ) {
-	    if ( $type != FPF_Product_Extendend_Info::PRODUCT_TYPE_GROUPED ) {
-		    add_filter( 'woocommerce_add_to_cart_validation', array( $this, 'woocommerce_add_to_cart_validation' ), self::HOOK_AFTER_DEFAULT, 3 );
-        }
-        return $type;
-    }
-
-	/**
-	 * @param string $error
-	 */
-    public function add_error( $error ) {
-        wc_add_notice( $error, 'error' );
-    }
-
-	/**
-     * Is field required?
-     *
-     * @param array $field .
-     *
-	 * @return bool
-	 */
-    private function is_field_required( $field ) {
-	    return isset( $field['required'] ) && is_numeric( $field['required'] ) && intval( $field['required'] ) === 1;
-    }
-
-	/**
-	 * @param array $field
-	 * @param mixed $value
-	 *
-	 * @throws Exception
-	 */
-    private function validate_field_requirement( $field, $value ) {
-        if ( $this->is_field_required( $field ) && ( empty( $value ) || $value == '' ) ) {
-            throw new Exception( sprintf( __( '<strong>%s</strong>  is required field.', 'flexible-product-fields' ), $field['title'] ) );
-        }
-    }
-
-	/**
-	 * @param array $field
-	 * @param mixed $value
-	 *
-	 * @throws Exception
-	 */
-	private function validate_field_value( $field, $value ) {
-	    if ( isset( $field['has_options'] ) && $field['has_options'] && ( $this->is_field_required( $field ) || ! empty( $value ) ) ) {
-		    $valid_values = array_map( function( $options ) {
-			        return $options['value'];
-			    },
-                $field['options']
-            );
-	        if ( ! in_array( $value, $valid_values, true ) ) {
-		        throw new Exception( sprintf( __( '%1$s has invalid value.', 'flexible-product-fields' ), sprintf( '<strong>%1$s</strong>', $field['title'] ) ) );
-            }
-        }
+	public function __construct(
+		Flexible_Product_Fields_Plugin $plugin,
+		FPF_Product_Fields $product_fields,
+		FPF_Product_Price $product_price,
+		Renderer $renderer
+	) {
+		$this->_plugin         = $plugin;
+		$this->_product_fields = $product_fields;
+		$this->product_price   = $product_price;
+		$this->renderer        = $renderer;
+		$this->template_finder = $this->_plugin->get_template_finder();
+		$this->hooks();
 	}
 
 	/**
-	 * @param bool $passed
-	 * @param int $product_id
-	 * @param int $qty
-	 * @param null|array $post_data
-	 *
-	 * @return bool
+	 * Hooks.
 	 */
-    public function woocommerce_add_to_cart_validation( $passed, $product_id, $qty, $post_data = null ) {
-        if ( is_null( $post_data ) && isset( $_POST ) ) {
-            $post_data = $_POST;
-        }
-        $post_data = wp_unslash( $post_data );
+	public function hooks() {
 
-        $product = wc_get_product( $product_id );
-        $fields = $this->get_translated_fields_for_product( $product );
+		add_action( 'woocommerce_before_add_to_cart_button', [ $this, 'woocommerce_before_add_to_cart_button' ] );
+		add_action( 'woocommerce_after_add_to_cart_button', [ $this, 'woocommerce_after_add_to_cart_button' ] );
 
-        $fields = apply_filters( 'flexible_product_fields_apply_logic_rules', $fields, $post_data );
+		add_filter( 'woocommerce_product_supports', [ $this, 'woocommerce_product_supports' ], 10, 3 );
+	}
 
-        if ( is_array( $fields['fields'] ) ) {
-            foreach ( $fields['fields'] as $field ) {
-                $value = null;
-                if ( isset( $post_data[ $field['id'] ] ) ) {
-                	if ( isset( $field['type'] ) && FPF_Product_Fields::TYPE_TEXTAREA === $field['type'] ) {
-		                $value = sanitize_textarea_field( $post_data[ $field['id'] ] );
-	                } else {
-		                $value = sanitize_text_field( $post_data[ $field['id'] ] );
-	                }
-                }
-                try {
-                    $this->validate_field_requirement($field, $value);
-                    $this->validate_field_value( $field, $value );
-                } catch (Exception $e) {
-                    $this->add_error($e->getMessage());
-                    $passed = false;
-                }
-            }
-        }
+	public function get_template_finder(): TemplateFinder {
+		return $this->template_finder;
+	}
 
-        return $passed;
-    }
+	public function set_displayer( FieldsDisplayerInterface $displayer ): void {
+		$this->displayer = $displayer;
+	}
 
 	/**
 	 * @param bool $supports
@@ -176,191 +97,26 @@ class FPF_Product {
 	 *
 	 * @return bool
 	 */
-    public function woocommerce_product_supports( $supports, $feature, $product ) {
-        if ( 'ajax_add_to_cart' === $feature && $this->product_has_required_field( $product ) ) {
-            $supports = false;
-        }
-        return $supports;
-    }
+	public function woocommerce_product_supports( $supports, $feature, $product ) {
+		if ( 'ajax_add_to_cart' === $feature && $this->product_has_required_field( $product ) ) {
+			$supports = false;
+		}
+		return $supports;
+	}
 
 	/**
 	 * @param string $type
 	 *
 	 * @return array
+	 * @internal
 	 */
-    public function get_field_type( $type ) {
-        $ret = array();
-        $field_types = $this->_product_fields->get_field_types();
-        foreach ( $field_types as $field_type ) {
-            if ( $field_type['value'] == $type ) {
-                return $field_type;
-            }
-        }
-        return $ret;
-    }
-
-	/**
-	 * @param WC_Product $product
-	 *
-	 * @return bool
-	 */
-    public function product_has_required_field( $product ) {
-        $fields = $this->get_translated_fields_for_product( $product );
-        return $fields['has_required'];
-    }
-
-	/**
-     * Get translated fields for product.
-     * Titles and labels will be translated to current language.
-     *
-	 * @param WC_Product $product
-	 * @param bool|string $hook
-	 *
-	 * @return array
-	 */
-    public function get_translated_fields_for_product( $product, $hook = false ) {
-        return $this->translate_fields_titles_and_labels( $this->get_fields_for_product( $product, $hook ) );
-    }
-
-	/**
-	 * @param WC_Product $product
-	 * @param bool|string $hook
-	 *
-	 * @return array
-	 */
-	public function get_fields_for_product( $product, $hook = false ) {
-		$cache_key = 'product_' . wpdesk_get_product_id( $product );
-		if ( $hook ) {
-			$cache_key .= '_h_' . $hook;
-		}
-		$ret = $this->_product_fields->cache_get( $cache_key );
-		if ( $ret === false ) {
-			$ret = array(
-				'posts' => array(),
-				'fields' => array(),
-				'display_fields' => array(),
-				'has_required' => false
-			);
-			$fields_posts = array();
-			$args = array(
-				'post_type' => 'fpf_fields',
-				'posts_per_page' => -1,
-				'meta_query' => array(
-					array(
-						'key' => '_assign_to',
-						'value' => 'product',
-						'compare' => '='
-					),
-					array(
-						'key' => '_product_id',
-						'value' => wpdesk_get_product_id( $product ),
-						'compare' => '='
-					),
-				),
-			);
-			if ( $hook ) {
-				$args['meta_query'][] = array(
-					'key' => '_section',
-					'value' => $hook,
-					'compare' => '='
-				);
+	public function get_field_type( $type ) {
+		$ret         = [];
+		$field_types = $this->_product_fields->get_field_types();
+		foreach ( $field_types as $field_type ) {
+			if ( $field_type['value'] == $type ) {
+				return $field_type;
 			}
-			$posts = get_posts($args);
-			foreach ($posts as $post) {
-				$ret['posts'][$post->ID] = $post;
-			}
-
-			$categories = wp_get_post_terms( wpdesk_get_product_id( $product ), 'product_cat', array( 'fields' => 'ids' ) );
-			foreach ( $categories as $category ) {
-				$cat_cache_key = 'category_' . $category;
-				if ( $hook ) {
-					$cat_cache_key .= '_h_' . $hook;
-				}
-				$posts = $this->_product_fields->cache_get( $cat_cache_key );
-				if ( $posts === false ) {
-					$args = array(
-						'post_type' => 'fpf_fields',
-						'posts_per_page' => -1,
-						'meta_query' => array(
-							array(
-								'key' => '_assign_to',
-								'value' => 'category',
-								'compare' => '='
-							),
-							array(
-								'key' => '_category_id',
-								'value' => $category,
-								'compare' => 'in'
-							),
-						),
-					);
-					if ($hook) {
-						$args['meta_query'][] = array(
-							'key' => '_section',
-							'value' => $hook,
-							'compare' => '='
-						);
-					}
-					$posts = get_posts($args);
-					$this->_product_fields->cache_set( $cat_cache_key, $posts );
-				}
-				foreach ($posts as $post) {
-					$ret['posts'][$post->ID] = $post;
-				}
-			}
-
-			$cat_cache_key = 'all';
-			if ( $hook ) {
-				$cat_cache_key .= '_h_' . $hook;
-			}
-			$posts = $this->_product_fields->cache_get( $cat_cache_key );
-			if ( $posts === false ) {
-				$args = array(
-					'post_type' => 'fpf_fields',
-					'posts_per_page' => -1,
-					'meta_query' => array(
-						array(
-							'key' => '_assign_to',
-							'value' => 'all',
-							'compare' => '='
-						),
-					),
-				);
-				if ($hook) {
-					$args['meta_query'][] = array(
-						'key' => '_section',
-						'value' => $hook,
-						'compare' => '='
-					);
-				}
-				$posts = get_posts($args);
-				$this->_product_fields->cache_set( $cat_cache_key, $posts );
-			}
-			foreach ($posts as $post) {
-				$ret['posts'][$post->ID] = $post;
-			}
-			$ret['posts'] = apply_filters( 'flexible_product_fields_sort_groups_posts', $ret['posts'] );
-			foreach ( $ret['posts'] as $key => $post ) {
-				$ret['posts'][$key]->fields_meta = get_post_meta( $post->ID, '_fields', true );
-				if ( is_array( $ret['posts'][$key]->fields_meta ) ) {
-					$ret['fields'] = array_merge($ret['fields'], $ret['posts'][$key]->fields_meta);
-				}
-			}
-			foreach ( $ret['fields'] as $key => $field ) {
-				$field_type = $this->get_field_type( $field['type'] );
-				$ret['fields'][$key]['has_price'] = isset( $field_type['has_price'] ) ? $field_type['has_price'] : false;
-				$ret['fields'][$key]['has_price_in_options'] = isset( $field_type['has_price_in_options'] ) ? $field_type['has_price_in_options'] : false;
-				$ret['fields'][$key]['has_options'] = $field_type['has_options'];
-				if ( empty( $field_type['is_available'] ) && !$field_type['is_available'] ) {
-					unset( $ret['fields'][$key] );
-				}
-				else {
-					if ( $field['required'] == 1 ) {
-						$ret['has_required'] = true;
-					}
-				}
-			}
-			$this->_product_fields->cache_set( $cache_key, $ret );
 		}
 		return $ret;
 	}
@@ -368,314 +124,401 @@ class FPF_Product {
 	/**
 	 * @param WC_Product $product
 	 *
-	 * @return array
+	 * @return bool
 	 */
-    public function get_logic_rules_for_product( $product ) {
-        $fields = $this->get_translated_fields_for_product( $product );
-	    $rules = array();
-        foreach ( $fields['fields'] as $field ) {
-            if ( isset( $field['logic'] ) && $field['logic'] == '1' && isset( $field['logic_operator'] ) && isset( $field['logic_rules'] ) ) {
-                $rules[$field['id']] = array();
-	            $rules[$field['id']]['rules'] = $field['logic_rules'];
-	            $rules[$field['id']]['operator'] = $field['logic_operator'];
-            }
-        }
-        return $rules;
-    }
+	public function product_has_required_field( $product ): bool {
+		if ( ! $product instanceof \WC_Product ) {
+			return false;
+		}
+
+		$templates = $this->template_finder->find( $product );
+		return $templates->has_required_fields();
+	}
+
+	/**
+	 * Get translated fields for product.
+	 * Titles and labels will be translated to current language.
+	 *
+	 * @param WC_Product $product
+	 * @param bool|string $hook
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function get_translated_fields_for_product( $product, $hook = false, ?BlockTemplateSettings $block_settings = null ): array {
+		if ( ! $product instanceof \WC_Product ) {
+			return [];
+		}
+
+		$template_collection = $this->get_template_collection_for_product( $product, $hook, $block_settings );
+		if ( $template_collection === null ) {
+			return [];
+		}
+
+		return $template_collection->legacy_results();
+	}
+
+	/**
+	 * Get translated fields for product.
+	 * Titles and labels will be translated to current language.
+	 *
+	 * @param WC_Product $product
+	 * @param bool|string $hook
+	 */
+	public function get_template_collection_for_product( $product, $hook = false, ?BlockTemplateSettings $block_settings = null ): ?TemplateCollection {
+		if ( ! $product instanceof \WC_Product ) {
+			return null;
+		}
+
+		if ( $block_settings === null ) {
+			return $this->template_finder->find( $product, $hook );
+		}
+
+		$template_query      = $this->template_finder->get_template_query();
+		$template_post       = $template_query->get_template_by_id( $block_settings->get_template_id() );
+		$template_posts      = $template_post !== null ? [ $template_post ] : [];
+		$template_collection = new TemplateCollection( $template_posts );
+
+		if ( $block_settings->should_show_other_templates() ) {
+			$templates = $this->template_finder->find( $product );
+			$template_collection->merge( $templates );
+		}
+
+		$template_collection->init_fields( $this->_product_fields->get_field_types() );
+
+		return $template_collection;
+	}
+
+	/**
+	 * @param WC_Product $product
+	 * @param BlockTemplateSettings|null $block_settings
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public function get_logic_rules_for_product( $product, ?BlockTemplateSettings $block_settings = null ): array {
+		$fields = $this->get_translated_fields_for_product( $product, false, $block_settings );
+		$rules  = [];
+		foreach ( $fields['fields'] as $field ) {
+			if ( isset( $field['logic'] ) && $field['logic'] === '1' && isset( $field['logic_operator'] ) && isset( $field['logic_rules'] ) ) {
+				$rules[ $field['id'] ]             = [];
+				$rules[ $field['id'] ]['rules']    = $field['logic_rules'];
+				$rules[ $field['id'] ]['operator'] = $field['logic_operator'];
+			}
+		}
+		return $rules;
+	}
 
 	/**
 	 * @param WC_Product $product
 	 * @param bool|string $hook
 	 *
-	 * @return array
+	 * @return array<string, mixed>
+	 * @internal
 	 */
-    public function create_fields_for_product( $product, $hook ) {
-        $fields = $this->get_translated_fields_for_product( $product, $hook );
-        foreach ( $fields['fields'] as $field ) {
-            $fields['display_fields'][] = $this->create_field( $field, $product );
-        }
-        return $fields;
-    }
+	public function create_fields_for_product( $product, $hook, ?BlockTemplateSettings $block_settings = null ): array {
+		$fields = $this->get_translated_fields_for_product( $product, $hook, $block_settings );
+		foreach ( $fields['fields'] as $field ) {
+			$fields['display_fields'][] = $this->create_field( $field, $product, is_string( $hook ) && $block_settings === null );
+		}
+		return $fields;
+	}
 
 	/**
-	 * @param string $field
-	 * @param string $key
-	 * @param array $args
-	 * @param string $value
+	 * @param array $field
+	 * @param WC_Product $product
+	 * @param bool $allow_prefill Whether the caller allows request values for a classic product form.
 	 *
 	 * @return string
+	 * @internal
 	 */
-	public function woocommerce_form_field_radio( $field, $key, $args, $value ) {
+	public function create_field( array $field, WC_Product $product, bool $allow_prefill = false ) {
+		$field_type = $this->get_field_type( $field['type'] );
 
-		if ( $args['required'] ) {
-			$args['class'][] = 'validate-required';
-			$required = ' <abbr class="required" title="' . esc_attr__( 'required', 'woocommerce'  ) . '">*</abbr>';
-		} else {
-			$required = '';
+		// Use alternative template for date fields with range selection enabled
+		if ( $field['type'] === 'fpfdate' && isset( $field['date_range_selection'] ) && $field['date_range_selection'] === '1' ) {
+			$field_type['template_file'] = 'date-range';
 		}
 
-		// Custom attribute handling
-		$custom_attributes = array();
+		$allow_prefill                   = $allow_prefill && $this->is_classic_product_form( $product );
+		$field['_allow_request_prefill'] = $allow_prefill;
+		$type                            = $field_type['type_object'];
+		$template_vars                   = $type->get_field_template_vars( $field );
+		if ( ! $allow_prefill && $type instanceof FileType ) {
+			// Older PRO versions still read upload display values directly from POST.
+			$template_vars['value_filenames']   = [];
+			$template_vars['value_request_ids'] = [];
+		}
 
-		if ( ! empty( $args['custom_attributes'] ) && is_array( $args['custom_attributes'] ) ) {
-			foreach ( $args['custom_attributes'] as $attribute => $attribute_value ) {
-				$custom_attributes[] = esc_attr( $attribute ) . '="' . esc_attr( $attribute_value ) . '"';
+		$template_vars['value'] = $allow_prefill && ! ( $type instanceof FileType ) ? $type->get_field_value( $field['id'], true ) : null;
+		$template_vars['args']  = ( new TemplateArgs() )->parse_field_args(
+			$field_type,
+			$type,
+			$field,
+			$this->product_price,
+			$product
+		);
+
+		return $this->renderer->render(
+			'fields/' . $field_type['template_file'],
+			$template_vars
+		);
+	}
+
+	private function is_classic_product_form( WC_Product $product ): bool {
+		// The add-to-cart button hooks are also fired by WooCommerce blocks.
+		return is_singular( 'product' )
+			&& get_queried_object_id() === $product->get_id()
+			&& doing_action( 'woocommerce_single_product_summary' )
+			&& ! doing_filter( 'the_content' )
+			&& ! ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() )
+			&& ! $this->is_rendering_block();
+	}
+
+	private function is_rendering_block(): bool {
+		// The render_block filter runs after the block's render callback.
+		foreach ( debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS ) as $frame ) { // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_debug_backtrace -- Detect the active block render, without collecting arguments.
+			if ( ( $frame['class'] ?? null ) === \WP_Block::class && $frame['function'] === 'render' ) {
+				return true;
 			}
 		}
 
-		if ( ! empty( $args['validate'] ) ) {
-			foreach( $args['validate'] as $validate ) {
-				$args['class'][] = 'validate-' . $validate;
+		return false;
+	}
+
+	/**
+	 * @deprecated
+	 */
+	public function render_fields_before_add_to_cart( WC_Product $product ): string {
+		ob_start();
+		$this->displayer->display_fields_for_hook( $product, 'woocommerce_before_add_to_cart_button' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		return ob_get_clean();
+	}
+
+	/**
+	 * @deprecated
+	 */
+	public function render_fields_after_add_to_cart( WC_Product $product ): string {
+		ob_start();
+		$this->displayer->display_fields_for_hook( $product, 'woocommerce_after_add_to_cart_button' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		return ob_get_clean();
+	}
+
+	/**
+	 * @deprecated
+	 */
+	public function render_fields( WC_Product $product, BlockTemplateSettings $block_settings ): string {
+		return $this->displayer->get_fields_for_block( $product, $block_settings );
+	}
+
+	/**
+	 * Fired by woocommerce_after_add_to_cart_button hook.
+	 */
+	public function woocommerce_after_add_to_cart_button(): void {
+		global $product;
+
+		if ( ! $product instanceof \WC_Product ) {
+			return;
+		}
+
+		if ( $this->has_fpf_block ) {
+			return;
+		}
+
+		$this->displayer->display_fields_for_hook( $product, 'woocommerce_after_add_to_cart_button' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	/**
+	 * Fired by woocommerce_before_add_to_cart_button hook.
+	 */
+	public function woocommerce_before_add_to_cart_button(): void {
+		/** Prevent display fields more than once. Action may be fired by other third party plugins, ie. Woocommerce Subscriptions */
+		if ( $this->is_woocommerce_before_add_to_cart_button_fired ) {
+			return;
+		}
+
+		$this->is_woocommerce_before_add_to_cart_button_fired = true;
+
+		$this->has_fpf_block = $this->_plugin->has_block( 'fpf/template-selector' );
+		if ( $this->has_fpf_block ) {
+			return;
+		}
+
+		global $product;
+
+		if ( ! $product instanceof \WC_Product ) {
+			return;
+		}
+
+		$this->displayer->display_fields_for_hook( $product, 'woocommerce_before_add_to_cart_button' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	/**
+	* @return array<string, mixed> The fields data with calculated price values and display values.
+	*/
+	public function get_fields_data( WC_Product $product, ?BlockTemplateSettings $block_settings = null ): array {
+		$fields = $this->get_translated_fields_for_product( $product, false, $block_settings );
+
+		foreach ( $fields['fields'] as $key => $field ) {
+			$fields['fields'][ $key ] = $this->process_field_prices( $field, $product );
+
+			if ( filter_var( $field['has_options'], FILTER_VALIDATE_BOOLEAN ) ) {
+				$fields['fields'][ $key ]['options'] = $this->process_field_options_prices(
+					$field,
+					$product
+				);
 			}
 		}
 
-		$field = '';
+		return $fields['fields'];
+	}
 
-		$field_container = '<fieldset class="form-row %1$s" id="%2$s">%3$s</fieldset>';
+	/**
+	 * Process prices for a single field.
+	 *
+	 * @param array<string, mixed> $field
+	 * @param WC_Product $product
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function process_field_prices( array $field, WC_Product $product ): array {
+		$field['price_value'] = 0;
 
-        $label_id = current( array_keys( $args['options'] ) );
-        if ( ! empty( $args['options'] ) ) {
-            foreach ( $args['options'] as $option_key => $option_text ) {
-                $input = '<input type="radio" class="input-radio ' . esc_attr( implode( ' ', $args['input_class'] ) ) .'" value="' . esc_attr( $option_key ) . '" name="' . esc_attr( $key ) . '" id="' . esc_attr( $args['id'] ) . '_' . esc_attr( $option_key ) . '"' . checked( $value, $option_key, false ) . ' />';
-                $field .= '<label for="' . esc_attr( $args['id'] ) . '_' . esc_attr( $option_key ) . '" class="radio ' . implode( ' ', $args['label_class'] ) .'">' . $input . ' ' . $option_text . '</label>';
-            }
-        }
+		if ( ! isset( $field['price_type'] ) ) {
+			$field['price_type'] = 'fixed';
+		}
 
-		if ( ! empty( $field ) ) {
-			$field_html = '';
+		if ( ! filter_var( $field['has_price'], FILTER_VALIDATE_BOOLEAN ) ) {
+			return $field;
+		}
 
-			if ( $args['label'] && 'checkbox' != $args['type'] ) {
-				$field_html .= '<legend for="' . esc_attr( $label_id ) . '" class="' . esc_attr( implode( ' ', $args['label_class'] ) ) .'">' . $args['label'] . $required . '</legend>';
-			}
+		$price            = $field['price'] ?? '';
+		$calculation_type = $field['calculation_type'] ?? '';
 
-			$field_html .= $field;
+		$processed_price = $this->get_processed_price_data( $price, $field['price_type'], $calculation_type, $product );
 
-			if ( $args['description'] ) {
-				$field_html .= '<span class="description">' . esc_html( $args['description'] ) . '</span>';
-			}
-
-			$container_class = esc_attr( implode( ' ', $args['class'] ) );
-			$container_id = esc_attr( $args['id'] ) . '_field';
-
-			$after = ! empty( $args['clear'] ) ? '<div class="clear"></div>' : '';
-
-			$field = sprintf( $field_container, $container_class, $container_id, $field_html ) . $after;
+		if ( $processed_price !== null ) {
+			$field['price_value']        = $processed_price['price_value'];
+			$field['price_display']      = $processed_price['price_display'];
+			$field['price_label_format'] = $this->get_price_label_format( $processed_price['price_value'], $field );
 		}
 
 		return $field;
 	}
 
 	/**
-	 * @param array $field
+	* Process prices for field options.
+	*
+	* @param array<string, mixed> $field
+	* @param WC_Product $product
+	*
+	* @return array<string, mixed>
+	*/
+	private function process_field_options_prices( array $field, WC_Product $product ): array {
+		$options = $field['options'] ?? [];
+
+		if ( ! filter_var( $field['has_price_in_options'], FILTER_VALIDATE_BOOLEAN ) ) {
+			return $options;
+		}
+
+		$price_values = $field['price_values'] ?? [];
+
+		foreach ( $options as $option_key => $option ) {
+			// for backward compatibility (with our price label filter) lets also add the field id to the option data
+			// this way the label can be filtered by the field id and not just the option value
+			$option['id']           = $field['id'] ?? '';
+			$options[ $option_key ] = $this->process_single_option_price(
+				$option,
+				$price_values,
+				$product
+			);
+		}
+
+		return $options;
+	}
+
+	/**
+	 * Process price for a single option.
+	 *
+	 * @param array<string, mixed> $option
+	 * @param array<string, mixed> $price_values
 	 * @param WC_Product $product
 	 *
-	 * @return string
+	 * @return array<string, mixed>
 	 */
-    public function create_field( array $field, WC_Product $product ) {
-        $args = array(
-            'type'          => $field['type'],
-            'label'         => $field['title'],
-            'placeholder'   => isset( $field['placeholder'] ) && $field['placeholder'] != '' ? $field['placeholder'] : '',
-            'class'         => isset( $field['css_class'] ) ? array( $field['css_class'] ) : array( '' ),
-        );
-        $key = $field['id'];
-        $field_type = $this->get_field_type( $field['type'] );
-        $value = '';
-        if ( isset( $_POST[$field['id']] ) ) {
-	        if ( isset( $field['type'] ) && FPF_Product_Fields::TYPE_TEXTAREA === $field['type'] ) {
-		        $value = sanitize_textarea_field( wp_unslash( $_POST[ $field['id'] ] ) );
-	        } else {
-		        $value = sanitize_text_field( wp_unslash( $_POST[ $field['id'] ] ) );
-	        }
-        }
-        if ( $field_type['has_price'] ) {
-            if ( !isset( $field['price_type'] ) ) {
-	            $field['price_type'] = 'fixed';
-            }
-            if ( isset( $field['price_type'] ) && $field['price_type'] != '' && isset( $field['price'] ) && $field['price'] != '' ) {
-                $price = $this->product_price->calculate_price( floatval( $field['price'] ), $field['price_type'], $product );
-                $price_to_display = $this->product_price->wc_price( $this->product_price->prepare_price_to_display( $product, $price ) );
-	            $args['label'] .= ' <span id="' . $key . '_price">(' . $price_to_display . ')</span>';
-            }
-        }
-        if ( $field_type['has_options'] ) {
-            $options = array();
-            if ( is_array( $field['options'] ) ) {
-                foreach ( $field['options'] as $option ) {
-                    $options[$option['value']] = $option['label'];
-	                if ( $field_type['has_price_in_options'] ) {
-                        if ( isset( $option['price_type'] ) && $option['price_type'] != '' && isset( $option['price'] ) && $option['price'] != '' ) {
-	                        $price                       = $this->product_price->calculate_price( floatval( $option['price'] ), $option['price_type'], $product );
-	                        $price_to_display            = $this->product_price->wc_price( $this->product_price->prepare_price_to_display( $product, $price ) );
-	                        if ( $field['type'] == 'radio' ) {
-		                        $options[ $option['value'] ] .= ' <span id="' . $key . '_' . $option['value'] . '_price">(' . $price_to_display . ')</span>';
-	                        }
-	                        else {
-		                        $options[ $option['value'] ] .= ' (' . $price_to_display . ')';
-                            }
-                        }
-                    }
-                }
-            }
-            $args['options'] = $options;
-        }
-        if ( isset( $field['max_length'] ) ) {
-            $args['custom_attributes'] = array( 'maxlength' => $field['max_length'] );
-        }
-        if ( $field_type['has_required'] && isset( $field['required'] ) && $field['required'] == '1' ) {
-            $args['label'] .= ' <abbr class="required" title="' . __( 'Required field', 'flexible-product-fields' ) . '">*</abbr>';
-            $args['class'][] = 'fpf-required';
-        }
-        $args['input_class'] = array( 'fpf-input-field' );
-	    if ( $field['type'] == 'fpfdate' ) {
-	        if ( empty( $args['custom_attributes'] ) ) {
-		        $args['custom_attributes'] = array();
-            }
-		    $args['custom_attributes']['date_format'] = $field['date_format'];
-		    $args['custom_attributes']['days_before'] = '';
-		    if ( isset( $field['days_before'] ) ) {
-			    $args['custom_attributes']['days_before'] = $field['days_before'];
-			    if ( $field['days_before'] == '0' ) {
-				    $args['custom_attributes']['days_before'] = '00';
-			    }
-		    }
-		    $args['custom_attributes']['days_after'] = '';
-		    if ( isset( $field['days_after'] ) ) {
-			    $args['custom_attributes']['days_after'] = $field['days_after'];
-			    if ( $field['days_after'] == '0' ) {
-				    $args['custom_attributes']['days_after'] = '00';
-			    }
-		    }
-	    }
-        if ( $field['type'] == 'heading' ) {
-	        $class = implode( '', $args['class'] );
-            $ret = $this->_plugin->load_template(
-            	'heading',
-	            'fields',
-	            array(
-	            	'title' => $field['title'],
-		            'type' => $field['type'],
-		            'args' => $args,
-		            'key' => $key,
-		            'class' => $class,
-	            )
-            );
-        }
-	    else if ( $field['type'] == 'fpfdate' ) {
-		    $ret = $this->_plugin->load_template( 'date', 'fields', array( 'key' => $key, 'args' => $args, 'value' => $value, 'type' => $field['type'] ) );
-	    }
-        else if ( $field['type'] == 'radio' ) {
-            add_filter( 'woocommerce_form_field_radio', array( $this, 'woocommerce_form_field_radio' ), 10, 4 );
-	        $ret = $this->_plugin->load_template( $field['type'], 'fields', array( 'key' => $key, 'args' => $args, 'value' => $value, 'type' => $field['type'] ) );
-	        remove_filter( 'woocommerce_form_field_radio', array( $this, 'woocommerce_form_field_radio' ), 10 );
-        }
-        else {
-            $ret = $this->_plugin->load_template( $field['type'], 'fields', array( 'key' => $key, 'args' => $args, 'value' => $value, 'type' => $field['type'] ) );
-        }
-        return $ret;
-    }
+	private function process_single_option_price(
+		array $option,
+		array $price_values,
+		WC_Product $product
+	): array {
+		$option['price_value'] = 0;
+
+		$option_value            = $option['value'] ?? null;
+		$option_price_type       = $price_values[ $option_value ]['price_type'] ?? ( $option['price_type'] ?? '' );
+		$option_price_value      = $price_values[ $option_value ]['price'] ?? ( $option['price'] ?? '' );
+		$option_calculation_type = $price_values[ $option_value ]['calculation_type'] ?? ( $option['calculation_type'] ?? '' );
+
+		$processed_price = $this->get_processed_price_data( $option_price_value, $option_price_type, $option_calculation_type, $product );
+
+		if ( $processed_price !== null ) {
+			$option['price_type']         = $option_price_type;
+			$option['price']              = $option_price_value;
+			$option['calculation_type']   = $option_calculation_type;
+			$option['price_value']        = $processed_price['price_value'];
+			$option['price_display']      = $processed_price['price_display'];
+			$option['price_label_format'] = $this->get_price_label_format( $processed_price['price_value'], $option );
+		}
+
+		return $option;
+	}
 
 	/**
-	 * @param bool|string $hook
-	 */
-    public function show_fields( $hook ) {
-        global $product;
-        $fields = $this->create_fields_for_product( $product, $hook );
-        if ( count( $fields['display_fields'] ) ) {
-            echo $this->_plugin->load_template( $hook, 'hooks', array( 'fields' => $fields['display_fields'] ) );
-        }
-    }
-
-	/**
-     * Translate fields titles and labels.
-     *
-	 * @param array $fields
+	 * Process price data based on provided settings.
 	 *
-	 * @return array
+	 * @param string      $price            Price value string.
+	 * @param string      $price_type       Price type.
+	 * @param string      $calculation_type Calculation type.
+	 * @param WC_Product  $product          Product object.
+	 * @return array{price_value: float, price_display: string}|null Processed price data or null if invalid.
 	 */
-    private function translate_fields_titles_and_labels( array $fields ) {
-	    foreach ( $fields['fields'] as $key => $field ) {
-	        $field['title'] = wpdesk__( $field['title'], 'flexible-product-fields' );
-	        if ( isset( $field['placeholder'] ) ) {
-		        $field['placeholder'] = wpdesk__( $field['placeholder'], 'flexible-product-fields' );
-	        }
-		    if ( $field['has_options'] ) {
-			    foreach ( $field['options'] as $option_key => $option ) {
-				    $field['options'][ $option_key ]['label'] = wpdesk__( $option['label'], 'flexible-product-fields' );
-			    }
-		    }
-		    $fields['fields'][ $key ] = $field;
-        }
-        return $fields;
-    }
+	private function get_processed_price_data( string $price, string $price_type, string $calculation_type, WC_Product $product ): ?array {
+		if ( ! $this->product_price->is_valid_pricing_settings( $price_type, $price, $calculation_type ) ) {
+			return null;
+		}
+
+		$price_value = $this->product_price->calculate_price(
+			(float) $price,
+			$price_type,
+			$product,
+			$calculation_type
+		);
+
+		return [
+			'price_value'   => $price_value,
+			'price_display' => $this->product_price->prepare_price_to_display( $product, $price_value ),
+		];
+	}
 
 	/**
-	 * Fired by woocommerce_before_add_to_cart_button hook.
+	 * @param float $price_value
+	 * @param array<string, mixed> $field
 	 */
-    public function woocommerce_before_add_to_cart_button() {
-        /** Prevent display fields more than once. Action may be fired by other third party plugins, ie. Woocommerce Subscriptions */
-        if ( $this->is_woocommerce_before_add_to_cart_button_fired ) {
-            return;
-        }
-	    $this->is_woocommerce_before_add_to_cart_button_fired = true;
-        global $product;
-	    $product_extended_info = new FPF_Product_Extendend_Info( $product );
-        if ( $product_extended_info->is_type_grouped() ) {
-            return;
-        }
-        $this->show_fields( 'woocommerce_before_add_to_cart_button' );
-        echo $this->_plugin->load_template( 'display', 'totals', array() );
-        $fields = $this->translate_fields_titles_and_labels( $this->get_translated_fields_for_product( $product ) );
-        foreach ( $fields['fields'] as $key => $field ) {
-            $fields['fields'][$key]['price_value'] = 0;
-            if ( !isset( $field['price_type'] ) ) {
-	            $field['price_type'] = 'fixed';
-	            $fields['fields'][$key]['price_type'] = 'fixed';
-            }
-            if ( $field['has_price'] && isset($field['price_type']) && $field['price_type'] != '' && isset($field['price']) && $field['price'] != '' ) {
-            	$price_value = $this->product_price->calculate_price( floatval($field['price']), $field['price_type'], $product );
-                $fields['fields'][$key]['price_value'] = $price_value;
-	            $fields['fields'][$key]['price_display'] = $this->product_price->prepare_price_to_display( $product, $price_value );
-            }
-            if ( $field['has_options'] ) {
-                foreach ( $fields['fields'][$key]['options'] as $option_key => $option ) {
-                    $fields['fields'][$key]['options'][$option_key]['price_value'] = 0;
-	                if ( $field['has_price_in_options'] ) {
-                        if ( isset($option['price_type']) && $option['price_type'] != '' && isset($option['price']) && $option['price'] != '' ) {
-                        	$price_value = $this->product_price->calculate_price( floatval( $option['price'] ), $option['price_type'], $product );
-	                        $fields['fields'][ $key ]['options'][ $option_key ]['price_value']   = $price_value;
-	                        $fields['fields'][ $key ]['options'][ $option_key ]['price_display'] = $this->product_price->prepare_price_to_display( $product, $price_value );
-                        }
-                    }
-                }
-            }
-        }
-        $tax_display_mode = get_option( 'woocommerce_tax_display_shop' );
-        if ( $tax_display_mode == 'excl' ) {
-	        $product_price = wpdesk_get_price_excluding_tax( $product );
-        }
-        else {
-	        $product_price = wpdesk_get_price_including_tax( $product );
-        }
-        ?>
-        <script type="text/javascript">
-            var fpf_fields = <?php echo json_encode( $fields['fields'] ); ?>;
-            var fpf_product_price = <?php echo json_encode( $product_price ); ?>;
-        </script>
-        <?php
-    }
+	private function get_price_label_format( float $price_value, array $field ): string {
+		/**
+		 * Filters the price label format.
+		 *
+		 * @param string $format The price label format.
+		 * @param float  $price_value The price value.
+		 * @param array<string, mixed> $field The field data.
+		 */
+		return apply_filters( 'flexible_product_fields/field_args/label_price', '(%s)', $price_value, $field );
+	}
 
-	/**
-	 *
-	 */
-    public function woocommerce_after_add_to_cart_button() {
-	    global $product;
-	    $product_extended_info = new FPF_Product_Extendend_Info( $product );
-	    if ( $product_extended_info->is_type_grouped() ) {
-		    return;
-	    }
-        $this->show_fields( 'woocommerce_after_add_to_cart_button' );
-    }
-
-
+	public function get_product_price_data( WC_Product $product ): string {
+		$tax_display_mode = get_option( 'woocommerce_tax_display_shop' );
+		if ( $tax_display_mode === 'excl' ) {
+			$product_price = wpdesk_get_price_excluding_tax( $product );
+		} else {
+			$product_price = wpdesk_get_price_including_tax( $product );
+		}
+		return (string) $product_price;
+	}
 }

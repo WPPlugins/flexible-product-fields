@@ -2,15 +2,15 @@
 
 namespace VendorFPF;
 
-if (!\interface_exists('VendorFPF\\WPDesk_Requirement_Checker')) {
-    require_once 'Requirement_Checker.php';
+if (!\interface_exists('VendorFPF\WPDesk_Requirement_Checker')) {
+    require_once __DIR__ . '/Requirement_Checker.php';
 }
-if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
+if (!\class_exists('VendorFPF\WPDesk_Basic_Requirement_Checker')) {
     /**
      * Checks requirements for plugin
      * have to be compatible with PHP 5.3.x
      */
-    class WPDesk_Basic_Requirement_Checker implements \VendorFPF\WPDesk_Requirement_Checker
+    class WPDesk_Basic_Requirement_Checker implements WPDesk_Requirement_Checker
     {
         const EXTENSION_NAME_OPENSSL = 'openssl';
         const HOOK_ADMIN_NOTICES_ACTION = 'admin_notices';
@@ -21,8 +21,10 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
         const PLUGIN_INFO_VERSION = 'version';
         const PLUGIN_INFO_FAKE_REQUIRED_MINIMUM_VERSION = '0.0';
         const PLUGIN_INFO_APPEND_PLUGIN_DATA = 'required_version';
-        const PLUGIN_INFO_TRANSIENT_NAME = 'require_plugins_data';
-        const PLUGIN_INFO_TRANSIENT_EXPIRATION_TIME = 16;
+        const PLUGIN_INFO_TRANSIENT_NAME = 'wpdesk_requirements_plugins_data';
+        const CACHE_TIME = 16;
+        const EXPIRATION_TIME = 'expiration_time';
+        const PLUGINS = 'plugins';
         /** @var string */
         protected $plugin_name;
         /** @var string */
@@ -37,6 +39,8 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
         private $min_openssl_version = null;
         /** @var array */
         protected $plugin_require;
+        /** @var array */
+        protected $class_require;
         /** @var bool */
         protected $should_check_plugin_versions = \false;
         /** @var array */
@@ -48,23 +52,30 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
         /** @var @string */
         private $text_domain;
         /**
+         * @var mixed|true
+         */
+        private $use_transients;
+        /**
          * @param string $plugin_file
          * @param string $plugin_name
          * @param string $text_domain
          * @param string $php_version
          * @param string $wp_version
+         * @param bool   $use_transients
          */
-        public function __construct($plugin_file, $plugin_name, $text_domain, $php_version, $wp_version)
+        public function __construct($plugin_file, $plugin_name, $text_domain, $php_version, $wp_version, $use_transients = \true)
         {
             $this->plugin_file = $plugin_file;
             $this->plugin_name = $plugin_name;
             $this->text_domain = $text_domain;
+            $this->use_transients = $use_transients;
             $this->set_min_php_require($php_version);
             $this->set_min_wp_require($wp_version);
             $this->plugin_require = array();
             $this->module_require = array();
             $this->setting_require = array();
             $this->notices = array();
+            $this->class_require = array();
         }
         /**
          * @param string $version
@@ -136,6 +147,20 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
             return $this;
         }
         /**
+         * Add a class to require list.
+         *
+         * @param string $class_name       Name of the class.
+         * @param string $plugin_nice_name Nice plugin name for better looks in notice.
+         *
+         * @return $this
+         *
+         */
+        public function add_class_require($class_name, $plugin_nice_name)
+        {
+            $this->class_require[$class_name] = $plugin_nice_name;
+            return $this;
+        }
+        /**
          * @param string $module_name
          * @param string $nice_name Nice module name for better looks in notice
          *
@@ -178,20 +203,21 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
         {
             $notices = array();
             if (!self::is_php_at_least($this->min_php_version)) {
-                $notices[] = $this->prepare_notice_message(\sprintf(\__('The &#8220;%s&#8221; plugin cannot run on PHP versions older than %s. Please contact your host and ask them to upgrade.', $this->get_text_domain()), \esc_html($this->plugin_name), $this->min_php_version));
+                $notices[] = $this->prepare_notice_message(\sprintf(\__('The &#8220;%s&#8221; plugin cannot run on PHP versions older than %s. Please contact your host and ask them to upgrade.', 'flexible-product-fields'), \esc_html($this->plugin_name), $this->min_php_version));
             }
             if (!self::is_wp_at_least($this->min_wp_version)) {
-                $notices[] = $this->prepare_notice_message(\sprintf(\__('The &#8220;%s&#8221; plugin cannot run on WordPress versions older than %s. Please update WordPress.', $this->get_text_domain()), \esc_html($this->plugin_name), $this->min_wp_version));
+                $notices[] = $this->prepare_notice_message(\sprintf(\__('The &#8220;%s&#8221; plugin cannot run on WordPress versions older than %s. Please update WordPress.', 'flexible-product-fields'), \esc_html($this->plugin_name), $this->min_wp_version));
             }
             if ($this->min_wc_version !== null && $this->can_check_plugin_version() && !self::is_wc_at_least($this->min_wc_version)) {
-                $notices[] = $this->prepare_notice_message(\sprintf(\__('The &#8220;%s&#8221; plugin cannot run on WooCommerce versions older than %s. Please update WooCommerce.', $this->get_text_domain()), \esc_html($this->plugin_name), $this->min_wc_version));
+                $notices[] = $this->prepare_notice_message(\sprintf(\__('The &#8220;%s&#8221; plugin cannot run on WooCommerce versions older than %s. Please update WooCommerce.', 'flexible-product-fields'), \esc_html($this->plugin_name), $this->min_wc_version));
             }
             if ($this->min_openssl_version !== null && !self::is_open_ssl_at_least($this->min_openssl_version)) {
-                $notices[] = $this->prepare_notice_message(\sprintf(\__('The &#8220;%s&#8221; plugin cannot run without OpenSSL module version at least %s. Please update OpenSSL module.', $this->get_text_domain()), \esc_html($this->plugin_name), '0x' . \dechex($this->min_openssl_version)));
+                $notices[] = $this->prepare_notice_message(\sprintf(\__('The &#8220;%s&#8221; plugin cannot run without OpenSSL module version at least %s. Please update OpenSSL module.', 'flexible-product-fields'), \esc_html($this->plugin_name), '0x' . \dechex($this->min_openssl_version)));
             }
             $notices = $this->append_plugin_require_notices($notices);
             $notices = $this->append_module_require_notices($notices);
             $notices = $this->append_settings_require_notices($notices);
+            $notices = $this->append_class_require_notices($notices);
             if ($this->should_check_plugin_versions) {
                 $notices = $this->check_minimum_require_plugins_version_and_append_notices($notices);
             }
@@ -228,7 +254,11 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
          */
         public static function is_wp_at_least($min_version)
         {
-            return \version_compare(\get_bloginfo('version'), $min_version, '>=');
+            $wp_version = \get_bloginfo('version');
+            if ($wp_version === null || $wp_version === '') {
+                return \false;
+            }
+            return \version_compare($wp_version, $min_version, '>=');
         }
         /**
          * Are plugins loaded so we can check the version
@@ -248,7 +278,10 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
          */
         public static function is_wc_at_least($min_version)
         {
-            return \defined('WC_VERSION') && \version_compare(\WC_VERSION, $min_version, '>=');
+            if (!\defined('WC_VERSION') || \WC_VERSION === null || \WC_VERSION === '') {
+                return \false;
+            }
+            return \version_compare(\WC_VERSION, $min_version, '>=');
         }
         /**
          * Checks if ssl version is valid
@@ -273,8 +306,8 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
             $required_plugins = $this->retrieve_required_plugins_data();
             if (\count($required_plugins) > 0) {
                 foreach ($required_plugins as $plugin) {
-                    if (\version_compare($plugin['Version'], $plugin[self::PLUGIN_INFO_APPEND_PLUGIN_DATA], '<')) {
-                        $notices[] = $this->prepare_notice_message(\sprintf(\__('The &#8220;%s&#8221; plugin requires at least %s version of %s to work correctly. Please update it', $this->get_text_domain()), \esc_html($this->plugin_name), $plugin[self::PLUGIN_INFO_APPEND_PLUGIN_DATA], $plugin['Name']));
+                    if (isset($plugin['Version']) && $plugin['Version'] !== null && $plugin['Version'] !== '' && \version_compare($plugin['Version'], $plugin[self::PLUGIN_INFO_APPEND_PLUGIN_DATA], '<')) {
+                        $notices[] = $this->prepare_notice_message(\sprintf(\__('The &#8220;%1$s&#8221; plugin requires at least %2$s version of %3$s to work correctly. Please update it to its latest release.', 'flexible-product-fields'), \esc_html($this->plugin_name), $plugin[self::PLUGIN_INFO_APPEND_PLUGIN_DATA], $plugin['Name']));
                     }
                 }
             }
@@ -283,19 +316,64 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
         /**
          * Check the plugins directory and retrieve all plugin files with plugin data.
          *
+         * @param bool $use_transients
+         *
          * @return array In format [ 'plugindir/pluginfile.php' => ['Name' => 'Plugin Name', 'Version' => '1.0.1', ...],  ]
          */
-        private static function retrieve_plugins_data_in_transient()
+        private static function retrieve_plugins_data_in_transient($use_transients = \true)
         {
-            $plugins = \get_transient(self::PLUGIN_INFO_TRANSIENT_NAME);
+            $current_time = \time();
+            $plugins = self::get_plugins_data_from_cache($use_transients, $current_time);
             if ($plugins === \false) {
-                if (!\function_exists('get_plugins')) {
+                static $never_executed = \true;
+                if ($never_executed) {
+                    $never_executed = \false;
+                    /** Required when WC starts later and these data should be in cache */
+                    \add_filter('extra_plugin_headers', function ($headers = array()) {
+                        $headers[] = 'WC tested up to';
+                        $headers[] = 'WC requires at least';
+                        $headers[] = 'Woo';
+                        return \array_unique($headers);
+                    });
+                }
+                if (!\function_exists('get_plugins') && !\function_exists('VendorFPF\get_plugins')) {
                     require_once \ABSPATH . '/wp-admin/includes/plugin.php';
                 }
                 $plugins = \function_exists('get_plugins') ? \get_plugins() : array();
-                \set_transient(self::PLUGIN_INFO_TRANSIENT_NAME, $plugins, self::PLUGIN_INFO_TRANSIENT_EXPIRATION_TIME);
+                self::update_plugins_data_in_cache($plugins, $use_transients, $current_time);
             }
             return $plugins;
+        }
+        /**
+         * @param bool $use_transients
+         * @param int $current_time
+         *
+         * @return array|false
+         */
+        private static function get_plugins_data_from_cache($use_transients, $current_time)
+        {
+            if ($use_transients) {
+                return \get_transient(self::PLUGIN_INFO_TRANSIENT_NAME);
+            } else {
+                $plugins_option_value = \get_option(self::PLUGIN_INFO_TRANSIENT_NAME);
+                if (\is_array($plugins_option_value) && isset($plugins_option_value[self::EXPIRATION_TIME], $plugins_option_value[self::PLUGINS]) && (int) $plugins_option_value[self::EXPIRATION_TIME] > $current_time) {
+                    return $plugins_option_value[self::PLUGINS];
+                }
+            }
+            return \false;
+        }
+        /**
+         * @param array $plugins
+         * @param bool $use_transients
+         * @param int $current_time
+         */
+        private static function update_plugins_data_in_cache($plugins, $use_transients, $current_time)
+        {
+            if ($use_transients) {
+                \set_transient(self::PLUGIN_INFO_TRANSIENT_NAME, $plugins, self::CACHE_TIME);
+            } else {
+                \update_option(self::PLUGIN_INFO_TRANSIENT_NAME, array(self::EXPIRATION_TIME => $current_time + self::CACHE_TIME, self::PLUGINS => $plugins));
+            }
         }
         /**
          * Check the plugins directory and retrieve all required plugin files with plugin data.
@@ -305,7 +383,7 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
         private function retrieve_required_plugins_data()
         {
             $require_plugins = array();
-            $plugins = self::retrieve_plugins_data_in_transient();
+            $plugins = self::retrieve_plugins_data_in_transient($this->use_transients);
             if (\is_array($plugins)) {
                 if (\count($plugins) > 0) {
                     if (!empty($this->plugin_require)) {
@@ -335,12 +413,27 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
                     if (isset($plugin_info['repository_url'])) {
                         $notice = $this->prepare_plugin_repository_require_notice($plugin_info);
                     } elseif (!self::is_wp_plugin_active($plugin_name)) {
-                        $notice = $this->prepare_notice_message(\sprintf(\__('The &#8220;%s&#8221; plugin cannot run without %s active. Please install and activate %s plugin.', $this->get_text_domain()), \esc_html($this->plugin_name), \esc_html(\basename($plugin_info[self::PLUGIN_INFO_KEY_NICE_NAME])), \esc_html(\basename($plugin_info[self::PLUGIN_INFO_KEY_NICE_NAME]))));
+                        $notice = $this->prepare_notice_message(\sprintf(\__('The &#8220;%s&#8221; plugin cannot run without %s active. Please install and activate %s plugin.', 'flexible-product-fields'), \esc_html($this->plugin_name), \esc_html(\basename($plugin_info[self::PLUGIN_INFO_KEY_NICE_NAME])), \esc_html(\basename($plugin_info[self::PLUGIN_INFO_KEY_NICE_NAME]))));
                     }
                     if ($notice !== null) {
                         $notices[] = $notice;
                     }
                 }
+            }
+            return $notices;
+        }
+        /**
+         * @param array $notices
+         *
+         * @return array
+         */
+        private function append_class_require_notices($notices)
+        {
+            foreach ($this->class_require as $class_name => $plugin_nice_name) {
+                if (\class_exists($class_name)) {
+                    continue;
+                }
+                $notices[] = $this->prepare_notice_message(\sprintf('The &#8220;%s&#8221; plugin cannot run without %s active. Please install and activate %s plugin.', \esc_html($this->plugin_name), \esc_html($plugin_nice_name), \esc_html($plugin_nice_name)));
             }
             return $notices;
         }
@@ -353,24 +446,11 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
          */
         private function prepare_plugin_repository_install_url($plugin_info)
         {
-            $slug = \basename($plugin_info[self::PLUGIN_INFO_KEY_NAME]);
+            $slug = \basename(\explode('/', $plugin_info[self::PLUGIN_INFO_KEY_NAME])[0]);
             $install_url = \self_admin_url('update.php?action=install-plugin&plugin=' . $slug);
             if (\function_exists('wp_nonce_url') && \function_exists('wp_create_nonce')) {
                 $install_url = \wp_nonce_url($install_url, 'install-plugin_' . $slug);
             }
-            \add_filter('plugins_api', function ($api, $action, $args) use($plugin_info, $slug) {
-                if ('plugin_information' !== $action || \false !== $api || !isset($args->slug) || $slug !== $args->slug) {
-                    return $api;
-                }
-                $api = new \stdClass();
-                $api->name = $plugin_info['nice_name'];
-                // self in closures requires 5.4
-                $api->version = $plugin_info['version'];
-                // self in closures requires 5.4
-                $api->download_link = \esc_url($plugin_info['repository_url']);
-                // self in closures requires 5.4
-                return $api;
-            }, 10, 3);
             return $install_url;
         }
         /**
@@ -383,15 +463,15 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
             $name = $plugin_info[self::PLUGIN_INFO_KEY_NAME];
             $nice_name = $plugin_info[self::PLUGIN_INFO_KEY_NICE_NAME];
             if (!self::is_wp_plugin_active($name)) {
-                if (!self::is_wp_plugin_installed($name)) {
+                if (!self::is_wp_plugin_installed($name, $this->use_transients)) {
                     $install_url = $this->prepare_plugin_repository_install_url($plugin_info);
-                    return $this->prepare_notice_message(\sprintf(\wp_kses(\__('The &#8220;%s&#8221; plugin requires free %s plugin. <a href="%s">Install %s →</a>', $this->get_text_domain()), array('a' => array('href' => array()))), $this->plugin_name, $nice_name, \esc_url($install_url), $nice_name));
+                    return $this->prepare_notice_message(\sprintf(\wp_kses(\__('The &#8220;%s&#8221; plugin requires free %s plugin. <a href="%s">Install %s</a>', 'flexible-product-fields'), array('a' => array('href' => array()))), $this->plugin_name, $nice_name, \esc_url($install_url), $nice_name));
                 }
                 $activate_url = 'plugins.php?action=activate&plugin=' . \urlencode($plugin_info[self::PLUGIN_INFO_KEY_NAME]) . '&plugin_status=all&paged=1&s';
                 if (\function_exists('wp_create_nonce')) {
                     $activate_url .= '&_wpnonce=' . \urlencode(\wp_create_nonce('activate-plugin_' . $name));
                 }
-                return $this->prepare_notice_message(\sprintf(\wp_kses(\__('The &#8220;%s&#8221; plugin requires activating %s plugin. <a href="%s">Activate %s →</a>', $this->get_text_domain()), array('a' => array('href' => array()))), $this->plugin_name, $nice_name, \esc_url(\admin_url($activate_url)), $nice_name));
+                return $this->prepare_notice_message(\sprintf(\wp_kses(\__('The &#8220;%s&#8221; plugin requires activating %s plugin. <a href="%s">Activate %s</a>', 'flexible-product-fields'), array('a' => array('href' => array()))), $this->plugin_name, $nice_name, \esc_url(\admin_url($activate_url)), $nice_name));
             }
             return null;
         }
@@ -414,12 +494,13 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
          * Checks if plugin is installed. Needs to be enabled in deferred way.
          *
          * @param string $plugin_file
+         * @param bool   $use_transients
          *
          * @return bool
          */
-        public static function is_wp_plugin_installed($plugin_file)
+        public static function is_wp_plugin_installed($plugin_file, $use_transients = \false)
         {
-            $plugins_data = self::retrieve_plugins_data_in_transient();
+            $plugins_data = self::retrieve_plugins_data_in_transient($use_transients);
             return \array_key_exists($plugin_file, (array) $plugins_data);
         }
         /**
@@ -432,7 +513,7 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
             if (\count($this->module_require) > 0) {
                 foreach ($this->module_require as $module_name => $nice_module_name) {
                     if (!self::is_module_active($module_name)) {
-                        $notices[] = $this->prepare_notice_message(\sprintf(\__('The &#8220;%s&#8221; plugin cannot run without %s php module installed. Please contact your host and ask them to install %s.', $this->get_text_domain()), \esc_html($this->plugin_name), \esc_html(\basename($nice_module_name)), \esc_html(\basename($nice_module_name))));
+                        $notices[] = $this->prepare_notice_message(\sprintf(\__('The &#8220;%s&#8221; plugin cannot run without %s PHP module installed. Please contact your host and ask them to install %s.', 'flexible-product-fields'), \esc_html($this->plugin_name), \esc_html(\basename($nice_module_name)), \esc_html(\basename($nice_module_name))));
                     }
                 }
             }
@@ -457,7 +538,7 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
             if (\count($this->setting_require) > 0) {
                 foreach ($this->setting_require as $setting => $value) {
                     if (!self::is_setting_set($setting, $value)) {
-                        $notices[] = $this->prepare_notice_message(\sprintf(\__('The &#8220;%s&#8221; plugin cannot run without %s php setting set to %s. Please contact your host and ask them to set %s.', $this->get_text_domain()), \esc_html($this->plugin_name), \esc_html(\basename($setting)), \esc_html(\basename($value)), \esc_html(\basename($setting))));
+                        $notices[] = $this->prepare_notice_message(\sprintf(\__('The &#8220;%s&#8221; plugin cannot run without %s PHP setting set to %s. Please contact your host and ask them to set %s.', 'flexible-product-fields'), \esc_html($this->plugin_name), \esc_html(\basename($setting)), \esc_html(\basename($value)), \esc_html(\basename($setting))));
                     }
                 }
             }
@@ -509,27 +590,28 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
         {
             if (isset($this->plugin_file)) {
                 \deactivate_plugins(\plugin_basename($this->plugin_file));
-                \delete_transient(self::PLUGIN_INFO_TRANSIENT_NAME);
+                $this->clear_plugin_info_data();
             }
         }
         /**
          * Triggers the transient delete after plugin deactivated
          *
-         *@return void
+         * @return void
          */
         public function transient_delete_on_plugin_version_changed()
         {
-            \add_action(self::HOOK_PLUGIN_DEACTIVATED_ACTION, array($this, 'handle_transient_delete_action'));
-            \add_action(self::HOOK_PLUGIN_ACTIVATED_ACTION, array($this, 'handle_transient_delete_action'));
+            \add_action(self::HOOK_PLUGIN_DEACTIVATED_ACTION, array($this, 'clear_plugin_info_data'));
+            \add_action(self::HOOK_PLUGIN_ACTIVATED_ACTION, array($this, 'clear_plugin_info_data'));
         }
         /**
          * Handles the transient delete
          *
          * @return void
          */
-        public function handle_transient_delete_action()
+        public function clear_plugin_info_data()
         {
             \delete_transient(self::PLUGIN_INFO_TRANSIENT_NAME);
+            \delete_option(self::PLUGIN_INFO_TRANSIENT_NAME);
         }
         /**
          * Should be called as WordPress action
@@ -541,7 +623,7 @@ if (!\class_exists('VendorFPF\\WPDesk_Basic_Requirement_Checker')) {
         public function handle_render_notices_action()
         {
             foreach ($this->notices as $notice) {
-                echo $notice;
+                echo \wp_kses_post($notice);
             }
         }
     }

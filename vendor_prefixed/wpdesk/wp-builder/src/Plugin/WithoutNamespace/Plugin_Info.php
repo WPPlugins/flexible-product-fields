@@ -2,13 +2,13 @@
 
 namespace VendorFPF;
 
-if (!\interface_exists('VendorFPF\\WPDesk_Translatable')) {
+if (!\interface_exists('VendorFPF\WPDesk_Translatable')) {
     require_once __DIR__ . '/Translatable.php';
 }
-if (!\interface_exists('VendorFPF\\WPDesk_Buildable')) {
+if (!\interface_exists('VendorFPF\WPDesk_Buildable')) {
     require_once __DIR__ . '/Buildable.php';
 }
-if (!\interface_exists('VendorFPF\\WPDesk_Has_Plugin_Info')) {
+if (!\interface_exists('VendorFPF\WPDesk_Has_Plugin_Info')) {
     require_once __DIR__ . '/Has_Plugin_Info.php';
 }
 /**
@@ -16,7 +16,7 @@ if (!\interface_exists('VendorFPF\\WPDesk_Has_Plugin_Info')) {
  *
  * have to be compatible with PHP 5.2.x
  */
-class WPDesk_Plugin_Info implements \VendorFPF\WPDesk_Translatable, \VendorFPF\WPDesk_Buildable, \VendorFPF\WPDesk_Has_Plugin_Info
+class WPDesk_Plugin_Info implements WPDesk_Translatable, WPDesk_Buildable, WPDesk_Has_Plugin_Info
 {
     /** @var string */
     private $plugin_file_name;
@@ -36,6 +36,10 @@ class WPDesk_Plugin_Info implements \VendorFPF\WPDesk_Translatable, \VendorFPF\W
     private $release_date;
     /** string */
     private $text_domain;
+    /**
+     * @var array
+     */
+    private $plugin_shops;
     /**
      * @return string
      */
@@ -161,5 +165,26 @@ class WPDesk_Plugin_Info implements \VendorFPF\WPDesk_Translatable, \VendorFPF\W
     public function set_text_domain($value)
     {
         $this->text_domain = $value;
+    }
+    /**
+     * @return array
+     */
+    public function get_plugin_shops()
+    {
+        return $this->plugin_shops;
+    }
+    /**
+     * @param array $plugin_shops
+     */
+    public function set_plugin_shops($plugin_shops)
+    {
+        $this->plugin_shops = $plugin_shops;
+    }
+    /**
+     * @return string
+     */
+    public function get_plugin_slug()
+    {
+        return \basename($this->get_plugin_dir());
     }
 }

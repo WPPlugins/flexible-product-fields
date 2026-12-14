@@ -14,7 +14,7 @@ namespace VendorFPF;
 if (!\defined('ABSPATH')) {
     exit;
 }
-if (!\class_exists('VendorFPF\\WPDesk_Tracker_Data_Provider_Wordpress')) {
+if (!\class_exists('VendorFPF\WPDesk_Tracker_Data_Provider_Wordpress')) {
     /**
      * Class WPDesk_Tracker_Data_Provider_Wordpress
      */
@@ -27,8 +27,9 @@ if (!\class_exists('VendorFPF\\WPDesk_Tracker_Data_Provider_Wordpress')) {
          */
         public function get_data()
         {
-            $wp_data = array();
-            $memory = \wc_let_to_num(\WP_MEMORY_LIMIT);
+            $wp_data = [];
+            $memory_limit = \defined('WP_MEMORY_LIMIT') ? \WP_MEMORY_LIMIT : \ini_get('memory_limit');
+            $memory = \wc_let_to_num($memory_limit);
             if (\function_exists('memory_get_usage')) {
                 $system_memory = \wc_let_to_num(@\ini_get('memory_limit'));
                 $memory = \max($memory, $system_memory);

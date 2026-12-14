@@ -1,5 +1,6 @@
 <?php
 
+declare (strict_types=1);
 /*
  * This file is part of the Monolog package.
  *
@@ -12,16 +13,18 @@ namespace VendorFPF\Monolog\Handler;
 
 use VendorFPF\Monolog\Logger;
 use VendorFPF\Monolog\Formatter\NormalizerFormatter;
+use VendorFPF\Monolog\Formatter\FormatterInterface;
 use VendorFPF\Doctrine\CouchDB\CouchDBClient;
 /**
  * CouchDB handler for Doctrine CouchDB ODM
  *
  * @author Markus Bachmann <markus.bachmann@bachi.biz>
  */
-class DoctrineCouchDBHandler extends \VendorFPF\Monolog\Handler\AbstractProcessingHandler
+class DoctrineCouchDBHandler extends AbstractProcessingHandler
 {
+    /** @var CouchDBClient */
     private $client;
-    public function __construct(\VendorFPF\Doctrine\CouchDB\CouchDBClient $client, $level = \VendorFPF\Monolog\Logger::DEBUG, $bubble = \true)
+    public function __construct(CouchDBClient $client, $level = Logger::DEBUG, bool $bubble = \true)
     {
         $this->client = $client;
         parent::__construct($level, $bubble);
@@ -29,12 +32,12 @@ class DoctrineCouchDBHandler extends \VendorFPF\Monolog\Handler\AbstractProcessi
     /**
      * {@inheritDoc}
      */
-    protected function write(array $record)
+    protected function write(array $record): void
     {
         $this->client->postDocument($record['formatted']);
     }
-    protected function getDefaultFormatter()
+    protected function getDefaultFormatter(): FormatterInterface
     {
-        return new \VendorFPF\Monolog\Formatter\NormalizerFormatter();
+        return new NormalizerFormatter();
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+declare (strict_types=1);
 /*
  * This file is part of the Monolog package.
  *
@@ -16,14 +17,16 @@ use VendorFPF\Monolog\Logger;
  *
  * @author Christophe Coevoet <stof@notk.org>
  */
-class ChromePHPFormatter implements \VendorFPF\Monolog\Formatter\FormatterInterface
+class ChromePHPFormatter implements FormatterInterface
 {
     /**
      * Translates Monolog log levels to Wildfire levels.
+     *
+     * @var array<int, 'log'|'info'|'warn'|'error'>
      */
-    private $logLevels = array(\VendorFPF\Monolog\Logger::DEBUG => 'log', \VendorFPF\Monolog\Logger::INFO => 'info', \VendorFPF\Monolog\Logger::NOTICE => 'info', \VendorFPF\Monolog\Logger::WARNING => 'warn', \VendorFPF\Monolog\Logger::ERROR => 'error', \VendorFPF\Monolog\Logger::CRITICAL => 'error', \VendorFPF\Monolog\Logger::ALERT => 'error', \VendorFPF\Monolog\Logger::EMERGENCY => 'error');
+    private $logLevels = [Logger::DEBUG => 'log', Logger::INFO => 'info', Logger::NOTICE => 'info', Logger::WARNING => 'warn', Logger::ERROR => 'error', Logger::CRITICAL => 'error', Logger::ALERT => 'error', Logger::EMERGENCY => 'error'];
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
     public function format(array $record)
     {
@@ -33,21 +36,24 @@ class ChromePHPFormatter implements \VendorFPF\Monolog\Formatter\FormatterInterf
             $backtrace = $record['extra']['file'] . ' : ' . $record['extra']['line'];
             unset($record['extra']['file'], $record['extra']['line']);
         }
-        $message = array('message' => $record['message']);
+        $message = ['message' => $record['message']];
         if ($record['context']) {
             $message['context'] = $record['context'];
         }
         if ($record['extra']) {
             $message['extra'] = $record['extra'];
         }
-        if (\count($message) === 1) {
-            $message = \reset($message);
+        if (count($message) === 1) {
+            $message = reset($message);
         }
-        return array($record['channel'], $message, $backtrace, $this->logLevels[$record['level']]);
+        return [$record['channel'], $message, $backtrace, $this->logLevels[$record['level']]];
     }
+    /**
+     * {@inheritDoc}
+     */
     public function formatBatch(array $records)
     {
-        $formatted = array();
+        $formatted = [];
         foreach ($records as $record) {
             $formatted[] = $this->format($record);
         }

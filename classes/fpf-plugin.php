@@ -5,20 +5,34 @@
  * @package Flexible Product Fields
  */
 
+use WPDesk\FPF\Free\Plugin as PluginFree;
+use VendorFPF\WPDesk\View\Renderer\Renderer;
+use VendorFPF\WPDesk\View\Resolver\DirResolver;
+use VendorFPF\WPDesk\View\Resolver\WPThemeResolver;
+use VendorFPF\WPDesk\View\Resolver\ChainResolver;
+use VendorFPF\WPDesk\View\Renderer\SimplePhpRenderer;
+use WPDesk\FPF\Free\Marketing\SupportPage;
+use WPDesk\FPF\Free\Service\TemplateFinder\TemplateFinder;
+use WPDesk\FPF\Free\Service\TemplateFinder\TemplateQuery;
+use WPDesk\FPF\Free\Service\TemplateFinder\TemplateQueryCacheInvalidation;
+use WPDesk\FPF\Free\Block\Settings\BlockTemplateSettings;
+use WPDesk\FPF\Free\Service\BookingCartFormatter;
+use WPDesk\FPF\Free\Service\FieldsDisplayerInterface;
+use WPDesk\FPF\Free\Service\FieldsDisplayer;
+
 /**
  * Plugin.
  */
 class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plugin\AbstractPlugin implements VendorFPF\WPDesk\PluginBuilder\Plugin\HookableCollection {
 
 	use VendorFPF\WPDesk\PluginBuilder\Plugin\HookableParent;
-	use VendorFPF\WPDesk\PluginBuilder\Plugin\TemplateLoad;
 
 	/**
 	 * Scripts version string.
 	 *
 	 * @var string
 	 */
-	private $scripts_version = FLEXIBLE_PRODUCT_FIELDS_VERSION . '.69';
+	private $scripts_version = FLEXIBLE_PRODUCT_FIELDS_VERSION . '.72';
 
 	/**
 	 * FPF product fields.
@@ -55,6 +69,25 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 	 */
 	private $fpf_post_type;
 
+	/**
+	 * Instance of new version main class of plugin.
+	 *
+	 * @var PluginFree
+	 */
+	private $plugin_free;
+
+	/**
+	 * @var Renderer
+	 */
+	private $renderer;
+
+	private TemplateFinder $template_finder;
+
+	private BookingCartFormatter $booking_formatter;
+
+	private FieldsDisplayerInterface $fields_displayer;
+
+	private string $plugin_path;
 
 	/**
 	 * Flexible_Invoices_Reports_Plugin constructor.
@@ -64,7 +97,8 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 	public function __construct( VendorFPF\WPDesk_Plugin_Info $plugin_info ) {
 		$this->plugin_info = $plugin_info;
 		parent::__construct( $this->plugin_info );
-
+		$this->renderer    = $this->get_renderer();
+		$this->plugin_free = new PluginFree( $plugin_info, $this, $this->renderer );
 	}
 
 	/**
@@ -73,177 +107,151 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 	public function init_base_variables() {
 		$this->plugin_url       = $this->plugin_info->get_plugin_url();
 		$this->plugin_path      = $this->plugin_info->get_plugin_dir();
-		$this->template_path    = $this->plugin_info->get_text_domain();
 		$this->plugin_namespace = $this->plugin_info->get_text_domain();
-		$this->template_path    = $this->plugin_info->get_text_domain();
+	}
+
+	private function get_renderer(): Renderer {
+		$resolver = new ChainResolver();
+		$resolver->appendResolver( new WPThemeResolver( 'flexible-product-fields' ) );
+		$resolver->appendResolver( new DirResolver( $this->plugin_path . '/templates/' ) );
+		return new SimplePhpRenderer( $resolver );
 	}
 
 	/**
 	 * Enqueue front scripts.
 	 */
 	public function wp_enqueue_scripts() {
-		$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
-		wp_register_style( 'fpf_front', trailingslashit( $this->get_plugin_assets_url() ) . 'css/front' . $suffix . '.css', array(), $this->scripts_version );
-		wp_enqueue_style( 'fpf_front' );
-		if ( is_singular( 'product' ) ) {
-			wp_register_script( 'accounting', WC()->plugin_url() . '/assets/js/accounting/accounting' . $suffix . '.js', array( 'jquery' ), $this->scripts_version );
-			wp_enqueue_script( 'fpf_product', trailingslashit( $this->get_plugin_assets_url() ) . 'js/fpf_product' . $suffix . '.js', array(
-				'jquery',
-				'accounting',
-			), $this->scripts_version );
-			if ( ! function_exists( 'get_woocommerce_price_format' ) ) {
-				$currency_pos = get_option( 'woocommerce_currency_pos' );
-				switch ( $currency_pos ) {
-					case 'left':
-						$format = '%1$s%2$s';
-						break;
-					case 'right':
-						$format = '%2$s%1$s';
-						break;
-					case 'left_space':
-						$format = '%1$s&nbsp;%2$s';
-						break;
-					case 'right_space':
-						$format = '%2$s&nbsp;%1$s';
-						break;
-				}
+		if ( ! is_singular( 'product' ) ) {
+			return;
+		}
 
-				$currency_format = esc_attr( str_replace( array( '%1$s', '%2$s' ), array( '%s', '%v' ), $format ) );
-			} else {
-				$currency_format = esc_attr( str_replace( array( '%1$s', '%2$s' ), array(
+		$product = wc_get_product( get_the_ID() );
+		if ( ! $product instanceof \WC_Product ) {
+			return;
+		}
+
+		$block_settings = $this->get_block_template_settings();
+
+		$this->enqueue_scripts( $product, $block_settings );
+	}
+
+
+	public function enqueue_scripts( \WC_Product $product, ?BlockTemplateSettings $block_settings = null ): void {
+		$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
+
+		wp_enqueue_style( 'fpf_front', trailingslashit( $this->get_plugin_assets_url() ) . 'css/front' . $suffix . '.css', [], $this->scripts_version );
+		wp_enqueue_script( 'fpf_product', trailingslashit( $this->get_plugin_assets_url() ) . 'js/fpf_product' . $suffix . '.js', [ 'jquery' ], $this->scripts_version );
+
+		wp_enqueue_style( 'fpf_new_front', trailingslashit( $this->get_plugin_assets_url() ) . 'css/new-front.css', [], $this->scripts_version );
+		wp_enqueue_script( 'fpf_new_front', trailingslashit( $this->get_plugin_assets_url() ) . 'js/new-front.js', [], $this->scripts_version, true );
+
+		wp_localize_script(
+			'fpf_product',
+			'fpf_product',
+			[
+				'total'                        => __( 'Total', 'flexible-product-fields' ),
+				'currency_format_num_decimals' => absint( get_option( 'woocommerce_price_num_decimals' ) ),
+				'currency_format_symbol'       => get_woocommerce_currency_symbol(),
+				'currency_format_decimal_sep'  => esc_attr( stripslashes( get_option( 'woocommerce_price_decimal_sep' ) ) ),
+				'currency_format_thousand_sep' => esc_attr( stripslashes( get_option( 'woocommerce_price_thousand_sep' ) ) ),
+				'currency_format'              => $this->get_currency_format(),
+				'fields_rules'                 => $this->fpf_product->get_logic_rules_for_product( $product, $block_settings ),
+				'fpf_fields'                   => $this->fpf_product->get_fields_data( $product, $block_settings ),
+				'fpf_product_price'            => $this->fpf_product->get_product_price_data( $product ),
+			]
+		);
+	}
+
+	private function get_currency_format(): string {
+		if ( ! function_exists( 'get_woocommerce_price_format' ) ) {
+			$currency_pos = get_option( 'woocommerce_currency_pos' );
+			switch ( $currency_pos ) {
+				case 'left':
+					$format = '%1$s%2$s';
+					break;
+				case 'right':
+					$format = '%2$s%1$s';
+					break;
+				case 'left_space':
+					$format = '%1$s&nbsp;%2$s';
+					break;
+				case 'right_space':
+					$format = '%2$s&nbsp;%1$s';
+					break;
+			}
+
+			return esc_attr( str_replace( [ '%1$s', '%2$s' ], [ '%s', '%v' ], $format ) );
+		}
+
+		return esc_attr(
+			str_replace(
+				[ '%1$s', '%2$s' ],
+				[
 					'%s',
 					'%v',
-				), get_woocommerce_price_format() ) );
-			}
-			$product = wc_get_product( get_the_ID() );
-			wp_localize_script( 'fpf_product', 'fpf_product',
-				array(
-					'total'                        => __( 'Total', 'flexible-product-fields' ),
-					'currency_format_num_decimals' => absint( get_option( 'woocommerce_price_num_decimals' ) ),
-					'currency_format_symbol'       => get_woocommerce_currency_symbol(),
-					'currency_format_decimal_sep'  => esc_attr( stripslashes( get_option( 'woocommerce_price_decimal_sep' ) ) ),
-					'currency_format_thousand_sep' => esc_attr( stripslashes( get_option( 'woocommerce_price_thousand_sep' ) ) ),
-					'currency_format'              => $currency_format,
-					'fields_rules'                 => $this->fpf_product->get_logic_rules_for_product( $product ),
-				)
-			);
-		}
+				],
+				get_woocommerce_price_format()
+			)
+		);
 	}
 
 	/**
-	 * Enqueue admin scripts.
+	 * Check if a block exists in the current template
 	 */
-	public function admin_enqueue_scripts() {
-		$pl       = get_locale() === 'pl_PL';
-		$pro_link = 'https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/?utm_source=Flexible%20Product%20Fields&utm_medium=Settings';
-		if ( $pl ) {
-			$pro_link = 'https://www.wpdesk.pl/sklep/flexible-product-fields-pro-woocommerce/?utm_source=Flexible%20Product%20Fields&utm_medium=Settings';
-		}
-		$screen = get_current_screen();
-		$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
-		if ( isset( $screen ) && ( 'edit-fpf_fields' === $screen->id || 'fpf_fields' === $screen->id ) ) {
+	public function has_block( string $block_name ): bool {
+		global $_wp_current_template_content;
 
-			wp_register_script( 'fpf_admin', trailingslashit( $this->get_plugin_assets_url() ) . 'js/fpf_admin' . $suffix . '.js', array(), $this->scripts_version, false );
+		return has_block( $block_name, $_wp_current_template_content );
+	}
 
-			$number_step = '1';
+	/**
+	 * Recursively search for a block by name and return its attributes.
+	 *
+	 * @param array<array<string, mixed>> $blocks
+	 * @param string $block_name
+	 *
+	 * @return array<string, mixed>|null
+	 */
+	private function find_block_attrs_recursive( array $blocks, string $block_name ): ?array {
+		foreach ( $blocks as $block ) {
+			if ( isset( $block['blockName'] ) && $block_name === $block['blockName'] ) {
+				return $block['attrs'] ?? [];
+			}
 
-			$price_decimals = wc_get_price_decimals();
-			if ( 1 === $price_decimals ) {
-				$number_step = '0.1';
-			} else {
-				$number = '0.';
-				for ( $i = 1; $i < $price_decimals; $i ++ ) {
-					$number_step .= '0';
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				$attrs = $this->find_block_attrs_recursive( $block['innerBlocks'], $block_name );
+				if ( null !== $attrs ) {
+					return $attrs;
 				}
-				$number_step .= '1';
 			}
-
-			$rest_url   = esc_url_raw( rest_url() );
-			$rest_param = '&';
-			if ( is_multisite() && get_blog_option( null, 'permalink_structure' ) || get_option( 'permalink_structure' ) ) {
-				$rest_param = '?';
-			}
-
-			wp_localize_script( 'fpf_admin', 'fpf_admin',
-				array(
-					'rest_url'                       => $rest_url,
-					'rest_param'                     => $rest_param,
-					'rest_nonce'                     => wp_create_nonce( 'wp_rest' ),
-					'add_field_label'                => __( 'Add Field', 'flexible-product-fields' ),
-					'section_label'                  => __( 'Section', 'flexible-product-fields' ),
-					'assign_to_label'                => __( 'Assign this group to', 'flexible-product-fields' ),
-					'products_label'                 => __( 'Select products', 'flexible-product-fields' ),
-					'categories_label'               => __( 'Select categories', 'flexible-product-fields' ),
-					'menu_order_label'               => __( 'Order Group', 'flexible-product-fields' ),
-					'select_placeholder'             => __( 'Select ...', 'flexible-product-fields' ),
-					'field_title_label'              => __( 'Label', 'flexible-product-fields' ),
-					'field_type_label'               => __( 'Field Type', 'flexible-product-fields' ),
-					'field_required_label'           => __( 'Required', 'flexible-product-fields' ),
-					'field_max_length_label'         => __( 'Character Limit', 'flexible-product-fields' ),
-					'field_css_class_label'          => __( 'CSS Class', 'flexible-product-fields' ),
-					'field_placeholder_label'        => __( 'Placeholder', 'flexible-product-fields' ),
-					'field_value_label'              => __( 'Value', 'flexible-product-fields' ),
-					'field_price_type_label'         => __( 'Price type', 'flexible-product-fields' ),
-					'field_price_label'              => __( 'Price', 'flexible-product-fields' ),
-					'field_date_format_label'        => __( 'Date format', 'flexible-product-fields' ),
-					'field_days_before_label'        => __( 'Days before', 'flexible-product-fields' ),
-					'field_days_after_label'         => __( 'Days after', 'flexible-product-fields' ),
-					'field_options_label'            => __( 'Options', 'flexible-product-fields' ),
-					'field_logic_label'              => __( 'Conditional logic', 'flexible-product-fields' ),
-					'new_field_title'                => __( 'New field', 'flexible-product-fields' ),
-					'edit_label'                     => __( 'Edit field', 'flexible-product-fields' ),
-					'delete_label'                   => __( 'Delete field', 'flexible-product-fields' ),
-					'add_option_label'               => __( 'Add Option', 'flexible-product-fields' ),
-					'option_value_label'             => __( 'Value', 'flexible-product-fields' ),
-					'option_label_label'             => __( 'Label', 'flexible-product-fields' ),
-					'option_price_type_label'        => __( 'Price Type', 'flexible-product-fields' ),
-					'option_price_label'             => __( 'Price', 'flexible-product-fields' ),
-					'select_type_to_search'          => __( 'Type to search', 'flexible-product-fields' ),
-					'save_error'                     => __( 'Sorry, there has been an error. Please try again later. Returned status code: ', 'flexible-product-fields' ),
-					'fields_adv'                     => __( 'This field type is available in PRO version.', 'flexible-product-fields' ),
-					'fields_adv_link'                => $pro_link,
-					'fields_adv_link_text'           => __( 'Upgrade to PRO →', 'flexible-product-fields' ),
-					'assign_to_adv'                  => __( 'This option is available in PRO version.', 'flexible-product-fields' ),
-					'assign_to_adv_link'             => $pro_link,
-					'assign_to_adv_link_text'        => __( 'Upgrade to PRO →', 'flexible-product-fields' ),
-					'assign_to_fields_adv'           => __( 'Fields are available in PRO version.', 'flexible-product-fields' ),
-					'assign_to_fields_adv_link'      => $pro_link,
-					'assign_to_fields_adv_link_text' => __( 'Upgrade to PRO →', 'flexible-product-fields' ),
-					'menu_order_adv'                 => __( 'This option is available in PRO version.', 'flexible-product-fields' ),
-					'menu_order_adv_link_text'       => __( 'Upgrade to PRO →', 'flexible-product-fields' ),
-					'menu_order_adv_link'            => $pro_link,
-					'price_adv'                      => __( 'Price fields are available in PRO version.', 'flexible-product-fields' ),
-					'price_adv_link'                 => $pro_link,
-					'price_adv_link_text'            => __( 'Upgrade to PRO →', 'flexible-product-fields' ),
-					'logic_label_operator'           => __( 'Show this field if', 'flexible-product-fields' ),
-					'logic_label_rules'              => __( 'Rules', 'flexible-product-fields' ),
-					'logic_label_operator_and'       => __( 'all rules match (and)', 'flexible-product-fields' ),
-					'logic_label_operator_or'        => __( 'one or more rules match (or)', 'flexible-product-fields' ),
-					'logic_label_field'              => __( 'Field', 'flexible-product-fields' ),
-					'logic_label_compare'            => __( 'Condition', 'flexible-product-fields' ),
-					'logic_label_value'              => __( 'Field value', 'flexible-product-fields' ),
-					'logic_compare_is'               => __( 'is', 'flexible-product-fields' ),
-					'logic_compare_is_not'           => __( 'is not', 'flexible-product-fields' ),
-					'logic_select_field'             => __( 'Select field', 'flexible-product-fields' ),
-					'logic_select_field_value'       => __( 'Select field value', 'flexible-product-fields' ),
-					'add_rule_label'                 => __( 'Add rule', 'flexible-product-fields' ),
-					'logic_adv'                      => __( 'Conditional logis is available in PRO version.', 'flexible-product-fields' ),
-					'logic_adv_link'                 => $pro_link,
-					'logic_adv_link_text'            => __( 'Upgrade to PRO →', 'flexible-product-fields' ),
-					'number_step'                    => $number_step,
-					'checked_label'                  => __( 'checked', 'flexible-product-fields' ),
-					'unchecked_label'                => __( 'unchecked', 'flexible-product-fields' ),
-				)
-			);
-
-			wp_enqueue_script( 'fpf_admin' );
-
-			wp_register_style( 'fpf_react_select', trailingslashit( $this->get_plugin_assets_url() ) . 'css/react-select' . $suffix . '.css', array(), $this->scripts_version );
-			wp_enqueue_style( 'fpf_react_select' );
-
-			wp_register_style( 'fpf_admin', trailingslashit( $this->get_plugin_assets_url() ) . 'css/admin' . $suffix . '.css', array(), $this->scripts_version );
-			wp_enqueue_style( 'fpf_admin' );
 		}
+
+		return null;
+	}
+
+	/**
+	 * Get attributes of a block by its name from the current template.
+	 *
+	 * @param string $block_name
+	 * @return array<string, mixed>|null
+	 */
+	private function get_block_attrs( string $block_name ): ?array {
+		global $_wp_current_template_content;
+
+		$blocks = parse_blocks( $_wp_current_template_content );
+		return $this->find_block_attrs_recursive( $blocks, $block_name );
+	}
+
+	private function get_block_template_settings(): ?BlockTemplateSettings {
+		if ( ! $this->has_block( 'fpf/template-selector' ) ) {
+			return null;
+		}
+
+		$attrs = $this->get_block_attrs( 'fpf/template-selector' );
+		return new BlockTemplateSettings(
+			$attrs['templateId'] ?? 0,
+			$attrs['showOtherFields'] ?? true,
+		);
 	}
 
 	/**
@@ -255,12 +263,16 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 		new WPDesk_Flexible_Product_Fields_Tracker();
 		$this->fpf_product_price  = new FPF_Product_Price();
 		$this->fpf_product_fields = new FPF_Product_Fields( $this );
-		$this->fpf_product        = new FPF_Product( $this, $this->fpf_product_fields, $this->fpf_product_price );
-		$this->fpf_cart           = new FPF_Cart( $this, $this->fpf_product_fields, $this->fpf_product, $this->fpf_product_price );
-		$this->fpf_post_type      = new FPF_Post_Type( $this, $this->fpf_product_fields );
+		$template_query           = new TemplateQuery();
+		$this->template_finder    = new TemplateFinder( $template_query, $this->fpf_product_fields );
+		$this->booking_formatter  = new BookingCartFormatter( $this->fpf_product_price );
+		$this->fpf_product        = new FPF_Product( $this, $this->fpf_product_fields, $this->fpf_product_price, $this->renderer );
+		$this->fpf_cart           = new FPF_Cart( $this, $this->fpf_product_fields, $this->fpf_product, $this->fpf_product_price, $this->booking_formatter );
+		$this->fpf_post_type      = new FPF_Post_Type( $this, $this->fpf_product_fields, $this->renderer );
+		$this->fields_displayer   = new FieldsDisplayer( $this->renderer, $this->fpf_product );
+		$this->fpf_product->set_displayer( $this->fields_displayer );
+		$this->add_hookable( new TemplateQueryCacheInvalidation( $template_query ) );
 		$this->add_hookable( new FPF_Add_To_Cart_Filters( $this->fpf_product ) );
-
-		$this->add_hookable( new FPF_REST_Api_Fields() );
 
 		new FPF_Order( $this );
 	}
@@ -271,6 +283,7 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 	public function init() {
 		$this->init_base_variables();
 		$this->load_dependencies();
+		$this->plugin_free->init();
 		$this->hooks();
 	}
 
@@ -278,10 +291,26 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 	 * Hooks.
 	 */
 	public function hooks() {
+		$this->plugin_free->hooks();
 		parent::hooks();
-		add_action( 'init', array( $this, 'init_polylang' ) );
-		add_action( 'admin_init', array( $this, 'init_wpml' ) );
+		add_action( 'init', [ $this, 'init_polylang' ] );
+		add_action( 'admin_init', [ $this, 'init_wpml' ] );
 		$this->hooks_on_hookable_objects();
+	}
+
+	/**
+	 * Getter for FPF_Product
+	 */
+	public function get_fpf_product(): FPF_Product {
+		return $this->fpf_product;
+	}
+
+	public function get_template_finder(): TemplateFinder {
+		return $this->template_finder;
+	}
+
+	public function get_fields_displayer(): FieldsDisplayerInterface {
+		return $this->fields_displayer;
 	}
 
 	/**
@@ -305,29 +334,24 @@ class Flexible_Product_Fields_Plugin extends VendorFPF\WPDesk\PluginBuilder\Plug
 	/**
 	 * Add links to plugin on plugins page.
 	 *
-	 * @param array $links Links array.
+	 * @param array<string> $links Links array.
 	 *
-	 * @return array
+	 * @return array<string>
 	 */
 	public function links_filter( $links ) {
-		$pl         = get_locale() === 'pl_PL';
-		$domain     = $pl ? 'pl' : 'net';
-		$utm_source = $this->get_namespace();
-		$utm_medium = 'quick-link';
-		$pro_link   = $pl ? 'https://www.wpdesk.pl/sklep/flexible-product-fields-pro-woocommerce/' : 'https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/';
-
-		$plugin_links = array(
+		$plugin_links = [
 			'<a href="' . admin_url( 'edit.php?post_type=fpf_fields' ) . '">' . __( 'Settings', 'flexible-product-fields' ) . '</a>',
-			'<a href="https://www.wpdesk.' . $domain . '/docs/flexible-product-fields-woocommerce/?utm_source=' . $utm_source . '&utm_medium=' . $utm_medium . '&utm_campaign=docs-quick-link" target="_blank">' . __( 'Documentation', 'flexible-product-fields' ) . '</a>',
-			'<a href="https://wordpress.org/support/plugin/flexible-product-fields" target="_blank">' . __( 'Support', 'flexible-product-fields' ) . '</a>',
-		);
+			'<a href="' . esc_url( apply_filters( 'flexible_product_fields/short_url', '#', 'fpf-settings-row-action-docs' ) ) . '" target="_blank">' . __( 'Docs', 'flexible-product-fields' ) . '</a>',
+		];
 
 		if ( ! wpdesk_is_plugin_active( 'flexible-product-fields-pro/flexible-product-fields-pro.php' ) ) {
-			$plugin_links[] = '<a href="' . $pro_link . '?utm_source=' . $utm_source . '&utm_medium=' . $utm_medium . '&utm_campaign=upgrade-quick-link" target="_blank" style="color:#d64e07;font-weight:bold;">' . __( 'Upgrade', 'flexible-product-fields' ) . '</a>';
+			$plugin_links[] = '<a href="' . esc_url( apply_filters( 'flexible_product_fields/short_url', '#', 'fpf-settings-row-action-upgrade' ) ) . '" target="_blank" style="color:#FF9743;font-weight:bold;">' . __( 'Upgrade to PRO &rarr;', 'flexible-product-fields' ) . '</a>';
+			$start_here     = '<a href="' . admin_url( 'admin.php?page=' . SupportPage::PAGE_SLUG ) . '" style="font-weight: bold;color: #007050">' . esc_html__( 'Start here', 'flexible-product-fields' ) . '</a>';
+			array_unshift( $plugin_links, $start_here );
 		}
 
-		return array_merge( $plugin_links, $links );
+		$plugin_links[] = $links['deactivate'];
+
+		return $plugin_links;
 	}
-
-
 }

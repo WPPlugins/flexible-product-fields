@@ -1,710 +1,1232 @@
+# Copyright (C) 2026 WP Desk
+# This file is distributed under the same license as the Flexible Product Fields plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexible Product Fields\n"
-"Report-Msgid-Bugs-To: \n"
-"Last-Translator: Grzegorz Rola <grola@wpdesk.pl>\n"
-"Language-Team: Maciej Swoboda <maciej.swoboda@gmail.com>\n"
+"Project-Id-Version: Flexible Product Fields 2.14.12\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-product-fields\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2020-09-10T23:03:26+00:00\n"
-"PO-Revision-Date: 2020-09-10T23:03:26+00:00\n"
-"Language: \n"
-"X-Poedit-Basepath: ..\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.js\n"
-"X-Poedit-WPHeader: flexible-product-fields.php\n"
-
-#: /builds/wpdesk/flexible-product-fields/classes/views/rate-it-content.php:2
-msgid "If you want to continue using Flexible Product Fields for free, %splease add a review%s. You will help us support the free version. Thank you."
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-add-to-cart-filters.php:77
-msgid "Select options"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-cart.php:177
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product.php:107
-msgid "<strong>%s</strong>  is required field."
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-cart.php:182
-msgid "Exceeded maximum number of characters for the %s field. (max: %s)"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-cart.php:193
-msgid "yes"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:121
-msgid "Total"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:172
-msgid "Add Field"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:173
-msgid "Section"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:174
-msgid "Assign this group to"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:175
-msgid "Select products"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:176
-msgid "Select categories"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:177
-msgid "Order Group"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:178
-msgid "Select ..."
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:179
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:198
-msgid "Label"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:180
-msgid "Field Type"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:181
-msgid "Required"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:182
-msgid "Character Limit"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:183
-msgid "CSS Class"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:184
-msgid "Placeholder"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:185
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:197
-msgid "Value"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:186
-msgid "Price type"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:187
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:200
-msgid "Price"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:188
-msgid "Date format"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:189
-msgid "Days before"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:190
-msgid "Days after"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:191
-msgid "Options"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:192
-msgid "Conditional logic"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:193
-msgid "New field"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:194
-msgid "Edit field"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:195
-msgid "Delete field"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:196
-msgid "Add Option"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:199
-msgid "Price Type"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:201
-msgid "Type to search"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:202
-msgid "Sorry, there has been an error. Please try again later. Returned status code: "
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:203
-msgid "This field type is available in PRO version."
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:205
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:208
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:211
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:213
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:217
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:232
-msgid "Upgrade to PRO →"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:206
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:212
-msgid "This option is available in PRO version."
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:209
-msgid "Fields are available in PRO version."
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:215
-msgid "Price fields are available in PRO version."
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:218
-msgid "Show this field if"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:219
-msgid "Rules"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:220
-msgid "all rules match (and)"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:221
-msgid "one or more rules match (or)"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:222
-msgid "Field"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:223
-msgid "Condition"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:224
-msgid "Field value"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:225
-msgid "is"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:226
-msgid "is not"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:227
-msgid "Select field"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:228
-msgid "Select field value"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:229
-msgid "Add rule"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:230
-msgid "Conditional logis is available in PRO version."
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:234
-msgid "checked"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:235
-msgid "unchecked"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:320
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:157
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:198
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/Page/SettingsPage.php:46
-msgid "Settings"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:321
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:181
-msgid "Documentation"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:322
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:191
-msgid "Support"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-plugin.php:326
-msgid "Upgrade"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:49
-msgid "Fields Groups"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:50
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:51
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:53
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:289
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:290
-msgid "Product Fields"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:54
-msgid "View Product Fields"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:55
-msgid "Add new Fields Group"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:56
-msgid "Add New"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:57
-msgid "Edit Fields Group"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:58
-msgid "Save Fields Group"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:59
-msgid "Search Fields Group"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:60
-msgid "Fields Group not found"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:61
-msgid "Fields Group not found in trash"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:63
-msgid "Product Fields."
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:86
-msgid "Assign to"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:87
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:164
-msgid "Fields"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:115
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:199
-msgid "Product"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:116
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:200
-msgid "Category"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:117
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:201
-msgid "All products"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:173
-msgid "Enjoying the free version? Rate it!"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:260
-msgid "Fixed"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-post-type.php:261
-msgid "Percent"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:37
-msgid "Before add to cart button"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:41
-msgid "After add to cart button"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:60
-msgid "Text"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:74
-msgid "Textarea"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:88
-msgid "Select"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:104
-msgid "Radio"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:120
-msgid "Checkbox"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:134
-msgid "Heading"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:148
-msgid "Date"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:262
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:265
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:270
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product-fields.php:273
+"POT-Creation-Date: 2026-12-14T13:07:56+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: flexible-product-fields\n"
+
+#. Plugin Name of the plugin
+#: flexible-product-fields.php:3
+#: classes/fpf-product-fields.php:190
+#: classes/fpf-product-fields.php:193
+#: classes/fpf-product-fields.php:198
+#: classes/fpf-product-fields.php:201
+#: assets-src/js/blocks/fpf-template-selector/edit.js:135
+#: build/fpf-template-selector/index.js:1
 msgid "Flexible Product Fields"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product.php:125
-msgid "%1$s has invalid value."
+#. Plugin URI of the plugin
+#: flexible-product-fields.php:4
+msgid "https://wordpress.org/plugins/flexible-product-fields/"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/fpf-product.php:526
-msgid "Required field"
+#. Description of the plugin
+#: flexible-product-fields.php:5
+msgid "The plugin allows customers to configure the product using texts, numbers, dropdowns and multi-dropdowns, radio buttons and checkboxes."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/tracker.php:147
-msgid "Opt-in"
+#. Author of the plugin
+#: flexible-product-fields.php:7
+msgid "WP Desk"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/classes/tracker.php:151
-msgid "Opt-out"
+#. Author URI of the plugin
+#: flexible-product-fields.php:8
+msgid "https://www.wpdesk.net/sk/flexible-product-fields-author/"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:181
-msgid "The &#8220;%s&#8221; plugin cannot run on PHP versions older than %s. Please contact your host and ask them to upgrade."
+#: classes/fpf-add-to-cart-filters.php:77
+msgid "Select options"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:184
-msgid "The &#8220;%s&#8221; plugin cannot run on WordPress versions older than %s. Please update WordPress."
+#: classes/fpf-cart.php:286
+msgid "yes"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:187
-msgid "The &#8220;%s&#8221; plugin cannot run on WooCommerce versions older than %s. Please update WooCommerce."
+#: classes/fpf-plugin.php:152
+msgid "Total"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:190
-msgid "The &#8220;%s&#8221; plugin cannot run without OpenSSL module version at least %s. Please update OpenSSL module."
+#: classes/fpf-plugin.php:343
+#: src/Settings/Page.php:145
+#: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:188
+#: assets-src/js/blocks/fpf-template-selector/edit.js:108
+#: build/fpf-template-selector/index.js:1
+msgid "Settings"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:277
-msgid "The &#8220;%s&#8221; plugin requires at least %s version of %s to work correctly. Please update it"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:338
-msgid "The &#8220;%s&#8221; plugin cannot run without %s active. Please install and activate %s plugin."
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:388
-msgid "The &#8220;%s&#8221; plugin requires free %s plugin. <a href=\"%s\">Install %s →</a>"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:394
-msgid "The &#8220;%s&#8221; plugin requires activating %s plugin. <a href=\"%s\">Activate %s →</a>"
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:435
-msgid "The &#8220;%s&#8221; plugin cannot run without %s php module installed. Please contact your host and ask them to install %s."
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:460
-msgid "The &#8220;%s&#8221; plugin cannot run without %s php setting set to %s. Please contact your host and ask them to set %s."
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker_With_Update_Disable.php:29
-msgid "The &#8220;%s&#8221; plugin disables temporarily as required %s plugin is being upgraded."
-msgstr ""
-
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:194
+#: classes/fpf-plugin.php:344
+#: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:184
 msgid "Docs"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-logs/src/WP/WPCapture.php:23
-msgid "Can not enable WP Desk Debug log! Cannot create directory %s or this directory is not writeable!"
+#: classes/fpf-plugin.php:348
+msgid "Upgrade to PRO &rarr;"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-logs/src/WP/WPCapture.php:36
-msgid "Can not enable WP Desk Debug log! Cannot create file %s!"
+#: classes/fpf-plugin.php:349
+#: templates/metabox/start-here.php:7
+msgid "Start here"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-logs/src/deprecated/wpdesk-logger.php:59
-msgid "Disabled"
+#: classes/fpf-post-type.php:56
+msgid "Fields Groups"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-logs/src/deprecated/wpdesk-logger.php:59
-msgid "Emergency"
+#: classes/fpf-post-type.php:57
+#: classes/fpf-post-type.php:58
+#: classes/fpf-post-type.php:60
+#: classes/fpf-post-type.php:302
+#: classes/fpf-post-type.php:303
+msgid "Product Fields"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-logs/src/deprecated/wpdesk-logger.php:59
-msgid "Alert"
+#: classes/fpf-post-type.php:61
+msgid "View Product Fields"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-logs/src/deprecated/wpdesk-logger.php:59
-msgid "Critical"
+#: classes/fpf-post-type.php:62
+msgid "Add new Fields Group"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-logs/src/deprecated/wpdesk-logger.php:59
-msgid "Error"
+#: classes/fpf-post-type.php:63
+#: src/Settings/Page.php:147
+msgid "Add New"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-logs/src/deprecated/wpdesk-logger.php:59
-msgid "Warning"
+#: classes/fpf-post-type.php:64
+msgid "Edit Fields Group"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-logs/src/deprecated/wpdesk-logger.php:59
-msgid "Notice"
+#: classes/fpf-post-type.php:65
+msgid "Save Fields Group"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-logs/src/deprecated/wpdesk-logger.php:59
-msgid "Info"
+#: classes/fpf-post-type.php:66
+msgid "Search"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-logs/src/deprecated/wpdesk-logger.php:59
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/Integration/LogsIntegration.php:36
-msgid "Debug"
+#: classes/fpf-post-type.php:67
+msgid "Fields Group not found"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/Integration/LogsIntegration.php:37
-msgid "WP Desk Debug Log"
+#: classes/fpf-post-type.php:68
+msgid "Fields Group not found in trash"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/Integration/LogsIntegration.php:64
-msgid "Writes error log to %s."
+#: classes/fpf-post-type.php:70
+msgid "Product Fields."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/Integration/LogsIntegration.php:92
-msgid "WP Desk Debug Log is enabled. %1$sPlease disable it after testing%2$s."
+#: classes/fpf-post-type.php:92
+#: src/Settings/Option/GroupAssignOption.php:40
+msgid "Assign to"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/Integration/TrackerIntegration.php:51
-msgid "Plugin usage tracking"
+#: classes/fpf-post-type.php:93
+#: src/Settings/Page.php:143
+msgid "Fields"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/Integration/TrackerIntegration.php:52
-msgid "Allow WP Desk to track plugin usage"
+#: classes/fpf-post-type.php:105
+#: src/Settings/FieldsGroup.php:36
+#: src/Settings/Option/GroupAssignOption.php:58
+msgid "Product"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/Integration/TrackerIntegration.php:76
-msgid "No sensitive data is tracked, %sread more%s."
+#: classes/fpf-post-type.php:122
+#: src/Settings/FieldsGroup.php:41
+#: src/Settings/Option/GroupAssignOption.php:60
+msgid "Category"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/Page/LibraryDebugPage.php:29
-msgid "Library report"
+#: classes/fpf-post-type.php:139
+#: src/Settings/FieldsGroup.php:46
+#: src/Settings/Option/GroupAssignOption.php:62
+msgid "Tag"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/HelperRemoveNotice.php:43
-msgid "We recommend to <a href=\"%s\">deactivate and remove</a> the \"WP Desk Helper\" plugin as it is no longer required by WP Desk plugins"
+#: classes/fpf-post-type.php:156
+#: src/Settings/Option/GroupAssignOption.php:59
+msgid "Product excluded"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/HelperRemoveNotice.php:56
-msgid "We recommend to <a href=\"%s\">remove</a> the \"WP Desk Helper\" plugin as it is no longer required by WP Desk plugins"
+#: classes/fpf-post-type.php:173
+#: src/Settings/Option/GroupAssignOption.php:61
+msgid "Category excluded"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/UpgradeSoonNotice.php:62
-msgid "The PHP version your shop is currently using is deprecated. We highly advise to upgrade it to at least %s since the support for this one will be dropped soon."
+#: classes/fpf-post-type.php:190
+#: src/Settings/Option/GroupAssignOption.php:63
+msgid "Tag excluded"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/UpgradeSoonNotice.php:65
-msgid "The WooCommerce version your shop is currently using is deprecated. We highly advise to upgrade it to at least %s since the support for this one will be dropped soon."
+#: classes/fpf-post-type.php:207
+#: src/Settings/FieldsGroup.php:51
+#: src/Settings/Option/GroupAssignOption.php:64
+msgid "All products"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-helper/src/UpgradeSoonNotice.php:68
-msgid "The WordPress version your shop is currently using is deprecated. We highly advise to upgrade it to at least %s since the support for this one will be dropped soon."
+#: classes/fpf-post-type.php:263
+#: templates/metabox/upgrade-now.php:7
+msgid "Flexible Product Fields PRO"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:59
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:64
+#: classes/fpf-post-type.php:272
+#: src/Marketing/SupportPage.php:51
+#: src/Marketing/SupportPage.php:52
+msgid "Start Here"
+msgstr ""
+
+#: classes/fpf-product-fields.php:39
+#: src/Settings/Option/GroupSectionOption.php:40
+msgid "Before add to cart button"
+msgstr ""
+
+#: classes/fpf-product-fields.php:43
+#: src/Settings/Option/GroupSectionOption.php:41
+msgid "After add to cart button"
+msgstr ""
+
+#: classes/tracker.php:253
+msgid "Opt-in"
+msgstr ""
+
+#: classes/tracker.php:256
+msgid "Opt-out"
+msgstr ""
+
+#: src/Block/AjaxTemplatePreviewLoader.php:72
+msgid "No fields found in this template."
+msgstr ""
+
+#: src/Field/TemplateArgs.php:57
+#: src/Settings/Option/RequiredOption.php:39
+msgid "Required field"
+msgstr ""
+
+#: src/Field/Type/CheckboxType.php:39
+msgid "Checkbox"
+msgstr ""
+
+#: src/Field/Type/ColorType.php:46
+#: src/Settings/Option/OptionsColorOption.php:49
+msgid "Color"
+msgstr ""
+
+#: src/Field/Type/DateType.php:32
+msgid "Date"
+msgstr ""
+
+#: src/Field/Type/EmailType.php:38
+msgid "E-mail"
+msgstr ""
+
+#: src/Field/Type/FileType.php:25
+msgid "File Upload"
+msgstr ""
+
+#: src/Field/Type/HeadingType.php:33
+msgid "Heading"
+msgstr ""
+
+#: src/Field/Type/HtmlType.php:32
+msgid "HTML"
+msgstr ""
+
+#: src/Field/Type/ImageType.php:35
+#: src/Settings/Option/ImageOption.php:49
+#: src/Settings/Option/OptionsImageOption.php:49
+msgid "Image"
+msgstr ""
+
+#: src/Field/Type/MultiCheckboxType.php:43
+msgid "Multi-checkbox"
+msgstr ""
+
+#: src/Field/Type/MultiImagesType.php:39
+msgid "Multi-images"
+msgstr ""
+
+#: src/Field/Type/MultiselectType.php:45
+msgid "Multi-select"
+msgstr ""
+
+#: src/Field/Type/NumberType.php:42
+msgid "Number"
+msgstr ""
+
+#: src/Field/Type/ParagraphType.php:33
+msgid "Paragraph"
+msgstr ""
+
+#: src/Field/Type/RadioColorsType.php:55
+msgid "Radio with colors"
+msgstr ""
+
+#: src/Field/Type/RadioImagesType.php:55
+msgid "Radio with images"
+msgstr ""
+
+#: src/Field/Type/RadioType.php:41
+msgid "Radio"
+msgstr ""
+
+#: src/Field/Type/SelectType.php:42
+msgid "Select"
+msgstr ""
+
+#: src/Field/Type/TextareaType.php:54
+msgid "Textarea"
+msgstr ""
+
+#: src/Field/Type/TextType.php:41
+msgid "Text"
+msgstr ""
+
+#: src/Field/Type/TimeType.php:48
+msgid "Time"
+msgstr ""
+
+#: src/Field/Type/ToggleType.php:14
+msgid "Toggle"
+msgstr ""
+
+#: src/Field/Type/UrlType.php:38
+msgid "URL"
+msgstr ""
+
+#: src/Service/BookingCartFormatter.php:78
+msgid "Included"
+msgstr ""
+
+#: src/Settings/Option/CssOption.php:39
+msgid "CSS class"
+msgstr ""
+
+#: src/Settings/Option/CssOption.php:46
+msgid "Enter CSS classes separated by a space."
+msgstr ""
+
+#: src/Settings/Option/DefaultCheckedOption.php:39
+msgid "Checked by default"
+msgstr ""
+
+#: src/Settings/Option/DisableProductImageChangeOption.php:24
+msgid "Disable changing product image"
+msgstr ""
+
+#: src/Settings/Option/DisableProductImageChangeOption.php:28
+msgid "When disabled, the main product image will not be changed when selecting variations."
+msgstr ""
+
+#: src/Settings/Option/FieldLabelOption.php:41
+msgid "Field label"
+msgstr ""
+
+#: src/Settings/Option/FieldNameOption.php:46
+msgid "Field name"
+msgstr ""
+
+#. translators: %1$s and %3$s: anchor opening tags, %2$s and %4$s: anchor closing tags
+#: src/Settings/Option/GroupAdvOption.php:44
+#, php-format
+msgid "The plugin in the PRO version allows you to assign groups to specific categories or tags and to all products. You can also set the order in which the field groups are arranged. %1$sUpgrade to PRO%2$s"
+msgstr ""
+
+#. translators: %1$s and %3$s: anchor opening tags, %2$s and %4$s: anchor closing tags
+#: src/Settings/Option/GroupAdvOption.php:51
+#, php-format
+msgid "And if you want to split field display into steps in an accordion, check out the %1$sMultistep Configuration add-on%2$s"
+msgstr ""
+
+#: src/Settings/Option/GroupAssignOption.php:57
+msgid "None"
+msgstr ""
+
+#: src/Settings/Option/GroupProductsOption.php:33
+msgid "Select products"
+msgstr ""
+
+#: src/Settings/Option/GroupSectionOption.php:32
+msgid "Section"
+msgstr ""
+
+#: src/Settings/Option/Hour12ClockOption.php:39
+msgid "Use 12-hour clock"
+msgstr ""
+
+#: src/Settings/Option/ImageWidthOption.php:40
+msgid "Image width (in pixels)"
+msgstr ""
+
+#: src/Settings/Option/LengthMaxOption.php:39
+msgid "Character Limit"
+msgstr ""
+
+#. translators: %1$s and %3$s: anchor opening tags, %2$s and %4$s: anchor closing tags
+#: src/Settings/Option/LogicAdvOption.php:42
+#, php-format
+msgid "Conditional logic is available in the PRO version. %1$sUpgrade to PRO%2$s"
+msgstr ""
+
+#: src/Settings/Option/MinuteStepOption.php:39
+msgid "Step minute"
+msgstr ""
+
+#: src/Settings/Option/OptionsCheckboxOption.php:46
+#: src/Settings/Option/OptionsOption.php:46
+msgid "Options"
+msgstr ""
+
+#. translators: %s row index
+#: src/Settings/Option/OptionsCheckboxOption.php:56
+#: src/Settings/Option/OptionsOption.php:63
+#, php-format
+msgid "Option #%s"
+msgstr ""
+
+#: src/Settings/Option/OptionsLabelOption.php:49
+#: src/Settings/Page.php:156
+msgid "Label"
+msgstr ""
+
+#: src/Settings/Option/OptionsOption.php:53
+msgid "Enter a value and a label for each field option. The value will not be visible in the form. The label will be visible."
+msgstr ""
+
+#: src/Settings/Option/OptionsValueOption.php:51
+msgid "Value"
+msgstr ""
+
+#: src/Settings/Option/PlaceholderOption.php:39
+msgid "Placeholder"
+msgstr ""
+
+#: src/Settings/Option/PreviewLabelOption.php:39
+msgid "Hide labels for Options"
+msgstr ""
+
+#: src/Settings/Option/PreviewWidthOption.php:39
+msgid "Single item width in px"
+msgstr ""
+
+#. translators: %1$s and %3$s: anchor opening tags, %2$s and %4$s: anchor closing tags
+#: src/Settings/Option/PricingAdvOption.php:42
+#, php-format
+msgid "Price settings are available in the PRO version. %1$sUpgrade to PRO%2$s"
+msgstr ""
+
+#: src/Settings/Option/SelectedMaxOption.php:39
+msgid "Maximum number of selected values"
+msgstr ""
+
+#: src/Settings/Option/SelectedMinOption.php:39
+msgid "Minimum of selected values"
+msgstr ""
+
+#: src/Settings/Option/SelectedMinOption.php:46
+msgid "Check the \"Required field\" option in the \"General\" tab for the following setting to work."
+msgstr ""
+
+#: src/Settings/Option/TooltipOption.php:39
+msgid "Tooltip"
+msgstr ""
+
+#: src/Settings/Option/TooltipOption.php:46
+msgid "Enter the hint text that will appear after hovering over the [?] icon next to the field label."
+msgstr ""
+
+#: src/Settings/Option/ValueMaxOption.php:39
+msgid "Max value"
+msgstr ""
+
+#: src/Settings/Option/ValueMinOption.php:39
+msgid "Min value"
+msgstr ""
+
+#: src/Settings/Option/ValueOption.php:40
+msgid "Label when checked"
+msgstr ""
+
+#: src/Settings/Option/ValueOption.php:47
+msgid "Enter the text that will appear next to the label if the user selects this field. The text will be visible e.g. in the Cart instead of the selected box."
+msgstr ""
+
+#: src/Settings/Option/ValueOption.php:63
+#: src/Settings/Page.php:151
+msgid "Yes"
+msgstr ""
+
+#: src/Settings/Option/ValueStepOption.php:39
+msgid "Step value"
+msgstr ""
+
+#: src/Settings/Page.php:87
+msgid "Text Fields"
+msgstr ""
+
+#: src/Settings/Page.php:91
+msgid "Option Fields"
+msgstr ""
+
+#: src/Settings/Page.php:95
+msgid "Picker Fields"
+msgstr ""
+
+#: src/Settings/Page.php:99
+msgid "Other Fields"
+msgstr ""
+
+#: src/Settings/Page.php:144
+msgid "Add new field"
+msgstr ""
+
+#: src/Settings/Page.php:146
+msgid "Add Field"
+msgstr ""
+
+#: src/Settings/Page.php:148
 msgid "Save Changes"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:77
-msgid "API Key Activation"
+#: src/Settings/Page.php:149
+msgid "Reset Section Settings"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:78
-msgid "API Key Status"
+#: src/Settings/Page.php:150
+msgid "Read more"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:79
-msgid "API Subscription Key"
+#: src/Settings/Page.php:152
+msgid "No"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:80
-msgid "API Subscription email"
+#: src/Settings/Page.php:153
+msgid "Upload image"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:83
-msgid "API Key Deactivation"
+#: src/Settings/Page.php:154
+msgid "Select color"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:84
-msgid "Deactivate API Key"
+#: src/Settings/Page.php:155
+msgid "Field Type"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:149
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/License/Action/LicenseActivation.php:141
-msgid "Plugin activated. "
+#: src/Settings/Page.php:157
+msgid "Name"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:154
-msgid "Connection failed to the API Key server. Try again later."
+#: src/Settings/Page.php:158
+#: src/Settings/Validation/Error/FieldRequiredError.php:14
+msgid "This field is required."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:226
-msgid "The subscription could not be deactivated. Use the Subscription Deactivation tab to manually deactivate the subscription before activating a new subscription."
+#: src/Settings/Page.php:159
+msgid "This value is too long."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager-menu.php:247
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/License/Action/LicenseDeactivation.php:31
-msgid "Plugin subscription deactivated. "
+#: src/Settings/Page.php:160
+msgid "Field name should contains only lowercase letters, numbers and underscore sign."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager.php:144
-msgid "Subscription Activation"
+#: src/Settings/Page.php:161
+msgid "Select..."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager.php:145
-msgid "Subscription Deactivation"
+#: src/Settings/Page.php:162
+msgid "Start typing to search..."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager.php:209
-msgid " <a target='_blank' href='%s'>Enter a valid subscription key for automatic updates.</a>"
+#: src/Settings/Page.php:163
+msgid "Loading..."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager.php:330
-msgid "The %s%s%s API Key has not been activated, so you won't be supported and your plugin won't be updated! %sClick here%s to activate the API key and the plugin."
+#: src/Settings/Page.php:164
+msgid "No options."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-api-manager.php:347
-msgid "<b>Warning!</b> You're blocking external requests which means you won't be able to get %s updates. Please add %s to %s."
+#: src/Settings/Page.php:165
+msgid "Copy"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:333
-msgid "The API key for %s has expired. You can reactivate or purchase a API key from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
+#. translators: %1$s: break line, %2$s: anchor opening tag, %3$s: anchor closing tag
+#: src/Settings/Page.php:168
+#, php-format
+msgid "This field is available in the PRO version.%1$s %2$sUpgrade to PRO%3$s"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:344
-msgid "The subscription for %s is on-hold. You can reactivate the subscription from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
+#: src/Settings/Page.php:173
+msgid "Are you sure you want to delete this field? Deleting a field will remove it from all orders."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:355
-msgid "The subscription for %s has been cancelled. You can renew the subscription from your account <a href=\"%s\" target=\"_blank\">dashboard</a>. A new API key will be emailed to you after your order has been completed."
+#. translators: %1$s: break-line tag, %2$s: anchor opening tag, %3$s: anchor closing tag
+#: src/Settings/Page.php:176
+#, php-format
+msgid "Add fields using the settings at the bottom. Then it will be possible to edit the fields. %1$sRead more in the %2$splugin documentation%3$s"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:366
-msgid "The subscription for %s has expired. You can reactivate the subscription from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
+#. translators: %1$s: anchor opening tag, %2$s: anchor closing tag
+#: src/Settings/Page.php:183
+#, php-format
+msgid "Read more in the %1$splugin documentation%2$s"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:377
-msgid "The subscription for %s has been suspended. You can reactivate the subscription from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
+#: src/Settings/Page.php:187
+msgid "The field has been added!"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:388
-msgid "The subscription for %s is still pending. You can check on the status of the subscription from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
+#: src/Settings/Route/RouteIntegration.php:76
+msgid "An unknown error occurred while processing the request."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:399
-msgid "The subscription for %s has been placed in the trash and will be deleted soon. You can purchase a new subscription from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
+#: src/Settings/Tab/AdvancedTab.php:23
+msgid "Advanced"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:410
-msgid "A subscription for %s could not be found. You can purchase a subscription from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
+#: src/Settings/Tab/GeneralTab.php:23
+msgid "General"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:421
-msgid "A API key for %s could not be found. Maybe you forgot to enter a API key when setting up %s, or the key was deactivated in your account. You can reactivate or purchase a subscription key from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
+#: src/Settings/Tab/LogicTab.php:23
+msgid "Conditional Logic"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:432
-msgid "Download permission for %s has been revoked possibly due to a API key or subscription expiring. You can reactivate or purchase a API key from your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
+#: src/Settings/Tab/PricingTab.php:23
+msgid "Pricing"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:443
-msgid "%s has not been activated. Go to the settings page and enter the API key and subscription email to activate %s."
+#: src/Settings/Validation/Error/FieldMaxLengthError.php:11
+msgid "Field value is too long."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/ApiManager/class-wc-plugin-update.php:454
-msgid "You changed the subscription for %s, so you will need to enter your new API Key in the settings page. The API Key should have arrived in your email inbox, if not you can get it by logging into your account <a href=\"%s\" target=\"_blank\">dashboard</a>."
+#. translators: %1$s: anchor opening tag, %2$s: anchor closing tag
+#: src/Settings/Validation/Error/GroupAssignProError.php:17
+#, php-format
+msgid "This option is available in the PRO version. %1$sUpgrade to PRO%2$s"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/License/Action/LicenseActivation.php:132
-msgid "Connection failed to the Subscription Key API server. Try again later."
+#: src/Settings/Validation/Error/InvalidOptionValueError.php:14
+msgid "Allowed characters: letters, numbers and underscore."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/License/views/class-wpdesk-helper-list-table.php:27
-msgid "No WP Desk plugins found."
+#: src/Tracker/DeactivationTracker.php:52
+msgid "The plugin does not work properly"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/License/views/class-wpdesk-helper-list-table.php:39
-msgid "Plugin"
+#: src/Tracker/DeactivationTracker.php:54
+#, php-format
+msgid "Contact us on %1$sthe support forum%2$s or read %3$sthe plugin FAQ%4$s for help."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/License/views/class-wpdesk-helper-list-table.php:39
-msgid "Subscription Status"
+#: src/Tracker/DeactivationTracker.php:60
+msgid "Please tell us what was the problem."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/License/views/class-wpdesk-helper-list-table.php:39
-msgid "Subscription Data"
+#: src/Tracker/DeactivationTracker.php:67
+msgid "The plugin is difficult to use"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/License/views/class-wpdesk-helper-list-table.php:56
-msgid "Deactivated"
+#: src/Tracker/DeactivationTracker.php:69
+#, php-format
+msgid "Check %1$sthe documentation%2$s or contact us on %3$sthe support forum%4$s for help."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/License/views/class-wpdesk-helper-list-table.php:58
-msgid "Activated"
+#: src/Tracker/DeactivationTracker.php:75
+msgid "How can we do it better? Please write what was problematic."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/License/views/licenses.php:37
-msgid "Get your subscription keys <a href=\"%s\" target=\"_blank\">here</a>. You can activate/deactivate API keys <strong>unlimited times on different domains</strong> as long as you have an active subscription."
+#: src/Tracker/DeactivationTracker.php:82
+msgid "The plugin does not meet all the requirements"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-license/src/Page/LicensePage.php:41
-msgid "Subscriptions"
+#: src/Tracker/DeactivationTracker.php:84
+msgid "Please write what function is missing."
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:15
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:19
+#: src/Tracker/DeactivationTracker.php:91
+#: vendor_prefixed/wpdesk/wp-wpdesk-deactivation-modal/src/Model/DefaultFormOptions.php:18
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:49
+msgid "I found a better plugin"
+msgstr ""
+
+#: src/Tracker/DeactivationTracker.php:93
+msgid "Please write what plugin is it and what was the reason for choosing it."
+msgstr ""
+
+#: src/Tracker/DeactivationTracker.php:100
+msgid "The plugin is no longer needed"
+msgstr ""
+
+#: src/Tracker/DeactivationTracker.php:102
+msgid "What is the reason for that?"
+msgstr ""
+
+#: src/Tracker/DeactivationTracker.php:109
+#: vendor_prefixed/wpdesk/wp-wpdesk-deactivation-modal/src/Model/DefaultFormOptions.php:21
+msgid "It's a temporary deactivation (I'm just debugging an issue)"
+msgstr ""
+
+#: src/Tracker/DeactivationTracker.php:116
+#: vendor_prefixed/wpdesk/wp-wpdesk-deactivation-modal/src/Model/DefaultFormOptions.php:22
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:94
+msgid "Other"
+msgstr ""
+
+#: src/Tracker/DeactivationTracker.php:118
+msgid "Please tell us what made you click this option."
+msgstr ""
+
+#. translators: %1$s: field label
+#: src/Validation/Rule/ColorHexRule.php:30
+#, php-format
+msgid "The value provided is not valid for the %1$s field."
+msgstr ""
+
+#. translators: %s: field label
+#: src/Validation/Rule/DateFormatRule.php:57
+#, php-format
+msgid "%s has an invalid date format."
+msgstr ""
+
+#. translators: %s: field label
+#: src/Validation/Rule/DatesExcludedRule.php:56
+#, php-format
+msgid "%s has an excluded date."
+msgstr ""
+
+#. translators: %s: field label
+#: src/Validation/Rule/DaysAfterRule.php:51
+#, php-format
+msgid "%s has a date set too late."
+msgstr ""
+
+#. translators: %s: field label
+#: src/Validation/Rule/DaysBeforeRule.php:51
+#, php-format
+msgid "%s has a date set too early."
+msgstr ""
+
+#. translators: %s: field label
+#: src/Validation/Rule/DaysLimitRule.php:46
+#, php-format
+msgid "%s has too many dates."
+msgstr ""
+
+#. translators: %1$s: field label
+#: src/Validation/Rule/EmailAddressRule.php:31
+#, php-format
+msgid "The e-mail address provided is not valid for the %1$s field."
+msgstr ""
+
+#. translators: %1$s: field label, %2$s: limit of chars
+#: src/Validation/Rule/LengthRule.php:27
+#, php-format
+msgid "Exceeded maximum number of characters for the %1$s field. (max: %2$s)"
+msgstr ""
+
+#. translators: %s: field label
+#: src/Validation/Rule/OptionRule.php:39
+#, php-format
+msgid "%s has invalid value."
+msgstr ""
+
+#. translators: %s: field label
+#: src/Validation/Rule/RequiredRule.php:31
+#, php-format
+msgid "%s is required field."
+msgstr ""
+
+#. translators: %1$s: field label, %2$s: minimum of values
+#: src/Validation/Rule/SelectedMaximumRule.php:30
+#, php-format
+msgid "The number of selected options for the %1$s is field greater than allowed %2$s."
+msgstr ""
+
+#. translators: %1$s: field label, %2$s: minimum of values
+#: src/Validation/Rule/SelectedMinimumRule.php:30
+#, php-format
+msgid "The number of selected options for the %1$s is field less than required %2$s."
+msgstr ""
+
+#. translators: %s: field label
+#: src/Validation/Rule/TimeFormatRule.php:35
+#, php-format
+msgid "%s has an invalid time format."
+msgstr ""
+
+#. translators: %1$s: field label, %2$s: minute step value
+#: src/Validation/Rule/TimeStepMinuteRule.php:35
+#, php-format
+msgid "%1$s is not within the time interval of %2$s minutes."
+msgstr ""
+
+#. translators: %s: field label
+#: src/Validation/Rule/TodayMaxHourRule.php:55
+#, php-format
+msgid "%s has a current date that is no longer available."
+msgstr ""
+
+#. translators: %1$s: field label
+#: src/Validation/Rule/UrlAddressRule.php:35
+#, php-format
+msgid "The URL address provided is not valid for the %1$s field."
+msgstr ""
+
+#. translators: %s: field label
+#: src/Validation/Rule/WeekDaysExcludedRule.php:48
+#, php-format
+msgid "%s has a date with an excluded day of the week."
+msgstr ""
+
+#. translators: %1$s: link opening tag, %2$s: link closing tag
+#: templates/config/button-save.php:19
+#, php-format
+msgid "This button is visible to the Store Admin and no one else. More information about generating a link to a predefined product configuration can be found in %1$s[the documentation]%2$s."
+msgstr ""
+
+#: templates/config/button-save.php:27
+msgid "Save product config"
+msgstr ""
+
+#: templates/fields/date-range.php:28
+msgid "(Start)"
+msgstr ""
+
+#: templates/fields/date-range.php:37
+msgid "(End)"
+msgstr ""
+
+#: templates/fields/file.php:27
+msgid "An unknown error has occurred. Try again."
+msgstr ""
+
+#: templates/fields/file.php:42
+msgid "Select File or Drag & Drop"
+msgstr ""
+
+#: templates/fields/file.php:45
+msgid "Uploading..."
+msgstr ""
+
+#: templates/fields/file.php:55
+msgid "Delete"
+msgstr ""
+
+#. translators: %s: minimum number of values that can be selected within multicheckbox field
+#. translators: %s: minimum number of values that can be selected within multi-images field
+#: templates/fields/multi-checkbox.php:31
+#: templates/fields/multi-images.php:34
+#, php-format
+msgid "Minimum: %s."
+msgstr ""
+
+#. translators: %s: maximum number of values that can be selected within multicheckbox field
+#. translators: %s: maximum number of values that can be selected within multi-images field
+#: templates/fields/multi-checkbox.php:42
+#: templates/fields/multi-images.php:45
+#, php-format
+msgid "Limit: %s."
+msgstr ""
+
+#: templates/metabox/start-here.php:11
+msgid "How does this plugin work?"
+msgstr ""
+
+#: templates/metabox/start-here.php:12
+msgid "Plugin documentation"
+msgstr ""
+
+#: templates/metabox/upgrade-now.php:11
+msgid "Conditional logic for fields"
+msgstr ""
+
+#: templates/metabox/upgrade-now.php:12
+msgid "Add price to fields"
+msgstr ""
+
+#: templates/metabox/upgrade-now.php:13
+msgid "New field: Date"
+msgstr ""
+
+#: templates/metabox/upgrade-now.php:14
+msgid "New field: File Upload"
+msgstr ""
+
+#: templates/metabox/upgrade-now.php:15
+msgid "Assign field groups to all products"
+msgstr ""
+
+#: templates/metabox/upgrade-now.php:16
+msgid "Assign field groups to categories"
+msgstr ""
+
+#: templates/metabox/upgrade-now.php:18
+msgid "Upgrade now →"
+msgstr ""
+
+#: templates/notices/flexible-wishlist.php:20
+msgid "New free plugin by WP Desk: Flexible Wishlist for WooCommerce"
+msgstr ""
+
+#. translators: %1$s: open strong tag, %2$s: open strong tag, %3$s: heart icon, %4$s: open anchor tag, %5$s: open anchor tag
+#: templates/notices/flexible-wishlist.php:27
+#, php-format
+msgid "Introducing our new %1$sWooCommerce Wishlist plugin%2$s %3$s It's lightweight. It's free. Fits any theme. 100%% customizable and flexible. %4$sRead more%5$s and try it now. Uninstall any time with just one click."
+msgstr ""
+
+#: templates/notices/flexible-wishlist.php:40
+msgid "Try for free"
+msgstr ""
+
+#: templates/notices/flexible-wishlist.php:44
+msgid "Do not show again"
+msgstr ""
+
+#: templates/notices/review.php:17
+msgid "Thanks for using the free version of Flexible Product Fields!"
+msgstr ""
+
+#. translators: %1$s: dashicon, %2$s: break-line tag
+#: templates/notices/review.php:24
+#, php-format
+msgid "We are glad that (with our little help %1$s) the shop is now better suited to the needs. We will be grateful for the rating and feedback. %2$sIt will take less than reading this and it will help us a lot!"
+msgstr ""
+
+#: templates/notices/review.php:35
+msgid "Add review"
+msgstr ""
+
+#: templates/notices/review.php:39
+msgid "I added review, do not show again"
+msgstr ""
+
+#. translators: %$1s: love icon, %$2s: anchor opening tag, %$3s: anchor closing tag, %$4s: anchor opening tag, %$5s: anchor closing tag
+#: templates/views/admin-page.php:28
+#, php-format
+msgid "Created with %1$s by %2$sWP Desk%3$s - if you like FPF %4$srate us%5$s"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/ltv-dashboard-widget/src/DashboardWidget.php:65
+msgid "Grow your business with WP Desk"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/ltv-dashboard-widget/src/DashboardWidget.php:291
+msgid "Buy now"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/ltv-dashboard-widget/src/DashboardWidget.php:293
+msgid "Learn more"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/ltv-dashboard-widget/src/DashboardWidget.php:296
+msgid "Download"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/ltv-dashboard-widget/src/DashboardWidget.php:307
+msgid "More info"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:206
+#, php-format
+msgid "The &#8220;%s&#8221; plugin cannot run on PHP versions older than %s. Please contact your host and ask them to upgrade."
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:209
+#, php-format
+msgid "The &#8220;%s&#8221; plugin cannot run on WordPress versions older than %s. Please update WordPress."
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:212
+#, php-format
+msgid "The &#8220;%s&#8221; plugin cannot run on WooCommerce versions older than %s. Please update WooCommerce."
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:215
+#, php-format
+msgid "The &#8220;%s&#8221; plugin cannot run without OpenSSL module version at least %s. Please update OpenSSL module."
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:310
+#, php-format
+msgid "The &#8220;%1$s&#8221; plugin requires at least %2$s version of %3$s to work correctly. Please update it to its latest release."
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:416
+#, php-format
+msgid "The &#8220;%s&#8221; plugin cannot run without %s active. Please install and activate %s plugin."
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:468
+#, php-format
+msgid "The &#8220;%s&#8221; plugin requires free %s plugin. <a href=\"%s\">Install %s</a>"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:474
+#, php-format
+msgid "The &#8220;%s&#8221; plugin requires activating %s plugin. <a href=\"%s\">Activate %s</a>"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:516
+#, php-format
+msgid "The &#8220;%s&#8221; plugin cannot run without %s PHP module installed. Please contact your host and ask them to install %s."
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker.php:541
+#, php-format
+msgid "The &#8220;%s&#8221; plugin cannot run without %s PHP setting set to %s. Please contact your host and ask them to set %s."
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-basic-requirements/src/Basic_Requirement_Checker_With_Update_Disable.php:29
+#, php-format
+msgid "The &#8220;%s&#8221; plugin is temporarily disabled since the required %s plugin is being upgraded."
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:181
+msgid "Support"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-plugin-flow-common/src/php52-functions.php:13
+msgid "<p><strong style=\"color: red;\">PHP version is older than 5.3 so no WP Desk plugins will work. Please contact your host and ask them to upgrade. </strong></p>"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-deactivation-modal/src/Model/DefaultFormOptions.php:16
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:29
+msgid "The plugin suddenly stopped working"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-deactivation-modal/src/Model/DefaultFormOptions.php:17
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:39
+msgid "The plugin broke my site"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-deactivation-modal/src/Model/DefaultFormOptions.php:18
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:54
+msgid "What's the plugin's name?"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-deactivation-modal/src/Model/DefaultFormOptions.php:19
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:64
+msgid "I only needed the plugin for a short period"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-deactivation-modal/src/Model/DefaultFormOptions.php:20
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:74
+msgid "I no longer need the plugin"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-deactivation-modal/src/Model/DefaultFormOptions.php:22
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:99
+msgid "Kindly tell us the reason so we can improve"
+msgstr ""
+
+#. translators: %1$s: plugin name
+#: vendor_prefixed/wpdesk/wp-wpdesk-deactivation-modal/src/Model/FormTemplate.php:38
+#, php-format
+msgid "You are deactivating %1$s plugin"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-deactivation-modal/src/Model/FormTemplate.php:49
+msgid "If you have a moment, please let us know why you are deactivating plugin (anonymous feedback):"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-deactivation-modal/templates/modal.php:113
+msgid "Submit and Deactivate"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-deactivation-modal/templates/modal.php:122
+msgid "Skip and Deactivate"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/class-wpdesk-tracker.php:194
+msgid "Submit &amp; Deactivate"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/OptOut.php:41
+#, php-format
+msgid "You successfully opted out of collecting usage data by %1$s. If you change your mind, you can always opt in later in the plugin's quick links."
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/PluginActionLinks.php:69
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:43
+msgid "Enable usage tracking"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/PluginActionLinks.php:74
+msgid "Disable usage tracking"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:23
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:19
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:21
+#, php-format
 msgid "Hey %s,"
 msgstr ""
 
-#: /builds/wpdesk/flexible-product-fields/vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:11
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:26
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:22
+msgid "Please help us improve our plugins! If you opt-in, we will collect some non-sensitive data and usage information anonymously. If you skip this, that's okay! All plugins will work just fine."
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:35
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:31
+msgid "Allow & Continue &rarr;"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:40
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:36
+msgid "Skip"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:47
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:43
+msgid "What permissions are being granted?"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:56
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:52
+msgid "Your Site Overview"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:59
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:55
+msgid "WP version, PHP info"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:67
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:63
+msgid "Plugin Usage"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:70
+#, php-format
+msgid "Current settings and usage information of %1$s plugins"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:78
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:74
+msgid "Your Store Overview"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:81
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:77
+msgid "Anonymized and non-sensitive store usage information"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:91
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:87
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:29
+msgid "Find out more &raquo;"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:66
+msgid "Current settings and usage information of WP Desk plugins"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:12
+#, php-format
 msgid "You are deactivating %s plugin."
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:20
+msgid " If you have a moment, please let us know why you are deactivating plugin (anonymous feedback):"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:84
+msgid "It's a temporary deactivation. I'm just debugging an issue."
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:108
+msgid "Cancel"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:111
+msgid "Skip &amp; Deactivate"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:24
+msgid "We need your help to improve <strong>WP Desk plugins</strong>, so they are more useful for you and the rest of <strong>30,000+ users</strong>. By collecting data on how you use our plugins, you will help us a lot. We will not collect any sensitive data, so you can feel safe."
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-opt-out-notice.php:11
+msgid "You successfully opted out of collecting usage data by WP Desk. If you change your mind, you can always opt in later in the plugin's quick links."
+msgstr ""
+
+#: assets-src/js/blocks/fpf-template-selector/edit.js:44
+#: build/fpf-template-selector/index.js:1
+msgid "Select fields group..."
+msgstr ""
+
+#: assets-src/js/blocks/fpf-template-selector/edit.js:47
+#: build/fpf-template-selector/index.js:1
+msgid "No groupo available"
+msgstr ""
+
+#: assets-src/js/blocks/fpf-template-selector/edit.js:100
+#: build/fpf-template-selector/index.js:1
+msgid "Loading fields..."
+msgstr ""
+
+#: assets-src/js/blocks/fpf-template-selector/edit.js:109
+#: build/fpf-template-selector/index.js:1
+msgid "Fields group"
+msgstr ""
+
+#: assets-src/js/blocks/fpf-template-selector/edit.js:111
+#: build/fpf-template-selector/index.js:1
+msgid "Show other applicable fields"
+msgstr ""
+
+#: assets-src/js/blocks/fpf-template-selector/edit.js:116
+#: build/fpf-template-selector/index.js:1
+msgid "Displays selected group of fields alongside others from global settings."
+msgstr ""
+
+#: assets-src/js/blocks/fpf-template-selector/edit.js:117
+#: build/fpf-template-selector/index.js:1
+msgid "Displays only the group of fields selected in this block."
+msgstr ""
+
+#: assets-src/js/blocks/fpf-template-selector/edit.js:123
+#: build/fpf-template-selector/index.js:1
+#, js-format
+msgid "Please go to the FPF %1$ssettings%2$s to set up the fields."
+msgstr ""
+
+#: assets-src/js/blocks/fpf-template-selector/edit.js:136
+#: build/fpf-template-selector/index.js:1
+msgid "You can preview your product fields here. Select fields group in the block settings to see it."
+msgstr ""
+
+#: assets-src/js/blocks/fpf-template-selector/edit.js:148
+#: build/fpf-template-selector/index.js:1
+msgid "Error loading preview:"
+msgstr ""
+
+#: assets-src/js/classes/AdminFieldsListing.js:18
+#: assets/js/new-admin.js:2
+msgid "Group or product name"
+msgstr ""
+
+#: assets-src/js/blocks/fpf-template-selector/block.json
+#: build/fpf-template-selector/block.json
+msgctxt "block title"
+msgid "Flexible Product Fields"
+msgstr ""
+
+#: assets-src/js/blocks/fpf-template-selector/block.json
+#: build/fpf-template-selector/block.json
+msgctxt "block description"
+msgid "Display a flexible product fields template"
 msgstr ""

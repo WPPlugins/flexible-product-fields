@@ -1,34 +1,34 @@
 <?php
 /**
-	Plugin Name: Flexible Product Fields
-	Plugin URI: https://wordpress.org/plugins/flexible-product-fields/
-	Description: Allow customers to customize WooCommerce products before adding them to cart. Add fields text or textarea.
-	Version: 1.3.4
-	Author: WP Desk
-	Author URI: https://www.wpdesk.net/
-	Text Domain: flexible-product-fields
-	Domain Path: /lang/
-	Requires at least: 4.9
-	Tested up to: 5.5
-	WC requires at least: 4.2
-	WC tested up to: 4.6
-	Requires PHP: 5.6
-
-	Copyright 2018 WP Desk Ltd.
-
-	This program is free software; you can redistribute it and/or modify
-	it under the terms of the GNU General Public License as published by
-	the Free Software Foundation; either version 3 of the License, or
-	(at your option) any later version.
-
-	This program is distributed in the hope that it will be useful,
-	but WITHOUT ANY WARRANTY; without even the implied warranty of
-	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-	GNU General Public License for more details.
-
-	You should have received a copy of the GNU General Public License
-	along with this program; if not, write to the Free Software
-	Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+ * Plugin Name: Flexible Product Fields
+ * Plugin URI: https://wordpress.org/plugins/flexible-product-fields/
+ * Description: The plugin allows customers to configure the product using texts, numbers, dropdowns and multi-dropdowns, radio buttons and checkboxes.
+ * Version: 2.14.12
+ * Author: WP Desk
+ * Author URI: https://www.wpdesk.net/sk/flexible-product-fields-author/
+ * Text Domain: flexible-product-fields
+ * Domain Path: /lang/
+ * Requires at least: 6.4
+ * Tested up to: 7.2
+ * WC requires at least: 11.0
+ * WC tested up to: 11.4
+ * Requires PHP: 7.4
+ *
+ * Copyright 2024 WP Desk Ltd.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
  * @package Flexible Product Fields
  */
@@ -39,29 +39,44 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 /* THIS VARIABLE CAN BE CHANGED AUTOMATICALLY */
-$plugin_version = '1.3.4';
+$plugin_version = '2.14.12';
+
+/*
+ * Update when conditions are met:
+ * - major version: no compatibility (disables dependent plugins)
+ * - minor version: compatibility problems (displays notice in dependent plugins)
+ */
+$plugin_version_dev = '1.8';
 
 $plugin_name        = 'Flexible Product Fields';
 $product_id         = 'Flexible Product Fields';
 $plugin_class_name  = 'Flexible_Product_Fields_Plugin';
 $plugin_text_domain = 'flexible-product-fields';
 $plugin_file        = __FILE__;
-$plugin_dir         = dirname( __FILE__ );
+$plugin_dir         = __DIR__;
 
 define( 'FLEXIBLE_PRODUCT_FIELDS_VERSION', $plugin_version );
+define( 'FLEXIBLE_PRODUCT_FIELDS_VERSION_DEV', $plugin_version_dev );
 define( $plugin_class_name, $plugin_version );
 
-$requirements = array(
-	'php'     => '5.6',
+$requirements = [
+	'php'     => '7.4',
 	'wp'      => '4.9',
-	'plugins' => array(
-		array(
+	'plugins' => [
+		[
 			'name'      => 'woocommerce/woocommerce.php',
 			'nice_name' => 'WooCommerce',
-		),
-	),
+		],
+	],
+];
+
+add_action(
+	'before_woocommerce_init',
+	function () {
+		if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		}
+	}
 );
 
-require __DIR__ . '/vendor_prefixed/wpdesk/wp-plugin-flow/src/plugin-init-php52-free.php';
-
-
+require __DIR__ . '/vendor_prefixed/wpdesk/wp-plugin-flow-common/src/plugin-init-php52-free.php';

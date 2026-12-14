@@ -14,7 +14,7 @@ namespace VendorFPF;
 if (!\defined('ABSPATH')) {
     exit;
 }
-if (!\class_exists('WPDesk_Tracker_Data_Provider')) {
+if (!\interface_exists('WPDesk_Tracker_Data_Provider')) {
     interface WPDesk_Tracker_Data_Provider
     {
         /**
@@ -24,4 +24,5 @@ if (!\class_exists('WPDesk_Tracker_Data_Provider')) {
          */
         public function get_data();
     }
+    \class_alias('VendorFPF\WPDesk_Tracker_Data_Provider', 'WPDesk_Tracker_Data_Provider', \false);
 }

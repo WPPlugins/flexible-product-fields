@@ -33,11 +33,11 @@ class FPF_Add_To_Cart_Filters implements VendorFPF\WPDesk\PluginBuilder\Plugin\H
 	 * Hooks.
 	 */
 	public function hooks() {
-		add_filter( 'woocommerce_product_add_to_cart_text', array( $this, 'add_to_cart_text' ), 15 );
-		add_filter( 'woocommerce_add_to_cart_url', array( $this, 'add_to_cart_url' ), 10, 1 );
-		add_filter( 'woocommerce_product_add_to_cart_url', array( $this, 'add_to_cart_url' ), 10, 1 );
-		add_filter( 'woocommerce_product_loop_start', array( $this, 'detect_product_loop_start' ) );
-		add_filter( 'woocommerce_product_loop_end', array( $this, 'detect_product_loop_end' ) );
+		add_filter( 'woocommerce_product_add_to_cart_text', [ $this, 'add_to_cart_text' ], 15 );
+		add_filter( 'woocommerce_add_to_cart_url', [ $this, 'add_to_cart_url' ], 10, 1 );
+		add_filter( 'woocommerce_product_add_to_cart_url', [ $this, 'add_to_cart_url' ], 10, 1 );
+		add_filter( 'woocommerce_product_loop_start', [ $this, 'detect_product_loop_start' ] );
+		add_filter( 'woocommerce_product_loop_end', [ $this, 'detect_product_loop_end' ] );
 	}
 
 	/**
@@ -97,5 +97,4 @@ class FPF_Add_To_Cart_Filters implements VendorFPF\WPDesk\PluginBuilder\Plugin\H
 		}
 		return $url;
 	}
-
 }

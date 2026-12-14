@@ -6,6 +6,7 @@ namespace VendorFPF\WPDesk\Notice;
  * Class Notice
  *
  * WordPress admin notice.
+ *
  * @package WPDesk\Notice
  */
 class Notice
@@ -35,11 +36,13 @@ class Notice
     protected $dismissible;
     /**
      * Notice hook priority.
+     *
      * @var int;
      */
     protected $priority;
     /**
      * Is action added?
+     *
      * @var bool
      */
     private $actionAdded = \false;
@@ -48,7 +51,13 @@ class Notice
      *
      * @var string[]
      */
-    protected $attributes = array();
+    protected $attributes = [];
+    /**
+     * Show notice in gutenberg editor.
+     *
+     * @var bool
+     */
+    protected $showInGutenberg = \false;
     /**
      * WPDesk_Flexible_Shipping_Notice constructor.
      *
@@ -57,14 +66,16 @@ class Notice
      * @param bool $dismissible Is dismissible.
      * @param int $priority Notice priority.
      * @param array $attributes Attributes.
+     * @param bool $showInGutenberg Show notice in gutenberg editor.
      */
-    public function __construct($noticeContent, $noticeType = 'info', $dismissible = \false, $priority = 10, $attributes = array())
+    public function __construct($noticeContent, $noticeType = 'info', $dismissible = \false, $priority = 10, $attributes = [], $showInGutenberg = \false)
     {
         $this->noticeContent = $noticeContent;
         $this->noticeType = $noticeType;
         $this->dismissible = $dismissible;
         $this->priority = $priority;
         $this->attributes = $attributes;
+        $this->showInGutenberg = $showInGutenberg;
         $this->addAction();
     }
     /**
@@ -133,8 +144,8 @@ class Notice
     protected function addAction()
     {
         if (!$this->actionAdded) {
-            \add_action('admin_notices', [$this, 'showNotice'], $this->priority);
-            \add_action('admin_footer', [$this, 'showNotice'], self::ADMIN_FOOTER_BASE_PRIORITY + \intval($this->priority));
+            add_action('admin_notices', [$this, 'showNotice'], $this->priority);
+            add_action('admin_footer', [$this, 'showNotice'], self::ADMIN_FOOTER_BASE_PRIORITY + intval($this->priority));
             $this->actionAdded = \true;
         }
     }
@@ -144,8 +155,8 @@ class Notice
     protected function removeAction()
     {
         if ($this->actionAdded) {
-            \remove_action('admin_notices', [$this, 'showNotice'], $this->priority);
-            \remove_action('admin_footer', [$this, 'showNotice'], self::ADMIN_FOOTER_BASE_PRIORITY + \intval($this->priority));
+            remove_action('admin_notices', [$this, 'showNotice'], $this->priority);
+            remove_action('admin_footer', [$this, 'showNotice'], self::ADMIN_FOOTER_BASE_PRIORITY + intval($this->priority));
             $this->actionAdded = \false;
         }
     }
@@ -166,18 +177,22 @@ class Notice
      */
     protected function getNoticeClass()
     {
+        $notice_classes = ['notice'];
         if ('updated' === $this->noticeType) {
-            $notice_class = 'notice ' . $this->noticeType;
+            $notice_classes[] = $this->noticeType;
         } else {
-            $notice_class = 'notice notice-' . $this->noticeType;
+            $notice_classes[] = 'notice-' . $this->noticeType;
         }
         if ($this->dismissible) {
-            $notice_class .= ' is-dismissible';
+            $notice_classes[] = 'is-dismissible';
         }
         if (isset($this->attributes['class'])) {
-            $notice_class .= ' ' . $this->attributes['class'];
+            $notice_classes[] = $this->attributes['class'];
         }
-        return $notice_class;
+        if ($this->showInGutenberg) {
+            $notice_classes[] = 'wpdesk-notice-gutenberg';
+        }
+        return implode(' ', $notice_classes);
     }
     /**
      * Get attributes as string.
@@ -186,20 +201,20 @@ class Notice
      */
     protected function getAttributesAsString()
     {
-        $attribute_string = \sprintf('class="%1$s"', \esc_attr($this->getNoticeClass()));
+        $attribute_string = sprintf('class="%1$s"', esc_attr($this->getNoticeClass()));
         foreach ($this->attributes as $attribute_name => $attribute_value) {
             if ('class' !== $attribute_name) {
-                $attribute_string .= \sprintf(' %1$s="%2$s"', \esc_html($attribute_name), \esc_attr($attribute_value));
+                $attribute_string .= sprintf(' %1$s="%2$s"', esc_html($attribute_name), esc_attr($attribute_value));
             }
         }
         return $attribute_string;
     }
     private function addParagraphToContent()
     {
-        if (0 === \strpos($this->noticeContent, '<p>')) {
+        if (0 === strpos($this->noticeContent, '<p>')) {
             return \false;
         }
-        if (0 === \strpos($this->noticeContent, '<div>') || 0 === \strpos($this->noticeContent, '<div ')) {
+        if (0 === strpos($this->noticeContent, '<div>') || 0 === strpos($this->noticeContent, '<div ')) {
             return \false;
         }
         return \true;
@@ -214,6 +229,6 @@ class Notice
         if ($this->addParagraphToContent()) {
             $noticeFormat = '<div %1$s><p>%2$s</p></div>';
         }
-        echo \sprintf($noticeFormat, $this->getAttributesAsString(), $this->noticeContent);
+        echo \wp_kses_post(sprintf($noticeFormat, $this->getAttributesAsString(), $this->noticeContent));
     }
 }

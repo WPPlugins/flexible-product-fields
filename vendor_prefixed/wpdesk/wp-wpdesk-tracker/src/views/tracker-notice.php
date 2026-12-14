@@ -2,78 +2,46 @@
 
 namespace VendorFPF;
 
+/** @var string $username */
+/** @var string $terms_url */
 if (!\defined('ABSPATH')) {
     exit;
 }
 ?>
 
 <div id="wpdesk_tracker_notice" class="updated notice wpdesk_tracker_notice is-dismissible">
-    <p>
-	    <?php 
-$notice_content = \apply_filters('wpdesk_tracker_notice_content', \false, $username, $terms_url);
+	<p>
+		<?php 
+$notice_content = \apply_filters_ref_array('wpdesk_tracker_notice_content', [\false, $username, $terms_url]);
 ?>
-	    <?php 
+		<?php 
 if (empty($notice_content)) {
     ?>
-            <?php 
-    \printf(\__('Hey %s,', 'flexible-product-fields'), $username);
+			<?php 
+    \printf(\esc_html__('Hey %s,', 'flexible-product-fields'), \esc_html($username));
     ?><br/>
-            <?php 
-    \_e('We need your help to improve <strong>WP Desk plugins</strong>, so they are more useful for you and the rest of <strong>30,000+ users</strong>. By collecting data on how you use our plugins, you will help us a lot. We will not collect any sensitive data, so you can feel safe.', 'flexible-product-fields');
+			<?php 
+    echo \wp_kses_post(\__('We need your help to improve <strong>WP Desk plugins</strong>, so they are more useful for you and the rest of <strong>30,000+ users</strong>. By collecting data on how you use our plugins, you will help us a lot. We will not collect any sensitive data, so you can feel safe.', 'flexible-product-fields'));
     ?>
-            <a href="<?php 
-    echo $terms_url;
+			<a href="<?php 
+    echo \esc_url($terms_url);
     ?>" target="_blank"><?php 
-    \_e('Find out more &raquo;', 'flexible-product-fields');
+    \esc_html_e('Find out more &raquo;', 'flexible-product-fields');
     ?></a>
-        <?php 
+		<?php 
 } else {
     ?>
-            <?php 
-    echo $notice_content;
+			<?php 
+    echo \wp_kses_post($notice_content);
     ?>
-        <?php 
+		<?php 
 }
 ?>
-    </p>
-    <p>
-        <button id="wpdesk_tracker_allow_button_notice" class="button button-primary"><?php 
-\_e('Allow', 'flexible-product-fields');
+	</p>
+	<p>
+		<button id="wpdesk_tracker_allow_button_notice" class="button button-primary"><?php 
+\esc_html_e('Enable usage tracking', 'flexible-product-fields');
 ?></button>
-    </p>
+	</p>
 </div>
-
-<script type="text/javascript">
-    jQuery(document).on('click', '#wpdesk_tracker_notice .notice-dismiss',function(e){
-        e.preventDefault();
-        console.log('dismiss');
-        jQuery.ajax( '<?php 
-echo \admin_url('admin-ajax.php');
-?>',
-            {
-                type: 'POST',
-                data: {
-                    action: 'wpdesk_tracker_notice_handler',
-                    type: 'dismiss',
-                }
-            }
-        );
-    })
-    jQuery(document).on('click', '#wpdesk_tracker_allow_button_notice',function(e){
-        e.preventDefault();
-        console.log('allow');
-        jQuery.ajax( '<?php 
-echo \admin_url('admin-ajax.php');
-?>',
-            {
-                type: 'POST',
-                data: {
-                    action: 'wpdesk_tracker_notice_handler',
-                    type: 'allow',
-                }
-            }
-        );
-        jQuery('#wpdesk_tracker_notice').hide();
-    });
-</script>
 <?php 

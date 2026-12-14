@@ -1,112 +1,144 @@
-=== Flexible Product Add-Ons Free WooCommerce ===
-Contributors: wpdesk,dyszczo,grola,piotrpo,marcinkolanko
-Donate link: https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/
-Tags: product addons woocommerce, woocommerce product add-ons, woocommerce extra product options, woocommerce product customizer, product fields woocommerce, woocommerce product fields manager, woocommerce product fields editor, woocommerce product engraving, woocommerce product insurance, woocommerce product add to cart, woocommerce product options, woocommerce product checkboxes
-Requires at least: 4.5
-Tested up to: 5.5
-Requires PHP: 5.6
-Stable tag: 1.3.4
+=== Flexible Product Fields (WooCommerce Product Addons) - WooCommerce Product Page Editor ===
+Contributors: wpdesk,dyszczo,grola,piotrpo,marcinkolanko,mateuszgbiorczyk,sebastianpisula,bartj,amisiewicz
+Donate link: https://www.wpdesk.net/sk/flexible-product-fields-pro/
+Tags: woocommerce, custom fields, woocommerce product options, dynamic fields, extra options
+Requires at least: 5.8
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 2.14.12
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Download the FREE WooCommerce Product Add-Ons Plugin. Boost sales and customize your store experience with product fields & add-ons.
+Add extra product options on your WooCommerce product page. Product addons for all product variations. 20 free product addons.
 
 == Description ==
 
-= Free WooCommerce Product Add-Ons Manager =
+The Flexible Product Fields plugin extends WooCommerce product options with WooCommerce extra product addons. It is a product page configurator that allows users to set a product tailored to their needs. Creating additional WooCommerce product fields in the management panel is very simple and gives a lot of options when making changes.
 
-Customize and personalize your products with the power of WooCommerce product fields and add-ons. Enable customers to customize products with additional options such as **text fields, checkboxes, radio buttons, dropdowns** and more.
+See how to **customize your WooCommerce products with extra fields, configurable options, and product add-ons** 🚀!
 
-Customers will be able to add **t-shirts colors, jewellery engravings, messages on mugs, extra paid insurance or gift packaging**, etc. Right on the product screen, directly above or below the add to cart button.
+[youtube https://www.youtube.com/watch?v=SzWgc1cn67U]
 
-= Free Product Add-Ons for WooCommerce =
+### Customize WooCommerce product pages
 
-* Single Line Text (input)
-* Paragraph Text (textarea)
-* Checkbox
-* Radio Button
-* Dropdown (select)
+You may use the plugin to add custom fields, extra options, and edit the WooCommerce product pages easily!
 
-= PRO Product Add-Ons available as an upgrade =
+* **Add options and custom fields** for WooCommerce products quickly 🔘
+* Sell more with the **WooCommerce configurable product** pages 🎚️
+* **Increase the cart value** thanks to the WooCommerce product addons, bundles, and extra options 🛒
+* Use the plugin as your **WooCommerce product customizer, configurator, and product page designer** 🎨
+* Add custom product fields with or as a **faster alternative to WooCommerce variations** 🪁
+* Define groups of custom fields to WooCommerce products 🗂️
+* Set **optional or required fields** in seconds 🛑
+* See the customer choices for product addons directly in WooCommerce orders ⭐
+* Manage product options with the easy-to-use plugin interface 🎚️
+* Set **advanced product fields** for WooCommerce products 🎛️
+* **Give customers a better WooCommerce shopping experience with the frontend product configurator** ⭐
+* Offer products with options, color swatches, and add-ons 🔥
+* **Set additional product variation images in WooCommerce** 🖼️
+* Change the product page layout for all or selected WooCommerce products 🎨
+* Enable product personalization in WooCommerce ⭐
+* Set custom products in WooCommerce ⚙️
+* **Add color picker, input, text, select, and more custom fields for free** 🍭
+* Sell products with input text or images, for example, t-shirts 🐾
+* Add warranty, insurance, or product options 🛡️
+* **Charge for extra product options and add-ons** (PRO) 💰
+* Let users **upload files or pick a date** (PRO) 📅
+* Compatible with new units of measure with [Flexible Quantity – Measurement Price Calculator for WooCommerce](https://wordpress.org/plugins/flexible-quantity-measurement-price-calculator-for-woocommerce/)
 
-* Date
-* Headline
+**Have you heard about our new plugin?** It’s an add-on for Flexible Product Fields PRO that lets you easily sell accommodations, hourly services, and day-based bookings using standard WooCommerce products — no complex booking system needed. Check out [Flexible Booking for WooCommerce!](https://wpdesk.net/sk/flexible-booking)
 
-[Upgrade to WooCommerce Product Add-Ons PRO Now &rarr;](https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/)
+### Some examples of using WooCommerce extra product fields
 
-= All Features of Flexible Product Add-Ons =
+* Text fields for entering prints on T-shirts or engraving
+* Text fields with number and email/URL validation
+* Select and Radio fields with predefined text options - e.g. for selecting sizes or components
+* Color swatches and a color picker for selecting the color of the product
+* Date product option
+* Checkbox with an additional service such as gift wrapping or insurance
+* Other fields that enrich the product page with text (Headings and Paragraphs) or images
+* and other extra product fields...
 
-* 7 add-on types for creating unlimited input fields.
-* Add add-on groups above or below WooCommerce add to cart button.
-* Assign field groups to selected products.
-* Add-Ons visible in the cart, checkout and admin.
-* Required or optional fields.
-* Manage labels, values, placeholders and CSS classes for each field.
-* Support for WPML and Polylang.
-* Duplicate add-on groups.
-* Save field groups as drafts (handy when you want to hide add-on group for some time without deleting it).
-* Add fixed or percentage prices to add-on (PRO).
-* Assign add-on groups to all products or selected categories (PRO).
-* Product add-ons conditional logic (PRO).
+### Areas where WooCommerce extra product options are shown
 
-= Powerful, yet simple fields editor =
+WooCommerce custom product fields are visible on the product page in the area above or below the Add to Cart button *(depending on the settings)*.
 
-Simplicity is key. There are many bloated fields plugins. We decided to use a simple design as much as possible to create a really flexible fields editor.
+WooCommerce product add-on will also appear on the Cart and Checkout page *(as a summary - the extra product fields cannot be edited there)* and in the dashboard in the Order Details.
 
-= Product Add-Ons Placement Options =
+[>>> Go to the FPF admin demo <<<](https://wpdesk.link/flexible-product-fields-demo) - here you can test the admin panel of all WP Desk plugins including **Flexible Product Fields**
 
-Show add-on groups above or under the *add to cart* button. Assign to all products, selected products or selected categories. It's your choice.
+### FREE
 
-= Product Fields Frontend Display =
+#### Main features of the FREE version of this WooCommerce product page configurator
+* Adding WooCommerce extra product options on the product page
+* Showing labels and field values in cart summary and checkout page [(read more)](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Product_page_and_checkout)
+* Marking custom product fields as required or not [(read more)](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#required)
+* Editing options for each placeholder and tooltip
+* Assigning CSS classes for field targeting and styling
+* Saving product configuration [(read more)](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Save_product_configuration)
 
-The add-ons will seamlessly integrate with your theme with minimum CSS added by the plugin. Apart from just selecting options the plugin will also display a clear options prices (if added) and totals.
+#### Fields available in the FREE version
+Read more to find out which WooCommerce Product Addons are there in the FREE version of Flexible Product Fields:
 
-= Product Add-Ons Conditional Logic (PRO) =
+* [Text](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Single_Line_Text)
+* [Textarea](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Paragraph_Text)
+* [Number](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Number)
+* [E-mail](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#E-mail) (New feature)
+* [URL](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#URL) (New feature)
+* [Checkbox](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Checkbox)
+* [Multi-checkbox](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Multi-checkbox) (New feature)
+* [Select](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Select)
+* [Multi-select](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Multi-select)
+* [Radio](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Radio_Button)
+* [Radio with images](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Radio_with_images)
+* [Radio with colors](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Radio_with_colors) (New feature)
+* [Time](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Time) (New feature)
+* [Color](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Color) (New feature)
+* [Heading](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Heading) (New feature)
+* [Paragraph](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Paragraph) (New feature)
+* [Image](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Image) (New feature)
+* [HTML](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#HTML) (New feature)
 
-Conditional logic for fields allows to show or hide a field based on values from other fields:
+#### Assigning additional product fields in the FREE version
 
-* checkbox,
-* radio,
-* select.
+It is possible to assign a group of custom fields to a specific product.
 
-= Multilanguage ready =
+### PRO
 
-Flexible Product Add-Ons is compatible with **WPML** and **Polylang** and lets you translate fields data to other languages.
+#### Main features of the PRO version
+Read more to find out what you can get in the PRO version of this WooCommerce product configurator:
 
-= Supported Currency Switchers =
+* **Variable product support**
+  It's possible to add custom product fields for specific variations independently. The plugin allows searching products and each variation. On the product page, the custom fields will appear based on variation without reloading the page (AJAX).
+* **Order Group**
+  Arranging field groups in order [(read more)](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#order-group)
+* **WooCommerce custom price fields**
+  Assigning a fixed or percentage price (of on an initial price) to a field [(read more)](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Price)
+* **Conditional logic for fields**
+  Setting rules for conditional logic based on the values of other preset FPF fields [(read more)](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Conditional_logic_for_fields)
+* **Quick Support**
+  Providing fast and priority Helpdesk Support via email
+* **Duplication**
+  Duplicating field groups [(read more)](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#duplication)
 
-* WPML
+#### Extra product fields available in the PRO version
+* [Date](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Date_Picker) with advanced date exclusion options
+* [File Upload](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#File_Upload) (New feature)
 
-= Product Add-Ons Docs =
+#### Assigning WooCommerce product extra fields in the PRO version:
 
-View the docs, learn [how to add WooCommerce custom product fields &rarr;](https://www.wpdesk.net/docs/flexible-product-fields-pro-woocommerce-docs/)
+You may also choose to customize the custom fields for more WooCommerce products:
 
-= Support Policy =
+* Categories
+* Tags
+* All products
+* Specific variations
 
-We provide a limited support for the free version in the [plugin Support Forum](https://wordpress.org/support/plugin/flexible-product-fields/). Please upgrade to PRO version to get priority e-mail support as well as all pro features. [Upgrade Now &rarr;](https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/)
-
-= Flexible Product Add-Ons Free in a nutshell =
-
-Do you need to add some WooCommerce product add-ons for calculating additional cost in WooCommerce products?
-
-**Key features:**
-
-* Make the purchasing experience as flowless as possible.
-* Give your users unique personalization fields.
-* Insert additional cost for WooCommerce products.
-* WooCommerce bookings with the date add-on.
-* WooCommerce gift packaging.
-* WooCommerce engravings.
-* WooCommerce customer message.
-* WooCommerce product insurance.
-
-> **Upgrade to Flexible Product Add-Ons PRO**<br />
-> Please note that some fatures mentioned below are only available in the PRO version. They are labeled "PRO" in All Features section.<br />
-> Get priority e-mail support and access all PRO features, upgrade to [Flexible Product Add-Ons PRO now &rarr;](https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/)
+[Upgrade to Flexible Product Fields PRO Now &rarr;](https://www.wpdesk.net/sk/flexible-product-fields-pro/)
 
 == Installation	 ==
 
-You can install this plugin like any other WordPress plugin.
+You can install this WooCommerce product configurator like any other WordPress plugin.
 
 1. Download and unzip the latest release zip file.
 2. Upload the entire plugin directory to your /wp-content/plugins/ directory.
@@ -114,25 +146,614 @@ You can install this plugin like any other WordPress plugin.
 
 You can also use WordPress uploader to upload plugin zip file in menu Plugins -> Add New -> Upload Plugin. Then go directly to point 3.
 
+== Data use policy ==
+
+Learn about [Use of Data Policy by WP Desk Plugins](https://wpdesk.net/sk/flexible-product-fields-data-privacy/)
+
 == Frequently Asked Questions ==
 
-= How to configure the plugin? =
+= How to use the plugin to customize WooCommerce products? =
 
-Just check out our [Flexible Product Add-Ons Docs here](https://www.wpdesk.net/docs/flexible-product-fields-pro-woocommerce-docs/).
+After installation, add a new group of custom product fields for your WooCommerce products. You can use dozen of product fields depending on your needs to customize WooCommerce products. Advanced product fields will give your WooCommerce customers more choices and increase the overall shopping experience 😊.
 
-= Do you offer support? =
+The plugin works as your product customizer, configurator, and designer in one WooCommerce extension. Adding custom products in WooCommerce with the plugin is much easier and lighter compared to variations. What's more, you may edit every WooCommerce product page layout using fields (heading, paragraph, HTML) and CSS 🎨.
 
-We provide a limited support for the free version in the [plugin Support Forum](https://wordpress.org/support/plugin/flexible-products-fields/). Please upgrade to PRO version to get priority e-mail support as well as all pro features. [Upgrade Now &rarr;](https://www.wpdesk.net/products/flexible-product-fields-pro-woocommerce/)
+= Can I add custom fields and customize all WooCommerce products? =
+
+Yes, you may choose all WooCommerce products to use custom product fields. Also, you can add different groups of product custom fields for selected products.
+
+In the free version of the plugin, you can select products one by one. [**Upgrade to PRO**](https://www.wpdesk.net/sk/flexible-product-fields-pro/) to choose all products or products with specific categories, or product tags.
+
+= What new elements can I add to the WooCommerce product page? =
+
+You may choose from a dozen of custom product fields:
+
+* [Text](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Single_Line_Text)
+* [Textarea](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Paragraph_Text)
+* [Number](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Number)
+* [E-mail](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#E-mail)
+* [URL](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#URL)
+* [Checkbox](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Checkbox)
+* [Multi-checkbox](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Multi-checkbox)
+* [Select](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Select)
+* [Multi-select](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Multi-select)
+* [Radio](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Radio_Button)
+* [Radio with images](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Radio_with_images)
+* [Radio with colors](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Radio_with_colors)
+* [Time](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Time)
+* [Color](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Color)
+* [Heading](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Heading)
+* [Paragraph](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Paragraph)
+* [Image](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Image)
+* [HTML](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#HTML)
+
+In the PRO version of the plugin, you can also use:
+
+* [Date](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Date_Picker) with advanced date exclusion options
+* [File Upload](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#File_Upload)
+
+And additional pricing for custom product fields and conditional logic to boost the shopping experience for your WooCommerce customers.
+
+[Upgrade to Flexible Product Fields PRO Now &rarr;](https://www.wpdesk.net/sk/flexible-product-fields-pro/)
+
+= Is it possible to add custom fields for subscriptions? =
+
+Yes. You can add subscriptions in WooCommerce with custom product fields with [Flexible Subscriptions](https://pl.wordpress.org/plugins/flexible-subscriptions/).
+
+= Where can I find documentation? =
+
+All documentation is available on page [Docs: Flexible Product Fields - WooCommerce](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/).
+
+= How to get technical support? =
+
+We provide support for the free version in the plugin [Support Forum](https://wordpress.org/support/plugin/flexible-product-fields/). We answer within 72 hours. Please upgrade to [PRO version](https://www.wpdesk.net/sk/flexible-product-fields-pro/) to get priority email support.
+
+= Does FPF work with WooCommerce product varations? =
+
+A product can have variations and FPF fields set at the same time. All features of the free version are compatible with the product variations.
+
+= How to change the CSS of a specific field? =
+
+Go to field settings and assign a CSS class in the *"CSS Class"* input. Then go to the *Appearance Customizer > Additional CSS* tab and enter the custom CSS code using the assigned class.
+
+= How do I add a field to the Checkout page? =
+
+Flexible Product Fields is a plugin that inserts new WooCommerce custom product fields to the product page. Adding a field to the Checkout page requires another plugin named [Flexible Checkout Fields](https://wordpress.org/plugins/flexible-checkout-fields/). This plugin is a powerful tool when it comes to customizing the entire order.
+
+= Does the plugin support currency switchers? =
+
+The [PRO version](https://www.wpdesk.net/sk/flexible-product-fields-pro/) supports the currency conversion mechanism and works with the most popular plugins of this type:
+- Multi Currency for WooCommerce
+- Currency Switcher for WooCommerce
+- WooCommerce Currency Switcher
+
+The list of compatible plugins is growing and we are open to new integrations.
+
+= How to translate field names for multilingual website? =
+
+Our product will work with most other plugins supporting WooCommerce. Among them will be language plugins that support string translation:
+- WPML
+- Polylang
+- Loco Translate
+
+= Is it possible to assign a price to the FPF field? =
+
+Adding a fixed or percentage price is a killer feature when the product add-on affect its price. This option is available in the [PRO version](https://www.wpdesk.net/sk/flexible-product-fields-pro/).
+
+= How to add a conditional field? =
+
+[Conditional logic](https://www.wpdesk.net/sk/flexible-product-fields-readme-docs/#Conditional_logic_for_fields) is a [PRO version](https://www.wpdesk.net/sk/flexible-product-fields-pro/) feature that can show one field if a specific value is selected in another field.
+
+= Why do I need this plugin? =
+
+In short, to customize your WooCommerce products with product custom fields and edit the layout of the product page. This extension will help you offer additional options, customizable products, and extra product fields, get customer feedback, and sell more in your WooCommerce store 😊.
+
+With flexible pricing for custom fields and conditional logic, you can sell custom products in WooCommerce much easier!
+
+= Do you have more free plugins for WooCommerce? =
+
+Yes. Check out our [**free WooCommerce plugins &rarr;**](https://profiles.wordpress.org/wpdesk/#content-plugins)
+
+You can also choose one from the list below based on your needs.
+
+* [**Flexible Invoices**](https://wordpress.org/plugins/flexible-invoices/) - issue free PDF invoices in WordPress and WooCommerce.
+* [**Custom Price**](https://wordpress.org/plugins/custom-price-for-woocommerce/) - let customers name the WooCommerce product price. Use this plugin to receive donations or sell products with custom prices in WooCommerce.
+* [**Flexible Checkout Fields**](https://wordpress.org/plugins/flexible-checkout-fields/) - add, remove, and manage custom fields on the WooCommerce checkout page. Customize checkout fields in WooCommerce easily.
+* [**Flexible PDF Coupons**](https://wordpress.org/plugins/flexible-coupons/) - sell pdf gift cards, vouchers, and tickets in WooCommerce (unlimited gift card templates).
+* [**Flexible Wishlist**](https://wordpress.org/plugins/flexible-wishlist/) - let customers create product wishlists in WooCommerce, share favorite products, and save the cart for future shopping!
+* [**Dropshipping XML - Import Products**](https://wordpress.org/plugins/dropshipping-xml-for-woocommerce/) - import and update WooCommerce products from any CSV or XML file. Update products easier or use to start selling dropshipping products in WooCommerce.
+* [**Flexible Quantity**](https://wordpress.org/plugins/flexible-quantity-measurement-price-calculator-for-woocommerce/) - choose new units of measure for your WooCommerce products.
+* [**Flexible Refund**](https://wordpress.org/plugins/flexible-refund-and-return-order-for-woocommerce/) - let customers send refund requests in WooCommerce.
+* [**ShopMagic**](https://wordpress.org/plugins/shopmagic-for-woocommerce/) - a free email marketing plugin for WordPress and WooCommerce (with 5 free add-ons)! Create, customize, and send personalized emails to your WordPress users and WooCommerce customers.
+
+= Where do I report security bugs found in this plugin? =
+
+Please report security bugs found in the source code of the Flexible Product Fields (WooCommerce Product Addons) plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/5ee9d834-100d-4326-8f46-05e2447939c7). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 == Screenshots ==
 
-1. Product add-ons configurator example - frontend display.
-2. Product fields editor.
-3. Product add-ons conditional logic.
-4. Product add-ons placement settings.
+1. Advanced product fields for WooCommerce products
+2. WooCommerce configurable product with custom fields
+3. Add custom product fields in WooCommerce
+4. Rearrange the WooCommerce single product page with custom fields
+5. Custom product meta fields in the WooCommerce cart
+6. Custom meta fields in the WooCommerce order screen
+7. Additional custom product fields for WooCommerce products
+8. Add extra product options for WooCommerce products
+9. Add a checkbox to a WooCommerce product
+10. Textarea input for WooCommerce products - gift message
+11. How to add a text field to a WooCommerce product
+12. Add an extra fee for gift wrapping option per WooCommerce product (PRO)
+13. Engraving input field with a free WooCommerce product customizer plugin
+14. WooCommerce product text input with additional field pricing (PRO)
+15. Add a gift-wrapping option for WooCommerce products
+16. WooCommerce product customizer - sell custom products
+17. Custom fields settings for WooCommerce products
+18. Advanced product fields in the WooCommerce cart view
+19. Display custom product fields value in the WooCommerce order view
+20. Install the free product configurator for WooCommerce
+21. WooCommerce custom product fields with a free plugin
+22. Assign product custom fields before the Add to Cart button
+23. WooCommerce product with multiple options to select variations easier
+24. Add a multi-select option per WooCommerce product
+25. Custom variation select per WooCommerce product
+26. Extra custom product options for WooCommerce - color, size, insurance
+27. WooCommerce custom product builder with custom fields
+28. Extra custom product options for WooCommerce - insurance with additional fee (PRO)
+29. WooCommerce text area field on the product page - settings
+30. Additional variation images for WooCommerce products
+31. Use additional product images for products (WooCommerce variation alternative)
+32. WooCommerce color swatches for products
+33. Better product color picker for WooCommerce products
+34. WooCommerce color picker for products
+35. Custom radio buttons for a WooCommerce product
+36. Radio buttons for additional product images
+37. Multi-select option per WooCommerce product
+38. Add multiple checkbox options to a WooCommerce product
+39. WooCommerce terms and conditions per product
+40. WooCommerce mandatory product fields - make a field required
+41. Time picker for WooCommerce products - with additional pricing option (PRO)
+42. Time picker for WooCommerce products - field settings
+43. Time picker for WooCommerce products - advanced settings
+44. Add additional heading per WooCommerce products - customize the product page layout
+45. Add shipping cost per WooCommerce product (PRO)
+46. WooCommerce shipping price per product - custom field settings
+47. File upload on the WooCommerce product page (PRO)
+48. WooCommerce custom price based on user input (PRO)
+49. How to change product price in WooCommerce with custom fields and extra pricing (PRO)
+50. Change product price dynamically in WooCommerce with custom fields and extra pricing (PRO)
+51. Flexible product pricing in WooCommerce (PRO)
+52. Conditional content for WooCommerce products based on a checkbox (PRO)
+53. Conditional product fields and custom pricing for WooCommerce products (PRO)
+54. WooCommerce variable product radio buttons with extra pricing (PRO)
+55. WooCommerce product date picker (PRO)
+56. Add custom cart item data in WooCommerce
+57. WooCommerce product configurator - best plugin
 
+
+== Upgrade Notice ==
+
+Update the plugin to get the current version compatible with the newest WordPress and WooCommerce.
 
 == Changelog ==
+
+= 2.14.12 - 2026-12-07 =
+* Added support for WooCommerce 11.4
+
+= 2.14.11 - 2026-12-02 =
+* Improved performance by caching empty field group lookups and refreshing the cache when groups change
+
+= 2.14.10 - 2026-11-30 =
+* Added support for WordPress 7.2
+* Added support for WooCommerce 11.3
+* Security, field values are only prefilled on classic product pages, not in Product blocks.
+* Security, escaped text and textarea field values in cart and order item displays.
+
+= 2.14.9 - 2026-08-20 =
+* Added support for WordPress 7.1
+* Added support for WooCommerce 11.1
+
+= 2.14.8 - 2026-08-05 =
+* Added support for WooCommerce 11.0
+
+= 2.14.7 - 2026-06-21 =
+* Added support for WooCommerce 10.9
+
+= 2.14.6 - 2026-05-19 =
+* Added support for WordPress 7.0
+
+= 2.14.5 - 2026-05-07 =
+* Added support for WooCommerce 10.8
+
+= 2.14.4 - 2026-05-06 =
+* Added support for WordPress 7.0
+* Added support for WooCommerce 10.7
+
+= 2.14.3 - 2026-03-30 =
+* Fixed reduced database queries in free verson, by moving pro related finders into pro plugin
+
+= 2.14.2 - 2026-03-25 =
+* Fixed tax not being applied to calculation type: additional fees to product price option
+* Fixed field price display in cart not respecting WooCommerce tax settings
+* Fixed additonal fee in cart does not respect our compatibility with currency switching plugins
+
+= 2.14.1 - 2026-03-04 =
+* Fixed cart fee override for fields with same name
+
+= 2.14.0 - 2026-03-03 =
+* Added support for Flexible Product Fields - Multistep Configuration Addon
+* Added support for WooCommerce 10.6
+* Fixed displaying only first validation error when adding product to cart (now we display all the errors)
+
+= 2.13.0 - 2026-02-16 =
+* Added toggle field type
+* Added multi images (multi checkbox with images) field type
+
+= 2.12.4 - 2026-02-12 =
+* Fixed adding empty date field to the cart
+
+= 2.12.3 - 2026-02-11 =
+* Fixed error when template used in block does not exist anymore
+
+= 2.12.2 - 2026-01-27 =
+* Fixed warnings about unset variable
+
+= 2.12.1 - 2026-01-21 =
+* Added support for WooCommerce 10.5
+
+= 2.12.0 - 2026-01-14 =
+* Added support for Flexible Product Fields - Booking Addon
+* Fixed field_args/label_price filter
+* Fixed compatibility with some themes
+
+= 2.11.2 - 2025-12-03 =
+* Added support for WordPress 6.9
+* Added support for WooCommerce 10.4
+
+= 2.11.1 - 2025-11-25 =
+* Fixed product, category and tag based exclusion does not work when select multiple items (fix for Pro version)
+
+= 2.11.0 - 2025-10-30 =
+* Added support for date field formats that include full text for months or days (e.g., MM for "January" or DD for "Monday").
+* Introduced the fpf_date_field_delimiter filter to allow changing the separator for fields that support multiple date selection. Useful for date formats that naturally include a comma.
+
+= 2.10.2 - 2025-10-14 =
+* Changed plugin links
+
+= 2.10.1 - 2025-10-07 =
+* Added support for WooCommerce 10.3
+* Added Patchstack Vulnerability Disclosure Program
+* Fixed select and radio options do not change main product image
+
+= 2.10.0 - 2025-10-01 =
+* Added gutenberg block for product fields group
+* Added support for WooCommerce 10.2
+
+= 2.9.6 - 2025-08-12 =
+* Fixed main product image changes (to default one) even when radio or select fields option has image setting empty.
+* Fixed can add fields with label exceeding the limit of 255 characters (which then won't be saved in the order process)
+* Added support for WooCommerce 10.1
+
+= 2.9.5 - 2025-07-24 =
+* Fixed main product image changes twice, when variation is selected and product has fields with images assigned and selected.
+
+= 2.9.4 - 2025-07-01 =
+* Added support for WooCommerce 10.0
+
+= 2.9.3 - 2025-05-23 =
+* Fixed faq url link
+
+= 2.9.2 - 2025-05-08 =
+* Added support for WordPress 6.8
+* Fixed compatibility issue with Quick Cross-Sells WooCommerce plugin by WPDesk
+
+= 2.9.1 - 2025-04-15 =
+* Fixed an undefined variable warning related to `calculation_type` in cart handling.
+* Fixed default value for 'Radio with Images' field not applying correctly when the option value contained only digits.
+
+= 2.9.0 - 2025-03-07 =
+* Added integration with Flexible Quantity plugin
+* Added compatibility with new PRO version features (pricing type option)
+
+= 2.8.1 - 2025-03-21 =
+* Added support for WooCommerce 9.8
+
+= 2.8.0 - 2025-02-10 =
+* Added field groups (templates) search functionality
+* Added field duplication feature
+* Fixed settings permissions: Changed from manage_options to manage_woocommerce
+* Added support for WooCommerce 9.7
+
+= 2.7.2 - 2025-02-06 =
+* Fixed prevented assigning product images to multiselect field options.
+
+= 2.7.1 - 2025-01-30 =
+* Fixed cannot add html tags into html type field
+
+= 2.7.0 - 2025-01-16 =
+* Added compatibility with PRO feature (fields for product variations)
+* Added some caching and speed improvements
+
+= 2.6.5 - 2025-01-14 =
+* Added support for WooCommerce 9.6
+* Fixed compatibility issues with currency switching plugins
+* Fixed warnings about undefined array key in some cases
+* Fixed js console error in multiselect field in some cases
+
+= 2.6.4 - 2024-12-12 =
+* Fixed fields group order
+
+= 2.6.3 - 2024-12-07 =
+* Added support for WooCommerce 9.5
+
+= 2.6.2 - 2024-11-28 =
+* Fixed an issue where products without tags were incorrectly assigned fields from templates linked to unrelated tags.
+
+= 2.6.1 - 2024-11-27 =
+* Fixed warning undefined array key 'required'
+
+= 2.6.0 - 2024-11-26 =
+* Added template assigning to a group products, affiliate products and draft products
+* Fixed translations on wp 6.7
+
+= 2.5.4 - 2024-11-15 =
+* Fix translations missing on non-english websites.
+
+= 2.5.3 - 2024-11-15 =
+* Fix translations missing on non-english websites.
+
+= 2.5.2 - 2024-11-13 =
+* Added support for WordPress 6.7
+
+= 2.5.1 - 2024-11-05 =
+* Fixed Multicheckbox field has all options selected by default
+* Added a filter (fpf/radio_with_images/disable_product_image_change) to allow users to customize the behavior of the Radio with Images field. This filter controls whether the product image should be changed based on the selected radio button. By default, the image will be updated when a different option is selected. If you prefer a different behavior, you can use the provided filter to customize it according to your needs.
+
+= 2.5.0 - 2024-10-30 =
+* Added field options (select, radio, radio with colors, radio with images) can change product image on product page
+* Added support for WooCommerce 9.4
+
+= 2.4.6 - 2024-09-07 =
+* Added support for WooCommerce 9.3
+
+= 2.4.5 - 2024-09-01 =
+* Fixed validation for product with date field
+* Added filter to disable adding price information to a product field value
+
+= 2.4.4 - 2024-08-28 =
+* Fixed mixed TypeError
+
+= 2.4.3 - 2024-08-26 =
+* Added support for WordPress 6.6
+* Added support for WooCommerce 9.2
+* Fixed days before option in date field, gives different results (for input with minus) in php8.2 and up
+
+= 2.4.2 - 2024-06-26 =
+* Added support for WooCommerce 9.1
+* Update repo banner
+
+= 2.4.1 - 2024-06-20
+* Added support for WooCommerce 9.0
+
+= 2.4.0 - 2024-04-09 =
+* Added support and marketing page
+* Added support for WooCommerce 8.8
+
+= 2.3.17 - 2024-03-25 =
+* Added support for WordPress 6.5
+
+= 2.3.16 - 2024-03-12 =
+* Fixed AJAX nonce check in op-in form
+
+= 2.3.15 - 2024-03-07 =
+* Added support for WooCommerce 8.7
+* Fixed tracker
+
+= 2.3.14 - 2023-11-07 =
+* Added support for WordPress 6.4
+* Added support for WooCommerce 8.3
+* Fixed warning on plugins admin page
+
+= 2.3.13 - 2023-10-05 =
+* Added support for WooCommerce 8.2
+* Added minor UI/links changes
+
+= 2.3.12 - 2023-09-25 =
+* Added MoreConvert plugin integration
+* Changed required PHP version to 7.2
+
+= 2.3.11 - 2023-08-09 =
+* Added support for WordPress 6.3
+* Added support for WooCommerce 8.0
+* Major changes in readme description
+
+= 2.3.10 - 2023-08-08 =
+* Fixed certain fields were not showing their value properly (in cart)
+
+= 2.3.9 - 2023-08-01 =
+* Fixed pricing on currency switch (wpml) in cart
+
+= 2.3.8 - 2023-06-26 =
+* Added support for WordPress 6.2
+* Added support for WooCommerce 7.9
+
+= 2.3.7 - 2023-03-13 =
+* Added support for WooCommerce 7.5
+
+= 2.3.6 - 2023-02-27 =
+* Fixed missing stylesheets in frontend.
+
+= 2.3.5 - 2023-02-21 =
+* Added support for WooCommerce 7.4.
+* Minor changes in readme description.
+
+= 2.3.4 - 2022-11-24 =
+* Removed notifications about promotions
+
+= 2.3.3 - 2022-11-14 =
+* Changed readme
+
+= 2.3.2 - 2022-11-09 =
+* Changed ux settings
+
+= 2.3.1 - 2022-11-09 =
+* Added promotion notices
+
+= 2.3.0 - 2022-11-04 =
+* Added support for WooCommerce 7.1
+* Added support for High-Performance Order Storage
+
+= 2.2.5 - 2022-10-13 =
+* Fixed settings for Number field
+* Added support for WordPress 6.1
+* Added support for WooCommerce 7.0
+
+= 2.2.4 - 2022-09-08 =
+* Added support for WooCommerce 6.9
+
+= 2.2.3 - 2022-08-01 =
+* Fixed data loading into widget in Admin Dashboard
+* Added support for WooCommerce 6.8
+
+= 2.2.2 - 2022-07-28 =
+* Fixed widget in Admin Dashboard
+
+= 2.2.1 - 2022-07-27 =
+* Fixed default value for fields: Radio, Radio with images, Radio with colors
+* Fixed image refreshing for Image field
+* Added support for WooCommerce 6.7
+
+= 2.2.0 - 2022-06-14 =
+* Added support for WooCommerce 6.6
+
+= 2.1.4 - 2022-05-12 =
+* Fixed calculation of product price for percent price type
+* Added support for WordPress 6.0
+* Added support for WooCommerce 6.5
+
+= 2.1.3 - 2022-03-09 =
+* Added support for WooCommerce 6.3
+
+= 2.1.2 - 2022-02-10 =
+* Added support for WooCommerce 6.2
+
+= 2.1.1 - 2022-01-18 =
+* Fixed displaying Image field for PHP 8
+* Fixed handling of custom CSS classes for fields
+* Fixed issue related to refreshing rewrite rules
+* Fixed URL validation for values containing special characters
+* Changed CSS class for Date field
+* Changed performance of Conditional Logic settings
+* Added support for WordPress 5.9
+* Added support for WooCommerce 6.1
+
+= 2.1.0 - 2021-12-21 =
+* Fixed removing nonexistent values for multiselect field
+* Added new field type: E-mail
+* Added new field type: URL
+* Added new field type: Multi-checkbox
+* Added new field type: Radio with colors
+* Added new field type: Time
+* Added new field type: Color
+* Added new field type: Heading
+* Added new field type: Paragraph
+* Added new field type: Image
+* Added new field type: HTML
+
+= 2.0.3 - 2021-11-29 =
+* Fixed searching for items for select field in plugin settings
+* Added support for WooCommerce 6.0
+
+= 2.0.2 - 2021-11-16 =
+* Fixed data migration from old plugin version for floating values
+* Fixed saving prices for fields when adding to cart
+* Added dynamic search of product list
+
+= 2.0.1 - 2021-11-04 =
+* Changed plugin deactivation modal
+
+= 2.0.0 - 2021-10-14 =
+* Major Update!
+* Dropped support for Flexible Product Fields PRO version lower than 2.0
+* Added new admin page to manage plugin settings
+* Added validation for fields on settings page
+
+= 1.7.5 - 2021-09-13 =
+* Fixed display of price with decimal value
+
+= 1.7.4 - 2021-09-08 =
+* Fixed adding multiple products to the cart
+* Changed plugin deactivation modal
+* Added filter to modify price label of field
+
+= 1.7.3 - 2021-07-15 =
+* Added support for WordPress 5.8
+* Added support for WooCommerce 5.5
+
+= 1.7.2 - 2021-05-20 =
+* Added support for WooCommerce 5.3
+
+= 1.7.1 - 2021-04-22 =
+* Fixed validation rules
+* Added support for WooCommerce 5.2
+
+= 1.7.0 - 2021-03-30 =
+* Changed validation rules for field value
+
+= 1.6.5 - 2021-03-11 =
+* Added support for WordPress 5.7
+* Added support for WooCommerce 5.1
+
+= 1.6.4 - 2021-02-25 =
+* Fixed character limit option for Latin Extended characters
+
+= 1.6.3 - 2021-02-11 =
+* Fixed values of Assign to and Fields columns on Fields Groups
+* Added support for WooCommerce 5.0
+
+= 1.6.2 - 2021-01-14 =
+* Updated hook for integration with FPF plugin
+
+= 1.6.1 - 2021-01-11 =
+* Changed data for tracker
+
+= 1.6.0 - 2020-12-16 =
+* Fixed CSS Class option for Heading field
+* Fixed image upload for Radio with images field
+* Changed URLs for docs
+* Added hook for integration with FPF plugin
+
+= 1.5.0 - 2020-12-01 =
+* Fixed saving Checkbox field with no value set
+* Changed generation of args for fields on Product Page
+* Added new field type: Multi-select
+* Added new field type: Number
+* Added new field type: Radio with images
+* Added ability to display tooltip for field lab
+* Added generation of predefined product configuration
+* Added notice asking for plugin review
+* Added placeholder option for Select field
+* Added support for WooCommerce 4.8
+* Added support for WordPress 5.6
+
+= 1.4.1 - 2020-10-29 =
+* Fixed saving Fields Group as draft
+
+= 1.4.0 - 2020-10-15 =
+* Changed required PHP version to 7.0
+* Added support for WooCommerce Currency Switcher (WOOCS) plugin
+* Added support for WooCommerce 4.6
+
+= 1.3.7 - 2020-10-01 =
+* Updated screenshots
+
+= 1.3.6 - 2020-09-23 =
+* Added notice of planned change of required PHP version to 7.0
+
+= 1.3.5 - 2020-09-17 =
+* Fixed saving products prices for session
+* Added support for Multi Currency for WooCommerce plugin
+* Added support for Currency Switcher for WooCommerce plugin
 
 = 1.3.4 - 2020-09-10 =
 * Fixed JS error on settings page
@@ -174,38 +795,38 @@ We provide a limited support for the free version in the [plugin Support Forum](
 * Added additional security hardenings
 
 1.2.12 - 2020-02-25
-* Fixed percentage option price on variable products
+* Fixed percentage option price on variable products
 
 1.2.11 - 2020-01-30
-* Fixed WPML multicurrency compatibility
+* Fixed WPML multicurrency compatibility
 
 1.2.10 - 2019-12-17
-* Fixed WPML compatibility
+* Fixed WPML compatibility
 
 1.2.9 - 2019-12-06
-* Fixed field values with ampersand
+* Fixed field values with ampersand
 
 1.2.8 - 2019-11-04
-* Added support for WooCommerce 3.8 and Wordpress 5.3
+* Added support for WooCommerce 3.8 and Wordpress 5.3
 
 1.2.7 - 2019-10-30
-* Fixed fatal error in fields group settings
+* Fixed fatal error in fields group settings
 
 1.2.6 - 2019-10-29
-* Fixed fatal error in plugin settings page
-* Fixed Wordpress 5.3 compatibility
+* Fixed fatal error in plugin settings page
+* Fixed Wordpress 5.3 compatibility
 
 1.2.5 - 2019-10-10
-* Added support for WPDesk prefixed libraries
+* Added support for WPDesk prefixed libraries
 
 1.2.4 - 2019-09-18
-* Fixed option price display when price is negative number
+* Fixed option price display when price is negative number
 
 1.2.3 - 2019-09-03
-* Fixed price display and calculation for various tax settings in WooCommerce
+* Fixed price display and calculation for various tax settings in WooCommerce
 
 1.2.2 - 2019-08-12
-* Added support for WooCommerce 3.7
+* Added support for WooCommerce 3.7
 
 = 1.2.1 - 2019-07-11 =
 * Fixed rare chance for fatal error when activating plugin
@@ -311,4 +932,3 @@ We provide a limited support for the free version in the [plugin Support Forum](
 
 = 1.0 - 2017-02-28 =
 * First release!
-
